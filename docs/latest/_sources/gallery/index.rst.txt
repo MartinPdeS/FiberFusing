@@ -2,11 +2,12 @@
 
 .. _examples_gallery:
 
-Coding examples
+Example gallery
 ===============
 
-Explore our gallery of examples demonstrating the usage of FiberFusing. These examples range from general API usage to specific applications, presented in a tutorial format to guide users through practical implementations.
-
+Start with :ref:`sphx_glr_gallery_geometry_plot_ring_3.py` for a complete
+catalog-to-mesh example. Each page includes the Python source and a
+downloadable notebook.
 
 
 .. raw:: html
@@ -27,8 +28,12 @@ Explore our gallery of examples demonstrating the usage of FiberFusing. These ex
     </div>
 
 
-Extra Examples
-==============
+Materials and mesh analysis
+===========================
+
+Load catalog layers, define a custom index profile, or extract a line cut
+from a completed mesh. The core-position example shows how to introduce
+geometric variation before placing catalog layers.
 
 
 .. raw:: html
@@ -95,6 +100,40 @@ Extra Examples
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare SMF28 and F2028M21 at the same outer cladding index. The latter has an additional inner cladding. A common domain and sampling interval make its radial steps directly comparable to those of SMF28.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_plot_catalog_comparison_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/plot_catalog_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare two catalog fibers on the same grid</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sample a single SMF28 core displaced from the origin. A horizontal cut fixes the row nearest the core&#x27;s y coordinate and varies the column along x.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_plot_index_cross_section_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/plot_index_cross_section`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Extract a horizontal refractive-index cross-section</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Effect of core randomization">
 
 .. only:: html
@@ -134,8 +173,11 @@ Extra Examples
     </div>
 
 
-Geometry Examples
-=================
+Fiber arrangements
+==================
+
+Build single fibers, linear arrays, and rings. Use the fusion sweep to compare
+core spacing across geometries and estimate the sampling error in a small core.
 
 
 .. raw:: html
@@ -148,6 +190,23 @@ Geometry Examples
     <div class="sphx-glr-thumbnails">
 
 .. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three identical SMF28 fibers form an equilateral ring. The shortest pairwise distance measures the core spacing. The area residual compares the fused polygon to the summed areas of the original fiber polygons.">
+
+.. only:: html
+
+  .. image:: /gallery/geometry/images/thumb/sphx_glr_plot_fusion_sweep_thumb.png
+    :alt:
+
+  :doc:`/gallery/geometry/plot_fusion_sweep`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Core spacing and mesh accuracy across a fusion sweep</div>
+    </div>
+
 
 .. raw:: html
 
@@ -202,7 +261,7 @@ Geometry Examples
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="10x10 Ring - Geometry Visualization">
+    <div class="sphx-glr-thumbcontainer" tooltip="Model a 10-fiber ring">
 
 .. only:: html
 
@@ -213,7 +272,7 @@ Geometry Examples
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">10x10 Ring - Geometry Visualization</div>
+      <div class="sphx-glr-thumbnail-title">Model a 10-fiber ring</div>
     </div>
 
 
@@ -236,7 +295,7 @@ Geometry Examples
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="3x3 Ring - Geometry Visualization">
+    <div class="sphx-glr-thumbcontainer" tooltip="Model a 3-fiber ring">
 
 .. only:: html
 
@@ -247,7 +306,7 @@ Geometry Examples
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">3x3 Ring - Geometry Visualization</div>
+      <div class="sphx-glr-thumbnail-title">Model a 3-fiber ring</div>
     </div>
 
 

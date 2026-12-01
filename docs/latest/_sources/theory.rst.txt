@@ -42,3 +42,14 @@ Use the same coordinate units for the factor and geometry.
 Raster masks approximate the polygon on the supplied sampling grid. Refine the
 grid to assess discretization error; individual refinements need not improve
 monotonically because boundary pixels change discretely.
+
+The :ref:`sphx_glr_gallery_geometry_plot_fusion_sweep.py` example tracks
+nearest-neighbor spacing and cladding area conservation independently. Its
+mesh refinement table compares each rasterized SMF28 core to the catalog
+radius and modeled core position. Use the errors for the observable of
+interest when selecting a grid resolution.
+
+``Geometry.from_profile`` uses the fused profile as the outer cladding
+and places the remaining catalog layers at the shifted core positions.
+Set the profile refractive index before construction. Catalog radii are
+in meters and refractive indices are dimensionless.

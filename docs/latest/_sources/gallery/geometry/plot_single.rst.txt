@@ -22,7 +22,7 @@
 ==========================
 This script demonstrates how to create and visualize a 1x1 geometry using the FiberFusing library.
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-46
+.. GENERATED FROM PYTHON SOURCE LINES 6-19
 
 
 
@@ -38,15 +38,9 @@ This script demonstrates how to create and visualize a 1x1 geometry using the Fi
 .. code-block:: Python
 
 
-    from FiberFusing import Geometry, DomainAlignment, BackGround
-    from FiberFusing.fiber import FiberLoader
+    from FiberFusing import Geometry
     from FiberFusing.profile import Profile
 
-
-    # Set up the background medium (air)
-    air_background = BackGround(refractive_index=1.0)
-
-    # Create the profile structure based on the fused fiber profile
     profile = Profile()
 
     profile.add_center_fiber(
@@ -54,34 +48,13 @@ This script demonstrates how to create and visualize a 1x1 geometry using the Fi
     )
 
     profile.refractive_index = 1.4444  # Refractive index of silica at the specified wavelength
-
-
-    # Load the fiber (e.g., SMF-28) positioned at the core of the profile structure
-    fiber_loader = FiberLoader()
-    fibers = [
-        fiber_loader.load_fiber('SMF28', clad_refractive_index=profile.refractive_index, position=core_position)
-        for core_position in profile.cores
-    ]
-
-    # Set up the geometry with the defined background, profile structure, and resolution
-    geometry = Geometry(
-        x_bounds=DomainAlignment.CENTERING,
-        y_bounds=DomainAlignment.CENTERING,
-        resolution=250
-    )
-
-    # Add the fiber to the geometry
-    geometry.add_structure(air_background, profile, *fibers)
-
-    geometry.initialize()
-
-    # Plot the resulting geometry
+    geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=250)
     geometry.plot()
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.620 seconds)
+   **Total running time of the script:** (0 minutes 0.325 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_single.py:

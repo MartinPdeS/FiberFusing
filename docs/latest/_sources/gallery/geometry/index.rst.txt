@@ -4,8 +4,11 @@
 
 .. _geometry_index:
 
-Geometry Examples
-=================
+Fiber arrangements
+==================
+
+Build single fibers, linear arrays, and rings. Use the fusion sweep to compare
+core spacing across geometries and estimate the sampling error in a small core.
 
 
 .. raw:: html
@@ -18,6 +21,23 @@ Geometry Examples
     <div class="sphx-glr-thumbnails">
 
 .. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three identical SMF28 fibers form an equilateral ring. The shortest pairwise distance measures the core spacing. The area residual compares the fused polygon to the summed areas of the original fiber polygons.">
+
+.. only:: html
+
+  .. image:: /gallery/geometry/images/thumb/sphx_glr_plot_fusion_sweep_thumb.png
+    :alt:
+
+  :doc:`/gallery/geometry/plot_fusion_sweep`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Core spacing and mesh accuracy across a fusion sweep</div>
+    </div>
+
 
 .. raw:: html
 
@@ -72,7 +92,7 @@ Geometry Examples
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="10x10 Ring - Geometry Visualization">
+    <div class="sphx-glr-thumbcontainer" tooltip="Model a 10-fiber ring">
 
 .. only:: html
 
@@ -83,7 +103,7 @@ Geometry Examples
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">10x10 Ring - Geometry Visualization</div>
+      <div class="sphx-glr-thumbnail-title">Model a 10-fiber ring</div>
     </div>
 
 
@@ -106,7 +126,7 @@ Geometry Examples
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="3x3 Ring - Geometry Visualization">
+    <div class="sphx-glr-thumbcontainer" tooltip="Model a 3-fiber ring">
 
 .. only:: html
 
@@ -117,7 +137,7 @@ Geometry Examples
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">3x3 Ring - Geometry Visualization</div>
+      <div class="sphx-glr-thumbnail-title">Model a 3-fiber ring</div>
     </div>
 
 
@@ -199,6 +219,7 @@ Geometry Examples
 .. toctree::
    :hidden:
 
+   /gallery/geometry/plot_fusion_sweep
    /gallery/geometry/plot_line_3
    /gallery/geometry/plot_line_4
    /gallery/geometry/plot_line_5

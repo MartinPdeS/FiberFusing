@@ -4,8 +4,12 @@
 
 .. _extra_index:
 
-Extra Examples
-==============
+Materials and mesh analysis
+===========================
+
+Load catalog layers, define a custom index profile, or extract a line cut
+from a completed mesh. The core-position example shows how to introduce
+geometric variation before placing catalog layers.
 
 
 .. raw:: html
@@ -72,6 +76,40 @@ Extra Examples
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare SMF28 and F2028M21 at the same outer cladding index. The latter has an additional inner cladding. A common domain and sampling interval make its radial steps directly comparable to those of SMF28.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_plot_catalog_comparison_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/plot_catalog_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare two catalog fibers on the same grid</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sample a single SMF28 core displaced from the origin. A horizontal cut fixes the row nearest the core&#x27;s y coordinate and varies the column along x.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_plot_index_cross_section_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/plot_index_cross_section`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Extract a horizontal refractive-index cross-section</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Effect of core randomization">
 
 .. only:: html
@@ -117,6 +155,8 @@ Extra Examples
    /gallery/extra/custom_graded_index_fiber
    /gallery/extra/custom_step_index_fiber
    /gallery/extra/loading_fiber
+   /gallery/extra/plot_catalog_comparison
+   /gallery/extra/plot_index_cross_section
    /gallery/extra/randomize_core
    /gallery/extra/structure_shift
 

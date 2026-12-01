@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>FiberFusing &#8212; FiberFusing 1.9.9 documentation</title>
+    <title>FiberFusing &#8212; FiberFusing 1.10.0 documentation</title>
   
   
   
@@ -26,34 +26,34 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=265c6c44" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=a8cc01cd" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=59f81b51"></script>
+    <script src="_static/documentation_options.js?v=8324f129"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.9.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -61,11 +61,11 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Theoretical background" href="theory.html" />
+    <link rel="next" title="Example gallery" href="gallery/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.9.9" />
+  <meta name="docsearch:version" content="1.10.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -113,7 +113,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -154,15 +154,15 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Theoretical background
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Example gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    Source Code
+  <a class="nav-link nav-internal" href="theory.html">
+    Theoretical background
   </a>
 </li>
 
@@ -175,8 +175,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
-    Coding examples
+  <a class="nav-link nav-internal" href="code.html">
+    API reference
   </a>
 </li>
 
@@ -230,14 +230,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -294,7 +294,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -310,7 +310,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -327,15 +327,15 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Theoretical background
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Example gallery
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code.html">
-    Source Code
+  <a class="nav-link nav-internal" href="theory.html">
+    Theoretical background
   </a>
 </li>
 
@@ -348,8 +348,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
-    Coding examples
+  <a class="nav-link nav-internal" href="code.html">
+    API reference
   </a>
 </li>
 
@@ -394,14 +394,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -474,168 +474,50 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <p><strong>Date</strong>: Oct 27, 2026, <strong>Version</strong>: 1.9.9</p>
-<p><a class="reference internal" href="https://github.com/MartinPdeS/FiberFusing/raw/master/docs/images/logo.png"><img alt="FiberFusing navy and coral seven-core logo" src="https://github.com/MartinPdeS/FiberFusing/raw/master/docs/images/logo.png" style="width: 720px;" /></a></p>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 35.0%" />
-<col style="width: 65.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Badge</p></th>
-<th class="head"><p>Status</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Python versions</p></td>
-<td><p><a class="reference external" href="https://github.com/MartinPdeS/FiberFusing/actions/workflows/tests.yml"><img alt="Supported and tested Python versions: 3.10, 3.11, 3.12, 3.13, 3.14" src="https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue" /></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Documentation</p></td>
-<td><p><a class="reference external" href="https://martinpdes.github.io/FiberFusing/"><img alt="Documentation Status" src="https://github.com/martinpdes/fiberfusing/actions/workflows/deploy_documentation.yml/badge.svg" /></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Continuous integration</p></td>
-<td><p><a class="reference external" href="https://github.com/MartinPdeS/FiberFusing/actions"><img alt="Unittest Status" src="https://github.com/martinpdes/fiberfusing/actions/workflows/tests.yml/badge.svg" /></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Test coverage</p></td>
-<td><p><a class="reference external" href="https://htmlpreview.github.io/?https://github.com/MartinPdeS/FiberFusing/blob/python-coverage-comment-action-data/htmlcov/index.html"><img alt="Unittest coverage" src="https://raw.githubusercontent.com/MartinPdeS/FiberFusing/python-coverage-comment-action-data/badge.svg" /></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Google Colab</p></td>
-<td><p><a class="reference external" href="https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb"><img alt="colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>PyPI package</p></td>
-<td><p><a class="reference external" href="https://pypi.org/project/FiberFusing/"><img alt="PyPi" src="https://badge.fury.io/py/FiberFusing.svg" /></a></p></td>
-</tr>
-<tr class="row-even"><td><p>PyPI downloads</p></td>
-<td><p><a class="reference external" href="https://pypistats.org/packages/fiberfusing"><img alt="PyPi download statistics" src="https://img.shields.io/pypi/dm/fiberfusing.svg" /></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Anaconda package</p></td>
-<td><p><a class="reference external" href="https://anaconda.org/martinpdes/fiberfusing"><img alt="Anaconda version" src="https://anaconda.org/martinpdes/fiberfusing/badges/version.svg" /></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Anaconda downloads</p></td>
-<td><p><a class="reference external" href="https://anaconda.org/martinpdes/fiberfusing"><img alt="Anaconda downloads" src="https://anaconda.org/martinpdes/fiberfusing/badges/downloads.svg" /></a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<section id="fiberfusing">
+  <section id="fiberfusing">
 <h1>FiberFusing<a class="headerlink" href="#fiberfusing" title="Link to this heading">#</a></h1>
-<p><strong>FiberFusing</strong> is an open-source Python package for parametrized fused-fiber
-cross-sections and refractive-index meshes. Define a fiber arrangement, adjust
-its fusion degree, and combine the resulting profile with optical fibers and a
-background medium.</p>
-<section id="features">
-<h2>Features<a class="headerlink" href="#features" title="Link to this heading">#</a></h2>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="FiberFusing" src="_images/logo.png" style="width: 65%;" />
+</a>
+<p>Build fused-fiber cross-sections and sample their refractive index on a
+two-dimensional Cartesian grid. A <a class="reference internal" href="code/profile.html#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile"><code class="xref py py-class docutils literal notranslate"><span class="pre">Profile</span></code></a>
+defines the cladding boundary and core positions. A
+<a class="reference internal" href="code/geometry.html#FiberFusing.geometry.Geometry" title="FiberFusing.geometry.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a> combines that profile with catalog
+layers and the surrounding medium.</p>
+<section id="getting-started">
+<h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h2>
+<p>Install FiberFusing with Python 3.10 or later:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">FiberFusing</span>
+</pre></div>
+</div>
+<p>Open the <a class="reference external" href="https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb">Colab notebook</a>
+to explore in a browser.</p>
+<p>Run <a class="reference internal" href="gallery/geometry/plot_ring_3.html#sphx-glr-gallery-geometry-plot-ring-3-py"><span class="std std-ref">Model a 3-fiber ring</span></a> to build a three-fiber
+SMF28 ring and plot its mesh. Lengths in catalog examples are in meters.
+Use <a class="reference internal" href="plotting.html"><span class="doc">Plotting</span></a> to save a figure or supply your own Matplotlib axes.</p>
+</section>
+<section id="working-with-the-mesh">
+<h2>Working with the mesh<a class="headerlink" href="#working-with-the-mesh" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Circular and linear fiber arrangements with adjustable fusion degree.</p></li>
-<li><p>Geometric connection optimization with area-conservation diagnostics.</p></li>
-<li><p>Fiber catalog loading and refractive-index mesh generation.</p></li>
-<li><p>Core-position perturbations with reproducible random seeds.</p></li>
-<li><p>Matplotlib plots with supplied-axes support and headless rendering.</p></li>
+<li><p><a class="reference internal" href="gallery/extra/plot_index_cross_section.html#sphx-glr-gallery-extra-plot-index-cross-section-py"><span class="std std-ref">Extract a horizontal refractive-index cross-section</span></a> shows how to
+convert a physical position into a row of the mesh. The array uses
+<code class="docutils literal notranslate"><span class="pre">mesh[y_index,</span> <span class="pre">x_index]</span></code>. The coordinate vectors give sample locations
+in meters and the array entries are dimensionless.</p></li>
+<li><p><a class="reference internal" href="gallery/extra/plot_catalog_comparison.html#sphx-glr-gallery-extra-plot-catalog-comparison-py"><span class="std std-ref">Compare two catalog fibers on the same grid</span></a> compares two
+fibers with identical domain bounds, grid spacing, and cladding index.</p></li>
+<li><p><a class="reference internal" href="gallery/geometry/plot_fusion_sweep.html#sphx-glr-gallery-geometry-plot-fusion-sweep-py"><span class="std std-ref">Core spacing and mesh accuracy across a fusion sweep</span></a> measures core
+spacing and checks how core-area and centroid errors change with refinement.
+See <a class="reference internal" href="theory.html"><span class="doc">Theoretical background</span></a> for the fusion model and its area diagnostic.</p></li>
 </ul>
-</section>
-<section id="installation">
-<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
-<p>Install from PyPI using the Python interpreter for your simulations:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>FiberFusing
-</pre></div>
-</div>
-<p>Alternatively, install from the MartinPdeS Anaconda channel:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>MartinPdeS<span class="w"> </span>fiberfusing
-</pre></div>
-</div>
-<p>Verify the installation with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import FiberFusing; print(FiberFusing.__version__)"</span>
-</pre></div>
-</div>
-</section>
-<section id="python-compatibility">
-<h2>Python compatibility<a class="headerlink" href="#python-compatibility" title="Link to this heading">#</a></h2>
-<p>FiberFusing supports <strong>Python 3.10, 3.11, 3.12, 3.13, and 3.14</strong>. The full test
-suite runs on all five versions in
-<a class="reference external" href="https://github.com/MartinPdeS/FiberFusing/actions/workflows/tests.yml">GitHub Actions</a>.</p>
-<p>The package contains pure Python code. Its universal wheel and Conda <code class="docutils literal notranslate"><span class="pre">noarch</span></code>
-package can be installed on these Python versions without compiling FiberFusing.
-Release artifacts are currently built and installation-checked on Python 3.11;
-source tests also run on Python 3.13 and 3.14.</p>
-</section>
-<section id="first-simulation">
-<h2>First simulation<a class="headerlink" href="#first-simulation" title="Link to this heading">#</a></h2>
-<p>Build a circular arrangement of three fibers with a cladding radius of
-62.5 micrometers. Lengths in this example use meters; refractive indices are
-dimensionless.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span><span class="p">,</span> <span class="n">DomainAlignment</span><span class="p">,</span> <span class="n">BackGround</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiberLoader</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span><span class="p">,</span> <span class="n">StructureType</span>
-
-<span class="n">air_background</span> <span class="o">=</span> <span class="n">BackGround</span><span class="p">(</span><span class="n">refractive_index</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
-
-<span class="n">profile</span> <span class="o">=</span> <span class="n">Profile</span><span class="p">()</span>
-
-<span class="n">profile</span><span class="o">.</span><span class="n">add_structure</span><span class="p">(</span>
-   <span class="n">structure_type</span><span class="o">=</span><span class="n">StructureType</span><span class="o">.</span><span class="n">CIRCULAR</span><span class="p">,</span>
-   <span class="n">number_of_fibers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-   <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
-   <span class="n">fiber_radius</span><span class="o">=</span><span class="mf">62.5e-6</span>
-<span class="p">)</span>
-
-<span class="n">profile</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="mf">1.4444</span>
-
-<span class="n">fiber_loader</span> <span class="o">=</span> <span class="n">FiberLoader</span><span class="p">()</span>
-<span class="n">fibers</span> <span class="o">=</span> <span class="p">[</span>
-   <span class="n">fiber_loader</span><span class="o">.</span><span class="n">load_fiber</span><span class="p">(</span><span class="s1">'SMF28'</span><span class="p">,</span> <span class="n">clad_refractive_index</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">refractive_index</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">core_position</span><span class="p">)</span>
-   <span class="k">for</span> <span class="n">core_position</span> <span class="ow">in</span> <span class="n">profile</span><span class="o">.</span><span class="n">cores</span>
-<span class="p">]</span>
-
-<span class="n">geometry</span> <span class="o">=</span> <span class="n">Geometry</span><span class="p">(</span>
-   <span class="n">x_bounds</span><span class="o">=</span><span class="n">DomainAlignment</span><span class="o">.</span><span class="n">CENTERING</span><span class="p">,</span>
-   <span class="n">y_bounds</span><span class="o">=</span><span class="n">DomainAlignment</span><span class="o">.</span><span class="n">CENTERING</span><span class="p">,</span>
-   <span class="n">resolution</span><span class="o">=</span><span class="mi">350</span>
-<span class="p">)</span>
-
-<span class="n">geometry</span><span class="o">.</span><span class="n">add_structure</span><span class="p">(</span><span class="n">air_background</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="o">*</span><span class="n">fibers</span><span class="p">)</span>
-
-<span class="n">geometry</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
-
-<span class="n">geometry</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-</pre></div>
-</div>
-<p><img alt="Three-fiber fused cross-section and refractive-index mesh" src="https://github.com/MartinPdeS/FiberFusing/raw/master/docs/images/example_3x3.png" /></p>
-<p>For headless workflows, use <code class="docutils literal notranslate"><span class="pre">geometry.plot(show=False)</span></code> to obtain a Matplotlib
-figure without opening a window. See the
-<a class="reference external" href="https://martinpdes.github.io/FiberFusing/docs/latest/plotting.html">plotting guide</a>
-for supplied axes, styling, and export options.</p>
-</section>
-<section id="documentation-and-examples">
-<h2>Documentation and examples<a class="headerlink" href="#documentation-and-examples" title="Link to this heading">#</a></h2>
-<p>See the <a class="reference external" href="https://martinpdes.github.io/FiberFusing/docs/latest/">online documentation</a> for the API and
-numerical behavior, and the <a class="reference external" href="https://martinpdes.github.io/FiberFusing/docs/latest/gallery/index.html">example gallery</a>
-for runnable fiber configurations.</p>
-</section>
-<section id="developer-setup">
-<h2>Developer setup<a class="headerlink" href="#developer-setup" title="Link to this heading">#</a></h2>
-<p>Clone the repository, select Python 3.10 or newer, and install the development
-and testing dependencies:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/MartinPdeS/FiberFusing.git
-<span class="nb">cd</span><span class="w"> </span>FiberFusing
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[testing,dev,release]"</span>
-</pre></div>
-</div>
-<p>Run checks with the same interpreter:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MPLBACKEND</span><span class="o">=</span>Agg<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest
-python<span class="w"> </span>-m<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>FiberFusing<span class="w"> </span>tests
-make<span class="w"> </span>release-check<span class="w"> </span><span class="nv">PYTHON</span><span class="o">=</span>python
-</pre></div>
-</div>
-<p>See <code class="docutils literal notranslate"><span class="pre">CONTRIBUTING.md</span></code> for documentation builds, installed-package checks, and
-release commands. Versions are explicit and releases use the shared
-<code class="docutils literal notranslate"><span class="pre">martinpdes-maintenance</span></code> tool.</p>
-</section>
-<section id="contact">
-<h2>Contact<a class="headerlink" href="#contact" title="Link to this heading">#</a></h2>
-<p>For questions or contributions, open an issue on
-<a class="reference external" href="https://github.com/MartinPdeS/FiberFusing/issues">GitHub</a> or contact
-<a class="reference external" href="mailto:martin&#46;poinsinet-de-sivry&#37;&#52;&#48;polymtl&#46;ca?subject=FiberFusing">Martin Poinsinet de Sivry-Houle</a>.</p>
 <div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="gallery/index.html">Example gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gallery/index.html#materials-and-mesh-analysis">Materials and mesh analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gallery/index.html#fiber-arrangements">Fiber arrangements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
 </div>
 </section>
 </section>
@@ -651,11 +533,11 @@ release commands. Versions are explicit and releases use the shared
                   
 <div class="prev-next-area">
     <a class="right-next"
-       href="theory.html"
+       href="gallery/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Theoretical background</p>
+        <p class="prev-next-title">Example gallery</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -666,7 +548,7 @@ release commands. Versions are explicit and releases use the shared
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -678,13 +560,8 @@ release commands. Versions are explicit and releases use the shared
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#features">Features</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility">Python compatibility</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-simulation">First simulation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-and-examples">Documentation and examples</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#developer-setup">Developer setup</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contact">Contact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-mesh">Working with the mesh</a></li>
 </ul>
   </nav></div>
 
@@ -692,7 +569,7 @@ release commands. Versions are explicit and releases use the shared
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.9.9/docs/source/index.rst">
+    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.0/docs/source/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
@@ -726,8 +603,8 @@ release commands. Versions are explicit and releases use the shared
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

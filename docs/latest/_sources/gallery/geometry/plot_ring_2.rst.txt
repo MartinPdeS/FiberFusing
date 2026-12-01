@@ -22,7 +22,7 @@
 =================================
 This script demonstrates how to create and visualize a 2x2 ring geometry using the FiberFusing library.
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-49
+.. GENERATED FROM PYTHON SOURCE LINES 6-22
 
 
 
@@ -38,15 +38,9 @@ This script demonstrates how to create and visualize a 2x2 ring geometry using t
 .. code-block:: Python
 
 
-    from FiberFusing import Geometry, DomainAlignment, BackGround
-    from FiberFusing.fiber import FiberLoader
+    from FiberFusing import Geometry
     from FiberFusing.profile import Profile, StructureType
 
-
-    # Set up the background medium (air)
-    air_background = BackGround(refractive_index=1.0)
-
-    # Create the profile structure based on the fused fiber profile
     profile = Profile()
 
     profile.add_structure(
@@ -57,34 +51,13 @@ This script demonstrates how to create and visualize a 2x2 ring geometry using t
     )
 
     profile.refractive_index = 1.4444  # Refractive index of silica at the specified wavelength
-
-
-    # Load fibers (e.g., SMF-28) positioned at the cores of the profile structure
-    fiber_loader = FiberLoader()
-    fibers = [
-        fiber_loader.load_fiber('SMF28', clad_refractive_index=profile.refractive_index, position=core_position)
-        for core_position in profile.cores
-    ]
-
-    # Set up the geometry with the defined background, profile structure, and resolution
-    geometry = Geometry(
-        x_bounds=DomainAlignment.CENTERING,
-        y_bounds=DomainAlignment.CENTERING,
-        resolution=280
-    )
-
-    # Add the fibers to the geometry
-    geometry.add_structure(air_background, profile, *fibers)
-
-    geometry.initialize()
-
-    # Plot the resulting geometry
+    geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=280)
     geometry.plot()
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.294 seconds)
+   **Total running time of the script:** (0 minutes 0.654 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_ring_2.py:

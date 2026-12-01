@@ -1,13 +1,18 @@
 .. _source_code:
 
-Source Code
-===========
+API reference
+=============
 
-This section provides an overview of the primary classes used in the `FiberFusing` package. Each class includes detailed descriptions of its members and inherited members, organized by their source order for easy reference.
-
+Start with a profile to define core positions and a geometry to build the mesh.
 
 .. grid:: 1 2 3 3
    :gutter: 2
+
+   .. grid-item-card:: Profiles and catalog fibers
+      :link: code/profile
+      :link-type: doc
+
+      Arrange fibers and load material layers.
 
    .. grid-item-card:: Geometry
       :link: code/geometry
@@ -44,6 +49,7 @@ This section provides an overview of the primary classes used in the `FiberFusin
    :maxdepth: 2
    :caption: Classes and Modules
 
+   code/profile.rst
    code/geometry.rst
    code/coordinate_system.rst
    code/shapes.rst
