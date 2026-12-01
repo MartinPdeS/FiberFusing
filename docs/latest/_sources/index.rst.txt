@@ -7,38 +7,39 @@ defines the cladding boundary and core positions. A
 :class:`~FiberFusing.geometry.Geometry` combines that profile with catalog
 layers and the surrounding medium.
 
-Getting started
----------------
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-Install FiberFusing with Python 3.10 or later::
+   .. grid-item-card:: Get started
+      :link: getting_started
+      :link-type: doc
 
-    python -m pip install FiberFusing
+      Install the package and build a three-fiber ring.
 
-Open the `Colab notebook <https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb>`_
-to explore in a browser.
+   .. grid-item-card:: Follow the guide
+      :link: guide
+      :link-type: doc
 
-Run :ref:`sphx_glr_gallery_geometry_plot_ring_3.py` to build a three-fiber
-SMF28 ring and plot its mesh. Lengths in catalog examples are in meters.
-Use :doc:`plotting` to save a figure or supply your own Matplotlib axes.
+      Read a mesh, check core resolution, and plot the results.
 
-Working with the mesh
----------------------
+   .. grid-item-card:: Explore examples
+      :link: gallery/index
+      :link-type: doc
 
-* :ref:`sphx_glr_gallery_extra_plot_index_cross_section.py` shows how to
-  convert a physical position into a row of the mesh. The array uses
-  ``mesh[y_index, x_index]``. The coordinate vectors give sample locations
-  in meters and the array entries are dimensionless.
-* :ref:`sphx_glr_gallery_extra_plot_catalog_comparison.py` compares two
-  fibers with identical domain bounds, grid spacing, and cladding index.
-* :ref:`sphx_glr_gallery_geometry_plot_fusion_sweep.py` measures core
-  spacing and checks how core-area and centroid errors change with refinement.
-  See :doc:`theory` for the fusion model and its area diagnostic.
+      Run scripts for rings, linear arrays, and catalog fibers.
+
+   .. grid-item-card:: Look up the API
+      :link: code
+      :link-type: doc
+
+      Find constructors, parameters, and return values.
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
+   :hidden:
 
-   gallery/index
-   theory
-   plotting
-   code
-   references
+   Start <getting_started>
+   Guide <guide>
+   Examples <gallery/index>
+   API <code>
+   Resources <resources>

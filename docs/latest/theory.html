@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Theoretical background &#8212; FiberFusing 1.10.1 documentation</title>
+    <title>Theoretical background &#8212; FiberFusing 1.10.2 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=2a64854f"></script>
+    <script src="_static/documentation_options.js?v=0ad51fa4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,11 +62,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Plotting" href="plotting.html" />
-    <link rel="prev" title="1x1 Geometry Visualization" href="gallery/geometry/plot_single.html" />
+    <link rel="prev" title="Working with the mesh" href="guide.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.1" />
+  <meta name="docsearch:version" content="1.10.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -155,36 +155,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
-    Example gallery
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
   </a>
 </li>
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
-    Theoretical background
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="plotting.html">
-    Plotting
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="code.html">
-    API reference
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="references.html">
-    References
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
   </a>
 </li>
 
@@ -326,36 +326,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
-    Example gallery
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
   </a>
 </li>
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
-    Theoretical background
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="plotting.html">
-    Plotting
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="code.html">
-    API reference
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="references.html">
-    References
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
   </a>
 </li>
 
@@ -458,7 +458,11 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Theoretical background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
+</ul>
+</div>
 </nav></div>
     </div>
   
@@ -497,6 +501,9 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
+    
+    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">Working with the mesh</a></li>
+    
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Theoretical background</span></li>
   </ul>
 </nav>
@@ -572,12 +579,12 @@ in meters and refractive indices are dimensionless.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="gallery/geometry/plot_single.html"
+       href="guide.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">1x1 Geometry Visualization</p>
+        <p class="prev-next-title">Working with the mesh</p>
       </div>
     </a>
     <a class="right-next"
@@ -616,7 +623,7 @@ in meters and refractive indices are dimensionless.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.1/docs/source/theory.rst">
+    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.2/docs/source/theory.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

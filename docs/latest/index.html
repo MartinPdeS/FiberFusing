@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fused-fiber cross-sections &#8212; FiberFusing 1.10.1 documentation</title>
+    <title>Fused-fiber cross-sections &#8212; FiberFusing 1.10.2 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=2a64854f"></script>
+    <script src="_static/documentation_options.js?v=0ad51fa4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -61,11 +61,11 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Example gallery" href="gallery/index.html" />
+    <link rel="next" title="Getting started" href="getting_started.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.1" />
+  <meta name="docsearch:version" content="1.10.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -154,36 +154,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery/index.html">
-    Example gallery
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Theoretical background
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plotting.html">
-    Plotting
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="code.html">
-    API reference
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="references.html">
-    References
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
   </a>
 </li>
 
@@ -327,36 +327,36 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery/index.html">
-    Example gallery
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Theoretical background
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="plotting.html">
-    Plotting
+    Examples
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="code.html">
-    API reference
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="references.html">
-    References
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
   </a>
 </li>
 
@@ -481,43 +481,48 @@ two-dimensional Cartesian grid. A <a class="reference internal" href="code/profi
 defines the cladding boundary and core positions. A
 <a class="reference internal" href="code/geometry.html#FiberFusing.geometry.Geometry" title="FiberFusing.geometry.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a> combines that profile with catalog
 layers and the surrounding medium.</p>
-<section id="getting-started">
-<h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h2>
-<p>Install FiberFusing with Python 3.10 or later:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">FiberFusing</span>
-</pre></div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Get started</div>
+<p class="sd-card-text">Install the package and build a three-fiber ring.</p>
 </div>
-<p>Open the <a class="reference external" href="https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb">Colab notebook</a>
-to explore in a browser.</p>
-<p>Run <a class="reference internal" href="gallery/geometry/plot_ring_3.html#sphx-glr-gallery-geometry-plot-ring-3-py"><span class="std std-ref">Model a 3-fiber ring</span></a> to build a three-fiber
-SMF28 ring and plot its mesh. Lengths in catalog examples are in meters.
-Use <a class="reference internal" href="plotting.html"><span class="doc">Plotting</span></a> to save a figure or supply your own Matplotlib axes.</p>
-</section>
-<section id="working-with-the-mesh">
-<h2>Working with the mesh<a class="headerlink" href="#working-with-the-mesh" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="gallery/extra/plot_index_cross_section.html#sphx-glr-gallery-extra-plot-index-cross-section-py"><span class="std std-ref">Extract a horizontal refractive-index cross-section</span></a> shows how to
-convert a physical position into a row of the mesh. The array uses
-<code class="docutils literal notranslate"><span class="pre">mesh[y_index,</span> <span class="pre">x_index]</span></code>. The coordinate vectors give sample locations
-in meters and the array entries are dimensionless.</p></li>
-<li><p><a class="reference internal" href="gallery/extra/plot_catalog_comparison.html#sphx-glr-gallery-extra-plot-catalog-comparison-py"><span class="std std-ref">Compare two catalog fibers on the same grid</span></a> compares two
-fibers with identical domain bounds, grid spacing, and cladding index.</p></li>
-<li><p><a class="reference internal" href="gallery/geometry/plot_fusion_sweep.html#sphx-glr-gallery-geometry-plot-fusion-sweep-py"><span class="std std-ref">Core spacing and mesh accuracy across a fusion sweep</span></a> measures core
-spacing and checks how core-area and centroid errors change with refinement.
-See <a class="reference internal" href="theory.html"><span class="doc">Theoretical background</span></a> for the fusion model and its area diagnostic.</p></li>
-</ul>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="getting_started.html"><span class="doc">Getting started</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Follow the guide</div>
+<p class="sd-card-text">Read a mesh, check core resolution, and plot the results.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide.html"><span class="doc">Working with the mesh</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Explore examples</div>
+<p class="sd-card-text">Run scripts for rings, linear arrays, and catalog fibers.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/index.html"><span class="doc">Example gallery</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Look up the API</div>
+<p class="sd-card-text">Find constructors, parameters, and return values.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="code.html"><span class="doc">API reference</span></a></div>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="gallery/index.html">Example gallery</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gallery/index.html#materials-and-mesh-analysis">Materials and mesh analysis</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gallery/index.html#fiber-arrangements">Fiber arrangements</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical background</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="code.html">API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
-</ul>
 </div>
-</section>
 </section>
 
 
@@ -531,11 +536,11 @@ See <a class="reference internal" href="theory.html"><span class="doc">Theoretic
                   
 <div class="prev-next-area">
     <a class="right-next"
-       href="gallery/index.html"
+       href="getting_started.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Example gallery</p>
+        <p class="prev-next-title">Getting started</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -551,23 +556,10 @@ See <a class="reference internal" href="theory.html"><span class="doc">Theoretic
 
 
   <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-mesh">Working with the mesh</a></li>
-</ul>
-  </nav></div>
-
-  <div class="sidebar-secondary-item">
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.1/docs/source/index.rst">
+    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.2/docs/source/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
