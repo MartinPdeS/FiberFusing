@@ -1,9 +1,5 @@
-FiberFusing
-===========
-
-.. image:: _static/logo.png
-   :alt: FiberFusing
-   :width: 65%
+Fused-fiber cross-sections
+==========================
 
 Build fused-fiber cross-sections and sample their refractive index on a
 two-dimensional Cartesian grid. A :class:`~FiberFusing.profile.Profile`
