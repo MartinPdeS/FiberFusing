@@ -1,6 +1,6 @@
 package:
   name: fiberfusing
-  version: "1.10.0"
+  version: "1.10.1"
 
 source:
   path: ..
