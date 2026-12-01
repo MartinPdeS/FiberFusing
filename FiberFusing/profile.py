@@ -32,13 +32,13 @@ class Profile(OverlayStructureBaseClass):
     Parameters
     ----------
     tolerance_factor : float, optional
-        A tolerance value used in optimization algorithms to balance the area difference between added and removed
-        sections during the fusion process. Default is 1e-2.
+        Optimizer position tolerance as a fraction of core spacing. None uses the
+        structure default (1e-10).
     scale_down_position : float, optional
         Scaling factor to adjust the overall size of the assembly. Default is 1.
     """
 
-    def __init__(self, tolerance_factor: Optional[float] = 1e-2, scale_down_position: Optional[float] = 1):
+    def __init__(self, tolerance_factor: Optional[float] = None, scale_down_position: Optional[float] = 1):
         """
         Initialize the fiber and core lists and other structures immediately after the dataclass fields
         have been populated.
@@ -118,6 +118,11 @@ class Profile(OverlayStructureBaseClass):
         if self._clad_structure is None:
             self._clad_structure = union_geometries(*self.structure_list)
         return self._clad_structure
+
+    @property
+    def refractive_index_list(self) -> list[float]:
+        """Return the dimensionless index of the fused cladding as a one-item list."""
+        return [self.refractive_index]
 
     @property
     def structure_dictionary(self) -> Dict[str, Dict[str, object]]:
@@ -269,7 +274,7 @@ class Profile(OverlayStructureBaseClass):
 
     def add_structure(
         self,
-        structure_type: str,
+        structure_type: StructureType,
         number_of_fibers: int,
         fiber_radius: float,
         fusion_degree: float = 0.0,
@@ -282,8 +287,8 @@ class Profile(OverlayStructureBaseClass):
 
         Parameters
         ----------
-        structure_type : str
-            The type of structure to add ('ring' or 'line').
+        structure_type : StructureType
+            Use StructureType.CIRCULAR for a ring or StructureType.LINEAR for a line.
         number_of_fibers : int
             Number of fibers in the structure.
         fiber_radius : float
@@ -295,7 +300,7 @@ class Profile(OverlayStructureBaseClass):
         position_shift : list of float, optional
             A 2D vector [x, y] to shift the entire structure. Default is [0, 0].
         angle_shift : float, optional
-            The angle by which to rotate the structure. Default is 0.0.
+            Counterclockwise rotation of the arrangement in degrees. Default is 0.0.
 
         Returns
         -------
@@ -313,18 +318,12 @@ class Profile(OverlayStructureBaseClass):
             raise ValueError("scale_position must be finite and positive.")
         if np.shape(position_shift) != (2,) or not np.all(np.isfinite(position_shift)) or not np.isfinite(angle_shift):
             raise ValueError("Positions and angles must be finite.")
+        options = {} if self.tolerance_factor is None else {"tolerance_factor": self.tolerance_factor}
         match structure_type:
             case StructureType.CIRCULAR:
-                structure = FiberRing(
-                    number_of_fibers=number_of_fibers,
-                    fiber_radius=fiber_radius,
-                angle_shift=angle_shift
-            )
+                structure = FiberRing(number_of_fibers, fiber_radius, angle_shift=angle_shift, **options)
             case StructureType.LINEAR:
-                structure = FiberLine(
-                    number_of_fibers=number_of_fibers,
-                    fiber_radius=fiber_radius
-                )
+                structure = FiberLine(number_of_fibers, fiber_radius, rotation_angle=angle_shift, **options)
             case _:
                 raise ValueError(f"Unsupported structure type: {structure_type}. Use 'circular' or 'linear'.")
 
@@ -355,6 +354,7 @@ class Profile(OverlayStructureBaseClass):
 
     @property
     def cores(self) -> List:
+        """Return the shifted core points in fiber assembly order."""
         return [fiber.shifted_core for fiber in self.fiber_list]
 
     def get_core_positions(self) -> List[Tuple[float, float]]:

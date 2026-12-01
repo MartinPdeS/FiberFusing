@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from typing import List, Optional, Tuple, Union
+from typing import TYPE_CHECKING, List, Optional, Tuple, Union
 from enum import Enum
 import numpy
 from scipy.ndimage import gaussian_filter
@@ -12,10 +12,12 @@ from mpl_toolkits.axes_grid1 import make_axes_locatable
 from pydantic import field_validator
 from pydantic.dataclasses import dataclass
 from FiberFusing.plottings import plotting
-
-
 from FiberFusing.coordinate_system import CoordinateSystem
 from FiberFusing.utils import config_dict
+
+
+if TYPE_CHECKING:
+    from FiberFusing.profile import Profile
 
 
 class DomainAlignment(Enum):
@@ -66,6 +68,43 @@ class Geometry:
         """Initialize geometry after model validation."""
         self.structure_list = list()
 
+    @classmethod
+    def from_profile(
+        cls, *, profile: "Profile", fiber_name: str, background_index: float = 1.0, **geometry_options
+    ) -> "Geometry":
+        """Build an initialized mesh with one catalog fiber at each shifted core.
+
+        Parameters
+        ----------
+        profile : Profile
+            Fused cladding in meters with its refractive_index already assigned.
+        fiber_name : str
+            Catalog name, for example SMF28. The profile replaces the outermost
+            catalog layer. Remaining layers retain their catalog radii in meters.
+        background_index : float, optional
+            Dimensionless background refractive index. Defaults to air (1.0).
+        **geometry_options
+            Geometry constructor options, including resolution and domain bounds.
+
+        Returns
+        -------
+        Geometry
+            Initialized geometry with a dimensionless index mesh of shape (ny, nx).
+        """
+        from FiberFusing.fiber import FiberLoader
+
+        loader = FiberLoader()
+        catalog = loader.load_fiber_as_dict(fiber_name, clad_refractive_index=profile.refractive_index)
+        inner_layers = list(catalog["layers"].values())[1:]
+        geometry = cls(**geometry_options)
+        geometry.add_structure(FiberFusing.BackGround(refractive_index=background_index), profile)
+        if inner_layers:
+            for core in profile.cores:
+                fiber = loader.make_fiber(inner_layers, profile.refractive_index, position=(core.x, core.y))
+                geometry.add_structure(fiber)
+        geometry.initialize()
+        return geometry
+
     def add_structure(self, *structure: object) -> None:
         """
         Add a structure to the internal structure list.
@@ -106,19 +145,7 @@ class Geometry:
         Initialize the geometry by generating the coordinate system and mesh.
         This method calculates the boundaries based on the defined structures and sets up the coordinate system.
         """
-        x_min, y_min, x_max, y_max = self.get_boundaries()
-
-        self.coordinate_system = CoordinateSystem(
-            x_min=x_min,
-            x_max=x_max,
-            y_min=y_min,
-            y_max=y_max,
-            nx=self.resolution,
-            ny=self.resolution,
-        )
-
-        self.coordinate_system.center(factor=self.boundary_pad_factor)
-        self.apply_boundary_settings()
+        self.update_coordinate_system()
         self.mesh = self.generate_mesh()
 
     def update_coordinate_system(self) -> None:
@@ -254,11 +281,7 @@ class Geometry:
         float
             Maximum refractive index.
         """
-        return max(
-            refractive_index
-            for obj in self.structure_list
-            for refractive_index in obj.refractive_index_list
-        )
+        return max(self.get_index_range())
 
     @property
     def refractive_index_minimum(self) -> float:
@@ -270,23 +293,33 @@ class Geometry:
         float
             Minimum refractive index.
         """
-        return min(
-            refractive_index
-            for obj in self.structure_list
-            if not isinstance(obj, FiberFusing.background.BackGround)
-            for refractive_index in obj.refractive_index_list
-        )
+        return min(self.get_index_range(include_background=False))
 
-    def get_index_range(self) -> List[float]:
+    def get_index_range(self, *, include_background: bool = True) -> List[float]:
         """
-        Get a list of all refractive indices associated with the elements of the geometry.
+        Collect the assigned material indices in structure and layer order.
+
+        Parameters
+        ----------
+        include_background : bool, optional
+            Include the surrounding medium. Defaults to True.
 
         Returns
         -------
         List[float]
-            List of refractive indices.
+            Dimensionless indices including both endpoints
+            of each graded layer. Repeated values are retained.
         """
-        return [float(obj.refractive_index) for obj in self.structure_list]
+        indices = []
+        for structure in self.structure_list:
+            if not include_background and isinstance(structure, FiberFusing.BackGround):
+                continue
+            layer_indices = getattr(structure, "refractive_index_list", None)
+            if layer_indices is not None:
+                indices.extend(layer_indices)
+            else:
+                indices.append(float(structure.refractive_index))
+        return indices
 
     def rotate(self, angle: float) -> None:
         """
@@ -360,9 +393,9 @@ class Geometry:
         AttributeError
             If the coordinate system has not been generated before calling this method.
         """
-        if not hasattr(self, "coordinate_system"):
+        if self.coordinate_system is None:
             raise AttributeError(
-                "Coordinate system has not been generated. Call generate_coordinate_system() first."
+                "Coordinate system has not been generated. Call initialize() first."
             )
 
         mesh = self.rasterize_polygons()

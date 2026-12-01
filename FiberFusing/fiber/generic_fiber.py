@@ -66,9 +66,19 @@ class GenericFiber():
         return [s for s in self.structure_list if s.name not in ['air']]
 
     @property
-    def refractive_index_list(self) -> list:
-        """Returns a list of refractive indices of the fiber structures."""
-        return [struct.index for struct in self.fiber_structure]
+    def refractive_index_list(self) -> list[float]:
+        """Return dimensionless layer indices in definition order, excluding air.
+
+        Graded layers contribute both their inside and outside values.
+        """
+        indices = []
+        for layer in self.fiber_structure:
+            index = layer.refractive_index
+            if isinstance(index, GradedIndex):
+                indices.extend((index.inside, index.outside))
+            else:
+                indices.append(index)
+        return indices
 
     @property
     def inner_structure(self) -> list:

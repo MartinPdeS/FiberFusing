@@ -8,7 +8,8 @@ import logging
 from scipy.optimize import minimize_scalar
 from pydantic.dataclasses import dataclass
 from pydantic import ConfigDict
-
+from shapely import affinity
+from shapely.geometry import box
 import FiberFusing as ff
 from FiberFusing import utils
 from FiberFusing.shapes.circle import Circle
@@ -373,61 +374,36 @@ class Connection:
         """
         logging.info("Starting core position optimization...")
 
-        result = minimize_scalar(
-            self._compute_area_mismatch_cost,
-            bounds=(0.50001, 0.99),
-            method='bounded',
-            options={'xatol': tolerance}
+        line = self.extended_center_line
+        start, end = line.boundary
+        angle = np.arctan2(end.y - start.y, end.x - start.x)
+        aligned = affinity.rotate(
+            self.total_area._shapely_object, -angle, origin=(start.x, start.y), use_radians=True
         )
+        x_min, y_min, _, y_max = aligned.bounds
+        length = line.length
+        target_area = self.fiber0.area / 2
 
-        if result.success and np.isfinite(result.x) and np.isfinite(result.fun):
-            self._compute_area_mismatch_cost(result.x)
-            logging.info(f"Optimization successful: cost={result.fun:.2e}")
-            # Apply optimized shifts
-            if self.core_shift:
-                self.fiber0.shifted_core += self.core_shift[0]
-                self.fiber1.shifted_core += self.core_shift[1]
-        else:
+        def area_mismatch(fraction: float) -> float:
+            """Return the absolute cap-area error in squared geometry units."""
+            cut = start.x + (1 - fraction) * length
+            # A cut may produce several pieces on the same side of a small hole.
+            # Integrate the whole cap, including every disconnected piece.
+            cap = aligned.intersection(box(min(x_min, cut), y_min, cut, y_max))
+            return abs(cap.area - target_area)
+
+        result = minimize_scalar(
+            area_mismatch, bounds=(0.50001, 0.99), method="bounded", options={"xatol": tolerance}
+        )
+        if not result.success or not np.isfinite(result.x) or not np.isfinite(result.fun):
             raise RuntimeError(f"Core optimization failed: {result.message}")
 
-    def _compute_area_mismatch_cost(self, x: float) -> float:
-        """
-        Compute area mismatch cost for optimization.
-
-        Parameters
-        ----------
-        x : float
-            Optimization parameter (0 to 1).
-
-        Returns
-        -------
-        float
-            Cost value to minimize.
-        """
-        # Get split positions
-        line = self.extended_center_line
-        position0 = line.get_position_parametrization(1 - x)
-        position1 = line.get_position_parametrization(x)
-
-        # Calculate small section area
-        small_section = self.split_geometry(
-            geometry=self.total_area,
-            position=position0,
-            return_largest=False
-        )
-
-        # Compute cost and store shifts
-        target_area = self.fiber0.area / 2.0
-        cost = abs(small_section.area - target_area)
-
         self.core_shift = (
-            position0 - self.fiber0.center,
-            position1 - self.fiber1.center
+            line.get_position_parametrization(1 - result.x) - self.fiber0.center,
+            line.get_position_parametrization(result.x) - self.fiber1.center,
         )
-
-        logging.debug(f"Optimization step: x={x:.3f}, cost={cost:.2e}")
-
-        return cost
+        self.fiber0.shifted_core += self.core_shift[0]
+        self.fiber1.shifted_core += self.core_shift[1]
 
     # =============================================================================
     # UTILITY METHODS
