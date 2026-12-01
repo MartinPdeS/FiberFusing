@@ -5,6 +5,11 @@
     "url": "https://martinpdes.github.io/FiberFusing/docs/latest"
   },
   {
+    "name": "v1.10.1",
+    "version": "v1.10.1",
+    "url": "https://martinpdes.github.io/FiberFusing/docs/v1.10.1"
+  },
+  {
     "name": "v1.10.0",
     "version": "v1.10.0",
     "url": "https://martinpdes.github.io/FiberFusing/docs/v1.10.0"
@@ -23,10 +28,5 @@
     "name": "v1.9.7",
     "version": "v1.9.7",
     "url": "https://martinpdes.github.io/FiberFusing/docs/v1.9.7"
-  },
-  {
-    "name": "v1.9.5",
-    "version": "v1.9.5",
-    "url": "https://martinpdes.github.io/FiberFusing/docs/v1.9.5"
   }
 ]
