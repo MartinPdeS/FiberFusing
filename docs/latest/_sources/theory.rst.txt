@@ -4,8 +4,24 @@ Theoretical background
 ======================
 
 
-Numerical behavior and diagnostics
+From fusion degree to core spacing
 ----------------------------------
+
+In the initial arrangement, two adjacent fibers of radius :math:`R` touch at
+a center separation of :math:`2R`. For a dimensionless fusion degree
+:math:`f` between zero and one, the model scales the center positions by
+
+.. math::
+
+   s(f) = 1 - (2 - \sqrt{2})f.
+
+At :math:`R = 62.5` µm and :math:`f = 0.4`, neighboring fiber centers are
+therefore about 95.7 µm apart before the core-position optimization. The
+three-fiber ring ends with about 97.3 µm between shifted cores. Use
+``profile.cores`` when placing optical layers or measuring final core spacing.
+
+Cladding area conservation
+--------------------------
 
 Fusion moves equal-radius fiber centers closer together, then optimizes the
 virtual connections to restore the summed area of the original fiber polygons.
@@ -24,6 +40,9 @@ is not appended to a profile. Solver success alone does not impose a universal
 residual threshold, so applications should check the reported relative error
 against their required accuracy.
 
+Moving a finished profile
+-------------------------
+
 Profile rotation uses degrees about the origin. Translation and rotation move
 both nominal and shifted cores exactly once and preserve areas. Position scaling
 moves fiber centers about the origin while retaining fiber radii. It recomputes
@@ -38,6 +57,9 @@ pass a NumPy ``Generator`` using ``rng=``. Nominal cores remain unchanged, repea
 calls replace rather than accumulate offsets, and zero leaves existing shifted
 cores unchanged. This replaces the former positive-only, global-RNG behavior.
 Use the same coordinate units for the factor and geometry.
+
+Sampling the optical layers
+---------------------------
 
 Raster masks approximate the polygon on the supplied sampling grid. Refine the
 grid to assess discretization error; individual refinements need not improve

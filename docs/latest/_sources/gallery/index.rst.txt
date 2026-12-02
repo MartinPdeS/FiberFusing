@@ -193,6 +193,23 @@ core spacing across geometries and estimate the sampling error in a small core.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the same three SMF28 fibers at three fusion degrees. Keep the field of view, cladding index, and grid spacing fixed across all panels.">
+
+.. only:: html
+
+  .. image:: /gallery/geometry/images/thumb/sphx_glr_plot_compare_fusion_thumb.png
+    :alt:
+
+  :doc:`/gallery/geometry/plot_compare_fusion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How fusion changes a three-fiber ring</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Three identical SMF28 fibers form an equilateral ring. The shortest pairwise distance measures the core spacing. The area residual compares the fused polygon to the summed areas of the original fiber polygons.">
 
 .. only:: html

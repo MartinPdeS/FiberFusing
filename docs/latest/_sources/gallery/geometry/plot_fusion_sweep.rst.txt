@@ -25,13 +25,15 @@ Three identical SMF28 fibers form an equilateral ring. The shortest pairwise
 distance measures the core spacing. The area residual compares the fused
 polygon to the summed areas of the original fiber polygons.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-38
+.. GENERATED FROM PYTHON SOURCE LINES 9-40
 
 .. code-block:: Python
 
 
     import matplotlib.pyplot as plt
     import numpy as np
+    from matplotlib.colors import ListedColormap
+    from matplotlib.patches import Circle
     from scipy.spatial.distance import pdist
     from FiberFusing import Geometry
     from FiberFusing.profile import Profile, StructureType
@@ -70,21 +72,23 @@ polygon to the summed areas of the original fiber polygons.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-43
+.. GENERATED FROM PYTHON SOURCE LINES 41-45
 
 At fusion degree 0.4, compare the sampled area of each isolated core to its
 circular area and its sampled centroid to the modeled position. Report the
 worst core for each error. Boundary pixels can move in or out on refinement,
 so individual refinements need not reduce both errors.
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-61
+.. GENERATED FROM PYTHON SOURCE LINES 45-79
 
 .. code-block:: Python
 
     profile = profiles[fusion_degrees.index(0.4)]
     core_radius = 4.1e-6  # SMF28 catalog radius in meters
     print("Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)")
-    for resolution in (101, 251, 501):
+    upper_core = max(profile.cores, key=lambda core: core.y)
+    figure, axes = plt.subplots(1, 3, figsize=(9, 3.5), sharex=True, sharey=True, layout="constrained")
+    for axis, resolution in zip(axes, (101, 251, 501)):
         geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=resolution)
         grid = geometry.coordinate_system
         rows, columns = np.nonzero(geometry.mesh > profile.refractive_index)
@@ -100,7 +104,26 @@ so individual refinements need not reduce both errors.
               f"{2*core_radius/grid.dx:4.1f}, {2*core_radius/grid.dy:4.1f}            "
               f"{max(area_errors):7.2%}              {max(centroid_errors)*1e6:.3f}")
 
+        # Display the original grid samples around the upper core.
+        x_um = (grid.x_vector - upper_core.x) * 1e6
+        y_um = (grid.y_vector - upper_core.y) * 1e6
+        columns = abs(x_um) <= 9
+        rows = abs(y_um) <= 9
+        sampled_core = geometry.mesh[np.ix_(rows, columns)] > profile.refractive_index
+        axis.pcolormesh(x_um[columns], y_um[rows], sampled_core, shading="nearest",
+                        cmap=ListedColormap(["#fafafa", "#77b4cb"]), vmin=0, vmax=1)
+        axis.add_patch(Circle((0, 0), core_radius * 1e6, fill=False, edgecolor="#833810", linewidth=1.6))
+        axis.set(aspect="equal", xlim=(-7, 7), ylim=(-7, 7), xlabel="x from center (µm)",
+                 title=f"{resolution} × {resolution} grid")
+    axes[0].set_ylabel("y from center (µm)")
+    plt.show()
 
+
+
+.. image-sg:: /gallery/geometry/images/sphx_glr_plot_fusion_sweep_002.png
+   :alt: 101 × 101 grid, 251 × 251 grid, 501 × 501 grid
+   :srcset: /gallery/geometry/images/sphx_glr_plot_fusion_sweep_002.png
+   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
@@ -118,7 +141,7 @@ so individual refinements need not reduce both errors.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 9.704 seconds)
+   **Total running time of the script:** (0 minutes 10.742 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_fusion_sweep.py:

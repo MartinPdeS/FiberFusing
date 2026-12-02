@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Theoretical background &#8212; FiberFusing 1.10.2 documentation</title>
+    <title>Theoretical background &#8212; FiberFusing 1.10.3 documentation</title>
   
   
   
@@ -44,16 +44,17 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=0ad51fa4"></script>
+    <script src="_static/documentation_options.js?v=a3956bc2"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'theory';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.2" />
+  <meta name="docsearch:version" content="1.10.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -523,8 +524,20 @@
                   
   <section id="theoretical-background">
 <span id="theory"></span><h1>Theoretical background<a class="headerlink" href="#theoretical-background" title="Link to this heading">#</a></h1>
-<section id="numerical-behavior-and-diagnostics">
-<h2>Numerical behavior and diagnostics<a class="headerlink" href="#numerical-behavior-and-diagnostics" title="Link to this heading">#</a></h2>
+<section id="from-fusion-degree-to-core-spacing">
+<h2>From fusion degree to core spacing<a class="headerlink" href="#from-fusion-degree-to-core-spacing" title="Link to this heading">#</a></h2>
+<p>In the initial arrangement, two adjacent fibers of radius <span class="math notranslate nohighlight">\(R\)</span> touch at
+a center separation of <span class="math notranslate nohighlight">\(2R\)</span>. For a dimensionless fusion degree
+<span class="math notranslate nohighlight">\(f\)</span> between zero and one, the model scales the center positions by</p>
+<div class="math notranslate nohighlight">
+\[s(f) = 1 - (2 - \sqrt{2})f.\]</div>
+<p>At <span class="math notranslate nohighlight">\(R = 62.5\)</span> µm and <span class="math notranslate nohighlight">\(f = 0.4\)</span>, neighboring fiber centers are
+therefore about 95.7 µm apart before the core-position optimization. The
+three-fiber ring ends with about 97.3 µm between shifted cores. Use
+<code class="docutils literal notranslate"><span class="pre">profile.cores</span></code> when placing optical layers or measuring final core spacing.</p>
+</section>
+<section id="cladding-area-conservation">
+<h2>Cladding area conservation<a class="headerlink" href="#cladding-area-conservation" title="Link to this heading">#</a></h2>
 <p>Fusion moves equal-radius fiber centers closer together, then optimizes the
 virtual connections to restore the summed area of the original fiber polygons.
 This is a geometric model, rather than a general physical simulation of glass
@@ -540,6 +553,9 @@ Optimizer failure or nonfinite results raise <code class="docutils literal notra
 is not appended to a profile. Solver success alone does not impose a universal
 residual threshold, so applications should check the reported relative error
 against their required accuracy.</p>
+</section>
+<section id="moving-a-finished-profile">
+<h2>Moving a finished profile<a class="headerlink" href="#moving-a-finished-profile" title="Link to this heading">#</a></h2>
 <p>Profile rotation uses degrees about the origin. Translation and rotation move
 both nominal and shifted cores exactly once and preserve areas. Position scaling
 moves fiber centers about the origin while retaining fiber radii. It recomputes
@@ -553,6 +569,9 @@ pass a NumPy <code class="docutils literal notranslate"><span class="pre">Genera
 calls replace rather than accumulate offsets, and zero leaves existing shifted
 cores unchanged. This replaces the former positive-only, global-RNG behavior.
 Use the same coordinate units for the factor and geometry.</p>
+</section>
+<section id="sampling-the-optical-layers">
+<h2>Sampling the optical layers<a class="headerlink" href="#sampling-the-optical-layers" title="Link to this heading">#</a></h2>
 <p>Raster masks approximate the polygon on the supplied sampling grid. Refine the
 grid to assess discretization error; individual refinements need not improve
 monotonically because boundary pixels change discretely.</p>
@@ -615,7 +634,10 @@ in meters and refractive indices are dimensionless.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-behavior-and-diagnostics">Numerical behavior and diagnostics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-fusion-degree-to-core-spacing">From fusion degree to core spacing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cladding-area-conservation">Cladding area conservation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-a-finished-profile">Moving a finished profile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling-the-optical-layers">Sampling the optical layers</a></li>
 </ul>
   </nav></div>
 
@@ -623,7 +645,7 @@ in meters and refractive indices are dimensionless.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.2/docs/source/theory.rst">
+    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.3/docs/source/theory.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

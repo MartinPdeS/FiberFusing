@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; FiberFusing 1.10.2 documentation</title>
+    <title>Build your first fused-fiber mesh &#8212; FiberFusing 1.10.3 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=0ad51fa4"></script>
+    <script src="_static/documentation_options.js?v=a3956bc2"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.2" />
+  <meta name="docsearch:version" content="1.10.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -497,7 +497,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Getting started</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Build your first fused-fiber mesh</span></li>
   </ul>
 </nav>
 </div>
@@ -514,17 +514,64 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="getting-started">
-<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
-<p>Install FiberFusing with Python 3.10 or later:</p>
+  <section id="build-your-first-fused-fiber-mesh">
+<h1>Build your first fused-fiber mesh<a class="headerlink" href="#build-your-first-fused-fiber-mesh" title="Link to this heading">#</a></h1>
+<p>Start with three SMF28 fibers in air. The goal is to obtain a two-dimensional
+array of refractive indices and locate its samples in physical space. Install
+FiberFusing with Python 3.10 or later:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">FiberFusing</span>
 </pre></div>
 </div>
-<p>Open the <a class="reference external" href="https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb">Colab notebook</a>
+<p>You can also open the <a class="reference external" href="https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb">Colab notebook</a>
 to explore in a browser.</p>
-<p>Run <a class="reference internal" href="gallery/geometry/plot_ring_3.html#sphx-glr-gallery-geometry-plot-ring-3-py"><span class="std std-ref">Model a 3-fiber ring</span></a> to build a three-fiber
-SMF28 ring and plot its mesh. Lengths in catalog examples are in meters.
-Use <a class="reference internal" href="plotting.html"><span class="doc">Plotting</span></a> to save a figure or supply your own Matplotlib axes.</p>
+<section id="set-the-glass-geometry">
+<h2>Set the glass geometry<a class="headerlink" href="#set-the-glass-geometry" title="Link to this heading">#</a></h2>
+<p>SMF28 has a 125 µm cladding diameter in the bundled catalog. The profile
+takes a <strong>radius in meters</strong>, so pass <code class="docutils literal notranslate"><span class="pre">62.5e-6</span></code>. A circular arrangement
+of three fibers puts their centers at the vertices of an equilateral triangle.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span><span class="p">,</span> <span class="n">StructureType</span>
+
+<span class="n">profile</span> <span class="o">=</span> <span class="n">Profile</span><span class="p">()</span><span class="o">.</span><span class="n">add_structure</span><span class="p">(</span>
+    <span class="n">structure_type</span><span class="o">=</span><span class="n">StructureType</span><span class="o">.</span><span class="n">CIRCULAR</span><span class="p">,</span>
+    <span class="n">number_of_fibers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">fiber_radius</span><span class="o">=</span><span class="mf">62.5e-6</span><span class="p">,</span>
+    <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">profile</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="mf">1.4444</span>
+<span class="k">for</span> <span class="n">core</span> <span class="ow">in</span> <span class="n">profile</span><span class="o">.</span><span class="n">cores</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">core</span><span class="o">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">core</span><span class="o">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">) µm"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The three coordinates locate the cores after fusion. At this degree their
+nearest-neighbor spacing is about 97.3 µm. To build a row of fibers, change
+the arrangement to <code class="docutils literal notranslate"><span class="pre">StructureType.LINEAR</span></code>.</p>
+</section>
+<section id="place-the-materials-and-sample-them">
+<h2>Place the materials and sample them<a class="headerlink" href="#place-the-materials-and-sample-them" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">geometry</span> <span class="o">=</span> <span class="n">Geometry</span><span class="o">.</span><span class="n">from_profile</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mi">350</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">coordinate_system</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">get_index_range</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>The mesh has 350 rows along y and 350 columns along x. The material list
+starts with air (1.0) and fused cladding (1.4444), followed by an index of
+about 1.45117 for each core. The loader uses the catalog numerical aperture
+of 0.14 and the supplied cladding index to calculate the core index.</p>
+<figure class="align-default" id="id1">
+<img alt="Geometric outlines and core centers alongside the rasterized index mesh for the three-fiber ring." src="_images/sphx_glr_plot_ring_3_001.png" />
+<figcaption>
+<p><span class="caption-text">The left panel shows the constituent fiber outlines inside the fused boundary.
+The right panel shows the refractive index assigned to each sample. The cores
+occupy only a few pixels at this scale.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Save the two panels from a script with <code class="docutils literal notranslate"><span class="pre">geometry.plot(show=False).savefig(&quot;ring.png&quot;)</span></code>.
+To extract numbers from the same mesh, continue to <a class="reference internal" href="guide.html"><span class="doc">Working with the mesh</span></a>. The
+<a class="reference internal" href="gallery/geometry/plot_ring_3.html#sphx-glr-gallery-geometry-plot-ring-3-py"><span class="std std-ref">complete ring example</span></a> includes
+a downloadable script.</p>
+</section>
 </section>
 
 
@@ -567,10 +614,23 @@ Use <a class="reference internal" href="plotting.html"><span class="doc">Plottin
 
 
   <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-the-glass-geometry">Set the glass geometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#place-the-materials-and-sample-them">Place the materials and sample them</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.2/docs/source/getting_started.rst">
+    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.3/docs/source/getting_started.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

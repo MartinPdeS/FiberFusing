@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fiber arrangements &#8212; FiberFusing 1.10.2 documentation</title>
+    <title>Fiber arrangements &#8212; FiberFusing 1.10.3 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=0ad51fa4"></script>
+    <script src="../../_static/documentation_options.js?v=a3956bc2"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -61,12 +61,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Core spacing and mesh accuracy across a fusion sweep" href="plot_fusion_sweep.html" />
+    <link rel="next" title="How fusion changes a three-fiber ring" href="plot_compare_fusion.html" />
     <link rel="prev" title="Effect of translation" href="../extra/structure_shift.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.2" />
+  <meta name="docsearch:version" content="1.10.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -470,6 +470,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Fiber arrangements</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="plot_compare_fusion.html">How fusion changes a three-fiber ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_line_3.html">3x3 Line - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_line_4.html">4x4 Line - Geometry Visualization</a></li>
@@ -547,7 +548,10 @@
 <span id="geometry-index"></span><span id="sphx-glr-gallery-geometry"></span><h1>Fiber arrangements<a class="headerlink" href="#fiber-arrangements" title="Link to this heading">#</a></h1>
 <p>Build single fibers, linear arrays, and rings. Use the fusion sweep to compare
 core spacing across geometries and estimate the sampling error in a small core.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Three identical SMF28 fibers form an equilateral ring. The shortest pairwise distance measures the core spacing. The area residual compares the fused polygon to the summed areas of the original fiber polygons."><img alt="" src="../../_images/sphx_glr_plot_fusion_sweep_thumb.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Compare the same three SMF28 fibers at three fusion degrees. Keep the field of view, cladding index, and grid spacing fixed across all panels."><img alt="" src="../../_images/sphx_glr_plot_compare_fusion_thumb.png" />
+<p><a class="reference internal" href="plot_compare_fusion.html"><span class="doc">How fusion changes a three-fiber ring</span></a></p>
+  <div class="sphx-glr-thumbnail-title">How fusion changes a three-fiber ring</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Three identical SMF28 fibers form an equilateral ring. The shortest pairwise distance measures the core spacing. The area residual compares the fused polygon to the summed areas of the original fiber polygons."><img alt="" src="../../_images/sphx_glr_plot_fusion_sweep_thumb.png" />
 <p><a class="reference internal" href="plot_fusion_sweep.html"><span class="doc">Core spacing and mesh accuracy across a fusion sweep</span></a></p>
   <div class="sphx-glr-thumbnail-title">Core spacing and mesh accuracy across a fusion sweep</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="3x3 Line - Geometry Visualization"><img alt="" src="../../_images/sphx_glr_plot_line_3_thumb.png" />
@@ -604,11 +608,11 @@ core spacing across geometries and estimate the sampling error in a small core.<
       </div>
     </a>
     <a class="right-next"
-       href="plot_fusion_sweep.html"
+       href="plot_compare_fusion.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Core spacing and mesh accuracy across a fusion sweep</p>
+        <p class="prev-next-title">How fusion changes a three-fiber ring</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -627,7 +631,7 @@ core spacing across geometries and estimate the sampling error in a small core.<
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.2/docs/source/gallery/geometry/index.rst">
+    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.3/docs/source/gallery/geometry/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

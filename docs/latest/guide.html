@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Working with the mesh &#8212; FiberFusing 1.10.2 documentation</title>
+    <title>Working with the mesh &#8212; FiberFusing 1.10.3 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=0ad51fa4"></script>
+    <script src="_static/documentation_options.js?v=a3956bc2"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,11 +62,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Theoretical background" href="theory.html" />
-    <link rel="prev" title="Getting started" href="getting_started.html" />
+    <link rel="prev" title="Build your first fused-fiber mesh" href="getting_started.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.2" />
+  <meta name="docsearch:version" content="1.10.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -520,23 +520,79 @@
                   
   <section id="working-with-the-mesh">
 <h1>Working with the mesh<a class="headerlink" href="#working-with-the-mesh" title="Link to this heading">#</a></h1>
-<ul class="simple">
-<li><p><a class="reference internal" href="gallery/extra/plot_index_cross_section.html#sphx-glr-gallery-extra-plot-index-cross-section-py"><span class="std std-ref">Extract a horizontal refractive-index cross-section</span></a> shows how to
-convert a physical position into a row of the mesh. The array uses
-<code class="docutils literal notranslate"><span class="pre">mesh[y_index,</span> <span class="pre">x_index]</span></code>. The coordinate vectors give sample locations
-in meters and the array entries are dimensionless.</p></li>
-<li><p><a class="reference internal" href="gallery/extra/plot_catalog_comparison.html#sphx-glr-gallery-extra-plot-catalog-comparison-py"><span class="std std-ref">Compare two catalog fibers on the same grid</span></a> compares two
-fibers with identical domain bounds, grid spacing, and cladding index.</p></li>
-<li><p><a class="reference internal" href="gallery/geometry/plot_fusion_sweep.html#sphx-glr-gallery-geometry-plot-fusion-sweep-py"><span class="std std-ref">Core spacing and mesh accuracy across a fusion sweep</span></a> measures core
-spacing and checks how core-area and centroid errors change with refinement.
-See <a class="reference internal" href="theory.html"><span class="doc">Theoretical background</span></a> for the fusion model and its area diagnostic.</p></li>
-</ul>
+<section id="locate-a-cut-through-a-core">
+<h2>Locate a cut through a core<a class="headerlink" href="#locate-a-cut-through-a-core" title="Link to this heading">#</a></h2>
+<p>A small core can disappear from a line cut simply because the cut passes beside
+it. Starting with the three-fiber <code class="docutils literal notranslate"><span class="pre">profile</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry</span></code> from
+<a class="reference internal" href="getting_started.html"><span class="doc">Build your first fused-fiber mesh</span></a>, select the upper core and find the nearest sampled row.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">core</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">cores</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">point</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">coordinate_system</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">y_vector</span> <span class="o">-</span> <span class="n">core</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+<span class="n">x_um</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">x_vector</span> <span class="o">*</span> <span class="mf">1e6</span>
+<span class="n">index_along_x</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="p">:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cut at y = </span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">y_vector</span><span class="p">[</span><span class="n">row</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> µm"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">index_along_x</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Each value in <code class="docutils literal notranslate"><span class="pre">index_along_x</span></code> belongs to the corresponding position in
+<code class="docutils literal notranslate"><span class="pre">x_um</span></code>. Holding the column fixed instead gives a vertical cut. Use the
+coordinate vectors even on a square array because x and y can cover different
+physical distances.</p>
+<figure class="align-default" id="id1">
+<img alt="A horizontal index plateau centered at x equals 8 micrometers on a cut at y equals minus 6 micrometers." src="_images/sphx_glr_plot_index_cross_section_001.png" />
+<figcaption>
+<p><span class="caption-text">In this single-fiber example the core is deliberately displaced to
+(8, −6) µm. The plateau marks the 8.2 µm core diameter. Both ends of the
+cut lie inside the cladding, so air never appears on the trace.
+<a class="reference internal" href="gallery/extra/plot_index_cross_section.html#sphx-glr-gallery-extra-plot-index-cross-section-py"><span class="std std-ref">Run the offset-core example</span></a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="choose-a-resolution-for-the-quantity-you-need">
+<h2>Choose a resolution for the quantity you need<a class="headerlink" href="#choose-a-resolution-for-the-quantity-you-need" title="Link to this heading">#</a></h2>
+<p>At fusion degree 0.4, the SMF28 core diameter spans about 2.7 sample intervals
+along y on a 101 × 101 grid covering the ring. Counting core pixels there gives
+a worst-case core-area error of 16.44% across the three cores. On a 501 × 501
+grid over the same domain, the diameter spans about 13.4 y intervals and the
+worst area error falls to 0.86%.</p>
+<figure class="align-default" id="id2">
+<img alt="Three pixel masks of the same upper core at increasing resolution with its circular outline overlaid." src="_images/sphx_glr_plot_fusion_sweep_002.png" />
+<figcaption>
+<p><span class="caption-text">Blue cells have the core index. The outline shows the catalog radius
+of 4.1 µm around the modeled center. All panels show the same 14 µm window
+cut from the full mesh.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>To repeat this check, multiply the number of samples in a core by
+<code class="docutils literal notranslate"><span class="pre">grid.dx</span> <span class="pre">*</span> <span class="pre">grid.dy</span></code> and compare with its circular area. For core position,
+compare the mean x and y of those samples with the modeled center. Refine the
+grid until the error for your observable is small enough. Individual steps can
+move boundary samples into or out of the core. The
+<a class="reference internal" href="gallery/geometry/plot_fusion_sweep.html#sphx-glr-gallery-geometry-plot-fusion-sweep-py"><span class="std std-ref">fusion sweep</span></a> computes both errors.</p>
+</section>
+<section id="compare-different-layer-designs">
+<h2>Compare different layer designs<a class="headerlink" href="#compare-different-layer-designs" title="Link to this heading">#</a></h2>
+<p>Keep the cladding index, bounds, and resolution fixed when comparing catalog
+fibers. SMF28 has one core layer. F2028M21 adds an inner cladding of radius
+8.8 µm around a 1.4 µm core. Its smaller core needs finer sampling to recover
+the width of the central plateau.</p>
+<figure class="align-default" id="id3">
+<img alt="SMF28 shows one radial index step and F2028M21 shows two on a common distance axis." src="_images/sphx_glr_plot_catalog_comparison_001.png" />
+<figcaption>
+<p><span class="caption-text">Moving outward from the center, each step marks a material boundary.
+Both fibers reach the same supplied outer cladding index of 1.4444.
+<a class="reference internal" href="gallery/extra/plot_catalog_comparison.html#sphx-glr-gallery-extra-plot-catalog-comparison-py"><span class="std std-ref">Run the catalog comparison</span></a>.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical background</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
 </ul>
 </div>
+</section>
 </section>
 
 
@@ -555,7 +611,7 @@ See <a class="reference internal" href="theory.html"><span class="doc">Theoretic
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Getting started</p>
+        <p class="prev-next-title">Build your first fused-fiber mesh</p>
       </div>
     </a>
     <a class="right-next"
@@ -579,10 +635,24 @@ See <a class="reference internal" href="theory.html"><span class="doc">Theoretic
 
 
   <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#locate-a-cut-through-a-core">Locate a cut through a core</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-resolution-for-the-quantity-you-need">Choose a resolution for the quantity you need</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-different-layer-designs">Compare different layer designs</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.2/docs/source/guide.rst">
+    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.3/docs/source/guide.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

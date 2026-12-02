@@ -7,6 +7,13 @@ defines the cladding boundary and core positions. A
 :class:`~FiberFusing.geometry.Geometry` combines that profile with catalog
 layers and the surrounding medium.
 
+.. figure:: /gallery/geometry/images/sphx_glr_plot_compare_fusion_001.png
+   :alt: Three cross-sections on identical axes show the cores moving closer and the cladding becoming more compact as fusion increases.
+
+   Three SMF28 fibers at the same physical scale. Core spacing is the shortest
+   distance between modeled core centers. The colored regions identify materials.
+   :ref:`Reproduce the comparison <sphx_glr_gallery_geometry_plot_compare_fusion.py>`.
+
 .. grid:: 1 2 2 2
    :gutter: 3
 
