@@ -43,7 +43,7 @@ The explicit project version, tracked `FiberFusing/_version.py`, and
 There are no local release scripts and no Git-derived build versions.
 
 ```sh
-python -m pip install "martinpdes-maintenance==0.2.2"
+python -m pip install "martinpdes-maintenance==0.2.4"
 make release-check PYTHON=python
 python -m martinpdes_maintenance.cli tag vX.Y.Z --dry-run
 ```
