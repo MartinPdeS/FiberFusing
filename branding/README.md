@@ -1,9 +1,8 @@
-# FiberFusing branding candidates
+# FiberFusing branding
 
-Generated with the built-in image_gen tool. **Selected: option C, with the
-two-color wordmark.** The README and Sphinx header use the navy/coral wordmark;
-Sphinx uses the matching option C icon for gallery thumbnails and favicon mark
-for browser tabs. Original candidates and generation prompts are preserved.
+The active identity is [Ring Seven](optics-family/ring-seven/). The README uses its navy and blue wordmark. The documentation uses its square symbol for the header and gallery thumbnails, and its favicon for browser tabs. The selected artwork and generation prompt are in the same folder.
+
+## Earlier candidates
 
 | Option | Design | Logo | Icon | Favicon |
 | --- | --- | --- | --- | --- |
@@ -33,7 +32,7 @@ including favicons displayed at 16, 32, and 64 pixels.
 
 ## C: two-color refinement
 
-Selected-concept refinement: navy Fiber, coral Fusing, unchanged seven-core motif.
+Earlier refinement: navy Fiber, coral Fusing, unchanged seven-core motif.
 
 ![Two-color wordmark](option-c/logo-two-color.png)
 
