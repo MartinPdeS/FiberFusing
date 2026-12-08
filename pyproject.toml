@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "FiberFusing"
+version = "1.10.6"
+description = "Parametrized fused-fiber cross-sections and refractive-index meshes."
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.rst"
+requires-python = ">=3.10"
+authors = [{ name="Martin Poinsinet de Sivry-Houle", email="martin.poinsinet.de.sivry@gmail.com"}]
+classifiers = [
+    'Programming Language :: Python',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
+    'Programming Language :: Python :: Implementation :: CPython',
+    'Development Status :: 4 - Beta',
+    'Topic :: Scientific/Engineering :: Physics',
+    'Intended Audience :: Science/Research',
+]
+
+keywords = [
+    "fiber",
+    "fusing",
+]
+
+dependencies = [
+    "pyyaml",
+    "typing_extensions>=4.4",
+    "pydantic>=2,<3",
+    "scipy",
+    "matplotlib>=3.8,<4",
+    "numpy",
+    "shapely >=2.0",
+]
+
+[project.urls]
+Contact = "https://github.com/MartinPdeS/FiberFusing/issues"
+Homepage = "https://github.com/MartinPdeS/FiberFusing"
+Documentation = "https://martinpdes.github.io/FiberFusing/"
+Repository = "https://github.com/MartinPdeS/FiberFusing.git"
+
+[project.optional-dependencies]
+release = ["martinpdes-maintenance"]
+dev = ["martinpdes-maintenance[quality]", "twine>=6,<7"]
+testing = ["martinpdes-maintenance[testing]"]
+
+documentation = ["MartinPdeS-docs"]
+
+[tool.setuptools.packages.find]
+include = ["FiberFusing", "FiberFusing.*"]
+
+[tool.setuptools.package-data]
+FiberFusing = ["fiber/fiber_files/*.yaml"]
+
+[dependency-groups]
+readme = ["martinpdes-maintenance"]
+
+[tool.mps-maintenance]
+version-file = "FiberFusing/_version.py"
+version-method = "literal"
+conda-recipe = "conda.recipe/meta.yaml"
