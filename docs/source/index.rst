@@ -1,8 +1,7 @@
-Fused-fiber cross-sections
-==========================
+.. title:: FiberFusing
 
 .. image:: _static/logo.png
-   :alt: FiberFusing
+   :alt: FiberFusing — Optical fiber geometry
    :align: center
    :width: 520px
    :class: fiberfusing-home-logo

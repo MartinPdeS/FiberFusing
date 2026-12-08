@@ -1,6 +1,6 @@
 # FiberFusing branding
 
-The active identity is [Ring Seven](optics-family/ring-seven/). The README and documentation header use its navy and blue wordmark. The documentation uses its square symbol for gallery thumbnails and its favicon for browser tabs. The selected artwork and generation prompt are in the same folder.
+The active identity is [Ring Seven](optics-family/ring-seven/). The README and documentation header use its navy and blue wordmark with the subtitle “Optical fiber geometry”. The [editable layout](optics-family/ring-seven/wordmark.svg) reuses the original Ring Seven artwork. The documentation uses its square symbol for gallery thumbnails and its favicon for browser tabs. The selected artwork and generation prompt are in the same folder.
 
 ## Earlier candidates
 
