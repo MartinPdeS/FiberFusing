@@ -1,0 +1,162 @@
+
+
+.. _sphx_glr_gallery_extra:
+
+.. _extra_index:
+
+Materials and mesh analysis
+===========================
+
+Load catalog layers, define a custom index profile, or extract a line cut
+from a completed mesh. The core-position example shows how to introduce
+geometric variation before placing catalog layers.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Loading and plotting a graded-index fiber structure">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_custom_graded_index_fiber_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/custom_graded_index_fiber`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Loading and plotting a graded-index fiber structure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Loading and plotting a step-index fiber structure">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_custom_step_index_fiber_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/custom_step_index_fiber`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Loading and plotting a step-index fiber structure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Loading and plotting a single fiber structure">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_loading_fiber_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/loading_fiber`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Loading and plotting a single fiber structure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare SMF28 and F2028M21 at the same outer cladding index. The latter has an additional inner cladding. A common domain and sampling interval make its radial steps directly comparable to those of SMF28.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_plot_catalog_comparison_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/plot_catalog_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare two catalog fibers on the same grid</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sample a single SMF28 core displaced from the origin. A horizontal cut fixes the row nearest the core&#x27;s y coordinate and varies the column along x.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_plot_index_cross_section_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/plot_index_cross_section`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Extract a horizontal refractive-index cross-section</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Effect of core randomization">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_randomize_core_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/randomize_core`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Effect of core randomization</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Effect of translation">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_structure_shift_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/structure_shift`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Effect of translation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/extra/custom_graded_index_fiber
+   /gallery/extra/custom_step_index_fiber
+   /gallery/extra/loading_fiber
+   /gallery/extra/plot_catalog_comparison
+   /gallery/extra/plot_index_cross_section
+   /gallery/extra/randomize_core
+   /gallery/extra/structure_shift
+

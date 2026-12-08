@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="../" data-theme="dark">
+<html lang="en" data-content_root="../" data-theme="auto">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Profiles and catalog fibers &#8212; FiberFusing 1.10.3 documentation</title>
+    <title>Profiles and catalog fibers &#8212; FiberFusing 1.10.4 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
   </script>
   <!--
     this give us a css class that will be invisible only if js is disabled
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
@@ -36,24 +36,25 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=25913ebc" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=a3956bc2"></script>
+    <script src="../_static/documentation_options.js?v=4bb62a72"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/profile';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.3" />
+  <meta name="docsearch:version" content="1.10.4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -74,10 +75,33 @@
     <script src="../searchindex.js"></script>
   
   </head>
-  <body data-default-mode="dark">
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          data-mpd-single-logo>
+  
+
+  
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
 
   
   <div id="pst-scroll-pixel-helper"></div>
@@ -135,9 +159,11 @@
   
     
     
+      
     
-    <img src="../_static/icon.png" class="logo__image only-dark" alt=""/>
-    <img src="../_static/icon.png" class="logo__image only-light pst-js-only" alt=""/>
+    
+    <img src="../_static/icon.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/icon.png" class="logo__image only-dark pst-js-only" alt=""/>
   
   
     <p class="title logo__title">FiberFusing</p>
@@ -455,9 +481,17 @@
 </button></div>
         <div class="sidebar-primary-item">
 
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="API reference">
+  <p class="bd-links__title">
+    
+    <a href="../code.html">API reference</a>
+    
+  </p>
   <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Classes and Modules</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Profiles and catalog fibers</a></li>
@@ -467,8 +501,18 @@
 <li class="toctree-l1"><a class="reference internal" href="shapes.html">Shape Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Geometries Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities Module</a></li>
-</ul>
-</div>
+</ul></div>
+  
+  <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#FiberFusing.profile.Profile">Profile</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#FiberFusing.profile.StructureType">StructureType</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#FiberFusing.fiber.loader.FiberLoader">FiberLoader</a></li>
+    
+  </ul>
+  
 </nav></div>
     </div>
   
@@ -527,7 +571,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="profiles-and-catalog-fibers">
+  <section class="reference-page" id="profiles-and-catalog-fibers">
 <h1>Profiles and catalog fibers<a class="headerlink" href="#profiles-and-catalog-fibers" title="Link to this heading">#</a></h1>
 <p>Use a profile to place the glass and set its refractive index before calling
 <a class="reference internal" href="geometry.html#FiberFusing.geometry.Geometry.from_profile" title="FiberFusing.geometry.Geometry.from_profile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_profile()</span></code></a>. In a fused assembly the
@@ -541,13 +585,25 @@ fiber with its catalog layers.</p>
 <p>Base class for managing the fusion of optical fiber structures, allowing customization of fiber properties
 and spatial configuration. This class facilitates the dynamic assembly of fiber optics structures and automates
 the overlay of these structures on a given mesh.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>tolerance_factor</strong> (<em>float</em><em>, </em><em>optional</em>) – Optimizer position tolerance as a fraction of core spacing. None uses the
-structure default (1e-10).</p></li>
-<li><p><strong>scale_down_position</strong> (<em>float</em><em>, </em><em>optional</em>) – Scaling factor to adjust the overall size of the assembly. Default is 1.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>tolerance_factor</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Optimizer position tolerance as a fraction of core spacing. None uses the
+structure default (1e-10).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>scale_down_position</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Scaling factor to adjust the overall size of the assembly. Default is 1.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 <dl class="py method">
@@ -602,12 +658,24 @@ structure default (1e-10).</p></li>
 <dt class="sig sig-object py" id="FiberFusing.profile.Profile.add_single_fiber">
 <span class="sig-name descname"><span class="pre">add_single_fiber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber_radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/profile.html#Profile.add_single_fiber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.profile.Profile.add_single_fiber" title="Link to this definition">#</a></dt>
 <dd><p>Add a single fiber to the structure at the specified position.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber_radius</strong> (<em>float</em>) – The radius of the fiber.</p></li>
-<li><p><strong>position</strong> (<em>tuple</em><em>, </em><em>optional</em>) – The x, y coordinates for the fiber. Defaults to (0, 0).</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber_radius</strong> (<em>float</em>)</p></td>
+<td><p>The radius of the fiber.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>position</strong> (<em>tuple</em><em>, </em><em>optional</em>)</p></td>
+<td><p>The x, y coordinates for the fiber. Defaults to (0, 0).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The updated Profile instance.</p>
@@ -622,17 +690,39 @@ structure default (1e-10).</p></li>
 <dt class="sig sig-object py" id="FiberFusing.profile.Profile.add_structure">
 <span class="sig-name descname"><span class="pre">add_structure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">structure_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number_of_fibers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fiber_radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fusion_degree</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0,</span> <span class="pre">0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/profile.html#Profile.add_structure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.profile.Profile.add_structure" title="Link to this definition">#</a></dt>
 <dd><p>Add a predefined structure of fibers, such as a ring or line, with customizable properties and spatial configuration.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>structure_type</strong> (<a class="reference internal" href="#FiberFusing.profile.StructureType" title="FiberFusing.profile.StructureType"><em>StructureType</em></a>) – Use StructureType.CIRCULAR for a ring or StructureType.LINEAR for a line.</p></li>
-<li><p><strong>number_of_fibers</strong> (<em>int</em>) – Number of fibers in the structure.</p></li>
-<li><p><strong>fiber_radius</strong> (<em>float</em>) – Radius of each fiber in the structure.</p></li>
-<li><p><strong>fusion_degree</strong> (<em>float</em><em>, </em><em>optional</em>) – The degree of fusion for this structure. Default is 0.0.</p></li>
-<li><p><strong>scale_position</strong> (<em>float</em><em>, </em><em>optional</em>) – Factor to scale the position of each fiber. Default is 1.0.</p></li>
-<li><p><strong>position_shift</strong> (<em>list</em><em> of </em><em>float</em><em>, </em><em>optional</em>) – A 2D vector [x, y] to shift the entire structure. Default is [0, 0].</p></li>
-<li><p><strong>angle_shift</strong> (<em>float</em><em>, </em><em>optional</em>) – Counterclockwise rotation of the arrangement in degrees. Default is 0.0.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>structure_type</strong> (<a class="reference internal" href="#FiberFusing.profile.StructureType" title="FiberFusing.profile.StructureType"><em>StructureType</em></a>)</p></td>
+<td><p>Use StructureType.CIRCULAR for a ring or StructureType.LINEAR for a line.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>number_of_fibers</strong> (<em>int</em>)</p></td>
+<td><p>Number of fibers in the structure.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>fiber_radius</strong> (<em>float</em>)</p></td>
+<td><p>Radius of each fiber in the structure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>fusion_degree</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>The degree of fusion for this structure. Default is 0.0.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>scale_position</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Factor to scale the position of each fiber. Default is 1.0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>position_shift</strong> (<em>list</em><em> of </em><em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>A 2D vector [x, y] to shift the entire structure. Default is [0, 0].</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>angle_shift</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Counterclockwise rotation of the arrangement in degrees. Default is 0.0.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The updated Profile instance.</p>
@@ -731,12 +821,24 @@ successful optimization, not analytical-circle discretization error.</p>
 <dt class="sig sig-object py" id="FiberFusing.profile.Profile.overlay_structures_on_mesh">
 <span class="sig-name descname"><span class="pre">overlay_structures_on_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_system</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/profile.html#Profile.overlay_structures_on_mesh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.profile.Profile.overlay_structures_on_mesh" title="Link to this definition">#</a></dt>
 <dd><p>Apply the current fiber structure configuration onto a provided mesh.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mesh</strong> (<em>np.ndarray</em>) – The mesh on which to overlay the structure.</p></li>
-<li><p><strong>coordinate_system</strong> (<a class="reference internal" href="coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><em>CoordinateSystem</em></a>) – The coordinate system to use for the overlay.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>mesh</strong> (<em>np.ndarray</em>)</p></td>
+<td><p>The mesh on which to overlay the structure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>coordinate_system</strong> (<a class="reference internal" href="coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><em>CoordinateSystem</em></a>)</p></td>
+<td><p>The coordinate system to use for the overlay.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The mesh with fiber structures overlaid.</p>
@@ -775,13 +877,27 @@ successful optimization, not analytical-circle discretization error.</p>
 <dt class="sig sig-object py" id="FiberFusing.profile.Profile.randomize_core_positions">
 <span class="sig-name descname"><span class="pre">randomize_core_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">random_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/profile.html#Profile.randomize_core_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.profile.Profile.randomize_core_positions" title="Link to this definition">#</a></dt>
 <dd><p>Perturb nominal cores without modifying them.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>random_factor</strong> (<em>float</em>) – Maximum absolute displacement per coordinate, in the geometry units.</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Seed for a new NumPy generator. Mutually exclusive with <code class="docutils literal notranslate"><span class="pre">rng</span></code>.</p></li>
-<li><p><strong>rng</strong> (<em>numpy.random.Generator</em><em>, </em><em>optional</em>) – Generator to use for independent uniform shifts in [-factor, factor].</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>random_factor</strong> (<em>float</em>)</p></td>
+<td><p>Maximum absolute displacement per coordinate, in the geometry units.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Seed for a new NumPy generator. Mutually exclusive with <code class="docutils literal notranslate"><span class="pre">rng</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>rng</strong> (<em>numpy.random.Generator</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Generator to use for independent uniform shifts in [-factor, factor].</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>This profile. A zero factor leaves existing shifted cores unchanged.</p>
@@ -935,14 +1051,30 @@ and create GenericFiber objects with the specified properties.</p>
 <dt class="sig sig-object py" id="FiberFusing.fiber.loader.FiberLoader.load_fiber">
 <span class="sig-name descname"><span class="pre">load_fiber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clad_refractive_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_cladding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/fiber/loader.html#FiberLoader.load_fiber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.fiber.loader.FiberLoader.load_fiber" title="Link to this definition">#</a></dt>
 <dd><p>Load a fiber configuration and construct a GenericFiber object based on specified parameters.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber_name</strong> (<em>str</em>) – The name of the fiber to load.</p></li>
-<li><p><strong>clad_refractive_index</strong> (<em>float</em>) – The refractive index of the cladding material.</p></li>
-<li><p><strong>position</strong> (<em>Tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>, </em><em>optional</em>) – The spatial position of the fiber, defaulting to (0, 0).</p></li>
-<li><p><strong>remove_cladding</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to exclude the cladding layer from the fiber configuration. Defaults to False.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber_name</strong> (<em>str</em>)</p></td>
+<td><p>The name of the fiber to load.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>clad_refractive_index</strong> (<em>float</em>)</p></td>
+<td><p>The refractive index of the cladding material.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>position</strong> (<em>Tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>, </em><em>optional</em>)</p></td>
+<td><p>The spatial position of the fiber, defaulting to (0, 0).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>remove_cladding</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Whether to exclude the cladding layer from the fiber configuration. Defaults to False.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A configured GenericFiber object with the specified properties.</p>
@@ -957,13 +1089,27 @@ and create GenericFiber objects with the specified properties.</p>
 <dt class="sig sig-object py" id="FiberFusing.fiber.loader.FiberLoader.load_fiber_as_dict">
 <span class="sig-name descname"><span class="pre">load_fiber_as_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fiber_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clad_refractive_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LayerOrder.IN_TO_OUT</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/fiber/loader.html#FiberLoader.load_fiber_as_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.fiber.loader.FiberLoader.load_fiber_as_dict" title="Link to this definition">#</a></dt>
 <dd><p>Main function to load and process fiber configuration.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>fiber_name</strong> (<em>str</em>) – Name of the fiber file without extension.</p></li>
-<li><p><strong>clad_refractive_index</strong> (<em>float</em><em>, </em><em>optional</em>) – Refractive index to use for material index calculation.</p></li>
-<li><p><strong>order</strong> (<em>LayerOrder</em><em>, </em><em>optional</em>) – Layer order in the output dictionary; either LayerOrder.IN_TO_OUT or LayerOrder.OUT_TO_IN.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>fiber_name</strong> (<em>str</em>)</p></td>
+<td><p>Name of the fiber file without extension.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>clad_refractive_index</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Refractive index to use for material index calculation.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>order</strong> (<em>LayerOrder</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Layer order in the output dictionary; either LayerOrder.IN_TO_OUT or LayerOrder.OUT_TO_IN.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Dictionary containing the processed fiber configuration.</p>
@@ -1017,12 +1163,24 @@ and create GenericFiber objects with the specified properties.</p>
 <dt class="sig sig-object py" id="FiberFusing.fiber.loader.FiberLoader.process_layers">
 <span class="sig-name descname"><span class="pre">process_layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clad_refractive_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/fiber/loader.html#FiberLoader.process_layers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.fiber.loader.FiberLoader.process_layers" title="Link to this definition">#</a></dt>
 <dd><p>Processes the layers in the configuration, calculating indices as necessary.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>layers</strong> (<em>dict</em>) – A dictionary of layers from the configuration.</p></li>
-<li><p><strong>clad_refractive_index</strong> (<em>float</em><em>, </em><em>optional</em>) – Refractive index for material index calculation.</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>layers</strong> (<em>dict</em>)</p></td>
+<td><p>A dictionary of layers from the configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>clad_refractive_index</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Refractive index for material index calculation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A dictionary of processed layers with calculated indices.</p>
@@ -1037,12 +1195,24 @@ and create GenericFiber objects with the specified properties.</p>
 <dt class="sig sig-object py" id="FiberFusing.fiber.loader.FiberLoader.reorder_layers_if_needed">
 <span class="sig-name descname"><span class="pre">reorder_layers_if_needed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/fiber/loader.html#FiberLoader.reorder_layers_if_needed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.fiber.loader.FiberLoader.reorder_layers_if_needed" title="Link to this definition">#</a></dt>
 <dd><p>Reorders the layers if required.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>layers</strong> (<em>dict</em>) – The dictionary of layers to potentially reorder.</p></li>
-<li><p><strong>order</strong> (<em>LayerOrder</em>) – The order to apply (LayerOrder.IN_TO_OUT or LayerOrder.OUT_TO_IN).</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>layers</strong> (<em>dict</em>)</p></td>
+<td><p>The dictionary of layers to potentially reorder.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>order</strong> (<em>LayerOrder</em>)</p></td>
+<td><p>The order to apply (LayerOrder.IN_TO_OUT or LayerOrder.OUT_TO_IN).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The reordered (if needed) dictionary of layers.</p>
@@ -1063,30 +1233,6 @@ and create GenericFiber objects with the specified properties.</p>
               
               
               
-              
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-    <a class="left-prev"
-       href="../code.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">API reference</p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="geometry.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Geometry Module</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
-</div>
-                </footer>
               
             </div>
             
@@ -1148,31 +1294,6 @@ and create GenericFiber objects with the specified properties.</p>
 </ul>
   </nav></div>
 
-  <div class="sidebar-secondary-item">
-
-  
-  <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/FiberFusing/edit/v1.10.3/docs/source/code/profile.rst">
-      <i class="fa-solid fa-pencil"></i>
-      
-      
-        
-          Edit on GitHub
-        
-      
-    </a>
-  </div>
-</div>
-
-  <div class="sidebar-secondary-item">
-
-  <div class="tocsection sourcelink">
-    <a href="../_sources/code/profile.rst.txt">
-      <i class="fa-solid fa-file-lines"></i> Show Source
-    </a>
-  </div>
-</div>
-
 </div></div>
               
             
@@ -1186,13 +1307,14 @@ and create GenericFiber objects with the specified properties.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -1205,7 +1327,6 @@ and create GenericFiber objects with the specified properties.</p>
 </div>
       
     </div>
-  
   
   
 </div>
