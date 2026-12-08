@@ -1,6 +1,12 @@
 Fused-fiber cross-sections
 ==========================
 
+.. image:: _static/logo.png
+   :alt: FiberFusing
+   :align: center
+   :width: 520px
+   :class: fiberfusing-home-logo
+
 Build fused-fiber cross-sections and sample their refractive index on a
 two-dimensional Cartesian grid. A :class:`~FiberFusing.profile.Profile`
 defines the cladding boundary and core positions. A
