@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:49.246** total execution time for 19 files **from all galleries**:
+**00:36.771** total execution time for 19 files **from all galleries**:
 
 .. container::
 
@@ -33,59 +33,59 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_geometry_plot_fusion_sweep.py` (``../examples/geometry/plot_fusion_sweep.py``)
-     - 00:10.070
+     - 00:07.494
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_compare_fusion.py` (``../examples/geometry/plot_compare_fusion.py``)
-     - 00:08.050
+     - 00:06.110
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_10.py` (``../examples/geometry/plot_ring_10.py``)
-     - 00:06.298
+     - 00:04.720
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_7.py` (``../examples/geometry/plot_ring_7.py``)
-     - 00:04.706
+     - 00:03.485
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_5.py` (``../examples/geometry/plot_ring_5.py``)
-     - 00:03.386
+     - 00:02.498
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_4.py` (``../examples/geometry/plot_ring_4.py``)
-     - 00:02.960
+     - 00:02.197
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_3.py` (``../examples/geometry/plot_ring_3.py``)
-     - 00:02.686
+     - 00:01.984
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_line_5.py` (``../examples/geometry/plot_line_5.py``)
-     - 00:02.421
+     - 00:01.821
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_line_4.py` (``../examples/geometry/plot_line_4.py``)
-     - 00:02.111
+     - 00:01.557
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_line_3.py` (``../examples/geometry/plot_line_3.py``)
-     - 00:01.604
+     - 00:01.197
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_structure_shift.py` (``../examples/extra/structure_shift.py``)
-     - 00:01.365
+     - 00:01.019
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_2.py` (``../examples/geometry/plot_ring_2.py``)
-     - 00:00.927
+     - 00:00.694
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_randomize_core.py` (``../examples/extra/randomize_core.py``)
-     - 00:00.882
+     - 00:00.660
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_catalog_comparison.py` (``../examples/extra/plot_catalog_comparison.py``)
-     - 00:00.705
+     - 00:00.533
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_single.py` (``../examples/geometry/plot_single.py``)
-     - 00:00.455
+     - 00:00.343
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_custom_graded_index_fiber.py` (``../examples/extra/custom_graded_index_fiber.py``)
-     - 00:00.188
+     - 00:00.139
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_index_cross_section.py` (``../examples/extra/plot_index_cross_section.py``)
-     - 00:00.182
+     - 00:00.137
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_loading_fiber.py` (``../examples/extra/loading_fiber.py``)
-     - 00:00.159
+     - 00:00.115
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_custom_step_index_fiber.py` (``../examples/extra/custom_step_index_fiber.py``)
-     - 00:00.093
+     - 00:00.068
      - 0.0

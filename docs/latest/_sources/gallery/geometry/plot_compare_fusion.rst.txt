@@ -77,7 +77,7 @@ field of view, cladding index, and grid spacing fixed across all panels.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.050 seconds)
+   **Total running time of the script:** (0 minutes 6.110 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_compare_fusion.py:

@@ -17,11 +17,3 @@ div.highlight a {
 .bd-footer .footer-items__end, .bd-footer .footer-items__start {
   flex-direction: row;
 }
-
-/* Keep the compact fiber mark in its original colors in both theme modes. */
-header.bd-header .navbar-brand img.logo__image {
-    width: 3rem !important;
-    max-width: 3rem !important;
-    height: auto;
-    filter: none;
-}
