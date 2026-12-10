@@ -60,6 +60,8 @@ the Matplotlib figure.
    )
    profile.refractive_index = 1.4444
    geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=350)
+
+   # %%
    geometry.plot(gamma=1, figure_size=(9, 4), style={"axes.formatter.limits": (-3, 3)})
 
 .. figure:: https://raw.githubusercontent.com/MartinPdeS/FiberFusing/HEAD/docs/images/example_3x3.png
