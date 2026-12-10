@@ -20,6 +20,8 @@ geometry = Geometry.from_profile(
 )
 grid = geometry.coordinate_system
 row = np.argmin(np.abs(grid.y_vector - core_y))
+
+# %%
 figure, axis = plt.subplots(layout="constrained")
 axis.step(grid.x_vector * 1e6, geometry.mesh[row, :], where="mid")
 axis.set(xlabel="x (µm)", ylabel="Refractive index", title=f"Horizontal cut at y = {grid.y_vector[row]*1e6:.1f} µm")

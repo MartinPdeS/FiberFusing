@@ -30,6 +30,7 @@ for degree in fusion_degrees:
     spacing_um.append(pdist(centers).min() * 1e6)
     area_residuals.append(profile.fusion_diagnostics[0]["relative_area_residual"])
 
+# %%
 figure, axes = plt.subplots(2, 1, sharex=True, layout="constrained")
 axes[0].plot(fusion_degrees, spacing_um, "o-")
 axes[0].set_ylabel("Nearest core spacing (µm)")
@@ -46,6 +47,8 @@ profile = profiles[fusion_degrees.index(0.4)]
 core_radius = 4.1e-6  # SMF28 catalog radius in meters
 print("Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)")
 upper_core = max(profile.cores, key=lambda core: core.y)
+
+# %%
 figure, axes = plt.subplots(1, 3, figsize=(9, 3.5), sharex=True, sharey=True, layout="constrained")
 for axis, resolution in zip(axes, (101, 251, 501)):
     geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=resolution)

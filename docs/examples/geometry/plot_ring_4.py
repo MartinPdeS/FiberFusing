@@ -19,6 +19,11 @@ profile.add_structure(
 profile.refractive_index = 1.4444  # Refractive index of silica at the specified wavelength
 profile.rotate(45)  # Rotate the profile for better visualization
 
+# %%
 profile.plot(show_cores=True, show_centers=True)
+
+# %%
 geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=250)
+
+# %%
 geometry.plot()
