@@ -14,6 +14,8 @@ from FiberFusing.profile import Profile
 
 profile = Profile().add_single_fiber(fiber_radius=62.5e-6)
 profile.refractive_index = 1.4444
+
+# %%
 figure, axis = plt.subplots(layout="constrained")
 for fiber_name in ("SMF28", "F2028M21"):
     geometry = Geometry.from_profile(

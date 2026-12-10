@@ -38,6 +38,7 @@ coordinate_system = CoordinateSystem(
 
 mesh = fiber.get_raster_mesh(coordinate_system=coordinate_system)
 
+# %%
 figure, axis = plt.subplots(layout="constrained")
 image = axis.pcolormesh(coordinate_system.x_vector * 1e6, coordinate_system.y_vector * 1e6, mesh, shading="auto")
 figure.colorbar(image, ax=axis, label="Refractive index")

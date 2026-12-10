@@ -21,7 +21,7 @@
 Effect of translation
 =====================
 
-.. GENERATED FROM PYTHON SOURCE LINES 5-20
+.. GENERATED FROM PYTHON SOURCE LINES 5-17
 
 .. code-block:: Python
 
@@ -36,6 +36,17 @@ Effect of translation
         fusion_degree=0.3,
         fiber_radius=62.5e-6
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 18-21
+
+.. code-block:: Python
 
     profile.plot(show_cores=True, show_centers=True)
 
@@ -52,12 +63,24 @@ Effect of translation
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-25
+.. GENERATED FROM PYTHON SOURCE LINES 22-25
 
 .. code-block:: Python
 
     shift = (0, 0)
     profile = profile.translate(shift)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 26-28
+
+.. code-block:: Python
+
     profile.plot()
 
 
@@ -72,12 +95,24 @@ Effect of translation
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-29
+.. GENERATED FROM PYTHON SOURCE LINES 29-32
 
 .. code-block:: Python
 
     shift = (20e-6, 0)
     profile = profile.translate(shift)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 33-34
+
+.. code-block:: Python
+
     profile.plot()
 
 
@@ -94,7 +129,7 @@ Effect of translation
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.271 seconds)
+   **Total running time of the script:** (0 minutes 1.203 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_structure_shift.py:

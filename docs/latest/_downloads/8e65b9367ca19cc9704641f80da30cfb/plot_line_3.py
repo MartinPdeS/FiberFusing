@@ -20,4 +20,6 @@ profile.refractive_index = 1.4444
 
 # %%
 geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=250)
+
+# %%
 geometry.plot()

@@ -24,18 +24,7 @@ How fusion changes a three-fiber ring
 Compare the same three SMF28 fibers at three fusion degrees. Keep the
 field of view, cladding index, and grid spacing fixed across all panels.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-42
-
-
-
-.. image-sg:: /gallery/geometry/images/sphx_glr_plot_compare_fusion_001.png
-   :alt: Fusion 0.10 Core spacing 117.7 µm, Fusion 0.40 Core spacing 97.3 µm, Fusion 0.70 Core spacing 93.3 µm
-   :srcset: /gallery/geometry/images/sphx_glr_plot_compare_fusion_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 8-19
 
 .. code-block:: Python
 
@@ -49,6 +38,18 @@ field of view, cladding index, and grid spacing fixed across all panels.
 
     colors = ["#fafafa", "#b8d7e3", "#9d3e12"]
     materials = ListedColormap(colors)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-44
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(1, 3, figsize=(9, 3.6), sharex=True, sharey=True)
     for axis, degree in zip(axes, (0.10, 0.40, 0.70)):
         profile = Profile().add_structure(
@@ -75,9 +76,20 @@ field of view, cladding index, and grid spacing fixed across all panels.
     plt.show()
 
 
+
+.. image-sg:: /gallery/geometry/images/sphx_glr_plot_compare_fusion_001.png
+   :alt: Fusion 0.10 Core spacing 117.7 µm, Fusion 0.40 Core spacing 97.3 µm, Fusion 0.70 Core spacing 93.3 µm
+   :srcset: /gallery/geometry/images/sphx_glr_plot_compare_fusion_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.067 seconds)
+   **Total running time of the script:** (0 minutes 6.780 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_compare_fusion.py:

@@ -15,6 +15,8 @@ from FiberFusing.profile import Profile, StructureType
 
 colors = ["#fafafa", "#b8d7e3", "#9d3e12"]
 materials = ListedColormap(colors)
+
+# %%
 figure, axes = plt.subplots(1, 3, figsize=(9, 3.6), sharex=True, sharey=True)
 for axis, degree in zip(axes, (0.10, 0.40, 0.70)):
     profile = Profile().add_structure(

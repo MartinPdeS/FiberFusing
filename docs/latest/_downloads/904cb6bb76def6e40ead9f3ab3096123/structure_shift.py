@@ -14,15 +14,20 @@ profile.add_structure(
     fiber_radius=62.5e-6
 )
 
+# %%
 profile.plot(show_cores=True, show_centers=True)
 
 
 # %%
 shift = (0, 0)
 profile = profile.translate(shift)
+
+# %%
 profile.plot()
 
 # %%
 shift = (20e-6, 0)
 profile = profile.translate(shift)
+
+# %%
 profile.plot()

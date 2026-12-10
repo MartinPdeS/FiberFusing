@@ -21,18 +21,7 @@
 Loading and plotting a graded-index fiber structure
 ===================================================
 
-.. GENERATED FROM PYTHON SOURCE LINES 5-46
-
-
-
-.. image-sg:: /gallery/extra/images/sphx_glr_custom_graded_index_fiber_001.png
-   :alt: Graded-index core
-   :srcset: /gallery/extra/images/sphx_glr_custom_graded_index_fiber_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 5-41
 
 .. code-block:: Python
 
@@ -72,6 +61,17 @@ Loading and plotting a graded-index fiber structure
 
     mesh = fiber.get_raster_mesh(coordinate_system=coordinate_system)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 42-47
+
+.. code-block:: Python
+
     figure, axis = plt.subplots(layout="constrained")
     image = axis.pcolormesh(coordinate_system.x_vector * 1e6, coordinate_system.y_vector * 1e6, mesh, shading="auto")
     figure.colorbar(image, ax=axis, label="Refractive index")
@@ -79,9 +79,20 @@ Loading and plotting a graded-index fiber structure
     plt.show()
 
 
+
+.. image-sg:: /gallery/extra/images/sphx_glr_custom_graded_index_fiber_001.png
+   :alt: Graded-index core
+   :srcset: /gallery/extra/images/sphx_glr_custom_graded_index_fiber_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.174 seconds)
+   **Total running time of the script:** (0 minutes 0.161 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_custom_graded_index_fiber.py:

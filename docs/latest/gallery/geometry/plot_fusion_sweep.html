@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Core spacing and mesh accuracy across a fusion sweep &#8212; FiberFusing 1.10.8 documentation</title>
+    <title>Core spacing and mesh accuracy across a fusion sweep &#8212; FiberFusing 1.10.9 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c97041de"></script>
+    <script src="../../_static/documentation_options.js?v=603035b8"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.8';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.9';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.8" />
+  <meta name="docsearch:version" content="1.10.9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -607,8 +607,8 @@ polygon to the summed areas of the original fiber polygons.</p>
 </span>    <span class="n">centers</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <a class="sphx-glr-backref-module-FiberFusing-profile sphx-glr-backref-type-py-property reference internal" href="../../code/profile.html#FiberFusing.profile.Profile.cores" title="FiberFusing.profile.Profile.cores"><span class="n">profile</span><span class="o">.</span><span class="n">cores</span></a><span class="p">]</span><span class="w">
 </span>    <span class="n">spacing_um</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pdist</span><span class="p">(</span><span class="n">centers</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">)</span><span class="w">
 </span>    <span class="n">area_residuals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><a class="sphx-glr-backref-module-FiberFusing-profile sphx-glr-backref-type-py-property reference internal" href="../../code/profile.html#FiberFusing.profile.Profile.fusion_diagnostics" title="FiberFusing.profile.Profile.fusion_diagnostics"><span class="n">profile</span><span class="o">.</span><span class="n">fusion_diagnostics</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">relative_area_residual</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fusion_degrees</span><span class="p">,</span> <span class="n">spacing_um</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o-</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Nearest core spacing (µm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fusion_degrees</span><span class="p">,</span> <span class="n">area_residuals</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">o-</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
@@ -623,7 +623,11 @@ so individual refinements need not reduce both errors.</p>
 </span><span class="n">core_radius</span> <span class="o">=</span> <span class="mf">4.1e-6</span>  <span class="c1"># SMF28 catalog radius in meters</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">upper_core</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><a class="sphx-glr-backref-module-FiberFusing-profile sphx-glr-backref-type-py-property reference internal" href="../../code/profile.html#FiberFusing.profile.Profile.cores" title="FiberFusing.profile.Profile.cores"><span class="n">profile</span><span class="o">.</span><span class="n">cores</span></a><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">core</span><span class="p">:</span> <span class="n">core</span><span class="o">.</span><span class="n">y</span><span class="p">)</span><span class="w">
-</span><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">)</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">resolution</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="mi">251</span><span class="p">,</span> <span class="mi">501</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/geometry.html#FiberFusing.geometry.Geometry" title="FiberFusing.Geometry"><span class="n">geometry</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-method reference internal" href="../../code/geometry.html#FiberFusing.geometry.Geometry.from_profile" title="FiberFusing.Geometry.from_profile"><span class="n">Geometry</span><span class="o">.</span><span class="n">from_profile</span></a><span class="p">(</span><a class="sphx-glr-backref-module-FiberFusing-profile sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/profile.html#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile"><span class="n">profile</span></a><span class="o">=</span><a class="sphx-glr-backref-module-FiberFusing-profile sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/profile.html#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile"><span class="n">profile</span></a><span class="p">,</span> <span class="n">fiber_name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">)</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="n">grid</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="n">geometry</span><span class="o">.</span><span class="n">coordinate_system</span></a><span class="w">
@@ -654,13 +658,12 @@ so individual refinements need not reduce both errors.</p>
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">y from center (µm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_fusion_sweep_002.png" srcset="../../_images/sphx_glr_plot_fusion_sweep_002.png" alt="101 × 101 grid, 251 × 251 grid, 501 × 501 grid" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)
- 101   2.87, 3.06         2.9,  2.7             16.44%              0.440
- 251   1.15, 1.22         7.1,  6.7              3.80%              0.157
- 501   0.57, 0.61        14.3, 13.4              0.86%              0.045
+<img src="../../_images/sphx_glr_plot_fusion_sweep_002.png" srcset="../../_images/sphx_glr_plot_fusion_sweep_002.png" alt="101 × 101 grid, 251 × 251 grid, 501 × 501 grid" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>101   2.87, 3.06         2.9,  2.7             16.44%              0.440
+251   1.15, 1.22         7.1,  6.7              3.80%              0.157
+501   0.57, 0.61        14.3, 13.4              0.86%              0.045
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.690 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.419 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-geometry-plot-fusion-sweep-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/2ad227c89058ee7f7fb1f59b196061b8/plot_fusion_sweep.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_fusion_sweep.ipynb</span></code></a></p>

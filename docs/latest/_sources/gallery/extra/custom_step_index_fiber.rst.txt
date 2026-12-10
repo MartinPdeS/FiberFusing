@@ -21,18 +21,7 @@
 Loading and plotting a step-index fiber structure
 =================================================
 
-.. GENERATED FROM PYTHON SOURCE LINES 5-41
-
-
-
-.. image-sg:: /gallery/extra/images/sphx_glr_custom_step_index_fiber_001.png
-   :alt: Refractive Index Distribution in the Fiber
-   :srcset: /gallery/extra/images/sphx_glr_custom_step_index_fiber_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 5-36
 
 .. code-block:: Python
 
@@ -66,6 +55,18 @@ Loading and plotting a step-index fiber structure
     mesh = fiber.get_raster_mesh(coordinate_system=coordinate_system)
 
     import matplotlib.pyplot as plt
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 37-43
+
+.. code-block:: Python
+
     plt.imshow(mesh, origin='lower', cmap='viridis')
     plt.colorbar(label='Refractive Index')
     plt.title('Refractive Index Distribution in the Fiber')
@@ -74,9 +75,20 @@ Loading and plotting a step-index fiber structure
     plt.show()
 
 
+
+.. image-sg:: /gallery/extra/images/sphx_glr_custom_step_index_fiber_001.png
+   :alt: Refractive Index Distribution in the Fiber
+   :srcset: /gallery/extra/images/sphx_glr_custom_step_index_fiber_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.090 seconds)
+   **Total running time of the script:** (0 minutes 0.086 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_custom_step_index_fiber.py:

@@ -24,17 +24,6 @@ Place SMF28 cores in a fused silica cladding surrounded by air.
 
 .. GENERATED FROM PYTHON SOURCE LINES 6-19
 
-
-
-.. image-sg:: /gallery/geometry/images/sphx_glr_plot_ring_3_001.png
-   :alt: Fiber structure, Fiber structure
-   :srcset: /gallery/geometry/images/sphx_glr_plot_ring_3_001.png
-   :class: sphx-glr-single-img
-
-
-
-
-
 .. code-block:: Python
 
 
@@ -49,12 +38,35 @@ Place SMF28 cores in a fused silica cladding surrounded by air.
     )
     profile.refractive_index = 1.4444
     geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=350)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-21
+
+.. code-block:: Python
+
     geometry.plot(gamma=1, figure_size=(9, 4), style={"axes.formatter.limits": (-3, 3)})
+
+
+
+.. image-sg:: /gallery/geometry/images/sphx_glr_plot_ring_3_001.png
+   :alt: Fiber structure, Fiber structure
+   :srcset: /gallery/geometry/images/sphx_glr_plot_ring_3_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.305 seconds)
+   **Total running time of the script:** (0 minutes 2.260 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_ring_3.py:

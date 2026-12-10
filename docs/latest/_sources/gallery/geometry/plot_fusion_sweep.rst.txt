@@ -25,7 +25,7 @@ Three identical SMF28 fibers form an equilateral ring. The shortest pairwise
 distance measures the core spacing. The area residual compares the fused
 polygon to the summed areas of the original fiber polygons.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-40
+.. GENERATED FROM PYTHON SOURCE LINES 9-33
 
 .. code-block:: Python
 
@@ -53,6 +53,17 @@ polygon to the summed areas of the original fiber polygons.
         spacing_um.append(pdist(centers).min() * 1e6)
         area_residuals.append(profile.fusion_diagnostics[0]["relative_area_residual"])
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-41
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(2, 1, sharex=True, layout="constrained")
     axes[0].plot(fusion_degrees, spacing_um, "o-")
     axes[0].set_ylabel("Nearest core spacing (µm)")
@@ -72,14 +83,14 @@ polygon to the summed areas of the original fiber polygons.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-45
+.. GENERATED FROM PYTHON SOURCE LINES 42-46
 
 At fusion degree 0.4, compare the sampled area of each isolated core to its
 circular area and its sampled centroid to the modeled position. Report the
 worst core for each error. Boundary pixels can move in or out on refinement,
 so individual refinements need not reduce both errors.
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-79
+.. GENERATED FROM PYTHON SOURCE LINES 46-51
 
 .. code-block:: Python
 
@@ -87,6 +98,24 @@ so individual refinements need not reduce both errors.
     core_radius = 4.1e-6  # SMF28 catalog radius in meters
     print("Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)")
     upper_core = max(profile.cores, key=lambda core: core.y)
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-82
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(1, 3, figsize=(9, 3.5), sharex=True, sharey=True, layout="constrained")
     for axis, resolution in zip(axes, (101, 251, 501)):
         geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=resolution)
@@ -130,7 +159,6 @@ so individual refinements need not reduce both errors.
 
  .. code-block:: none
 
-    Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max centroid error (µm)
      101   2.87, 3.06         2.9,  2.7             16.44%              0.440
      251   1.15, 1.22         7.1,  6.7              3.80%              0.157
      501   0.57, 0.61        14.3, 13.4              0.86%              0.045
@@ -141,7 +169,7 @@ so individual refinements need not reduce both errors.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.690 seconds)
+   **Total running time of the script:** (0 minutes 8.419 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_fusion_sweep.py:
