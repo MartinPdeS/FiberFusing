@@ -4,7 +4,13 @@
    :alt: FiberFusing — Optical fiber geometry
    :align: center
    :width: 520px
-   :class: fiberfusing-home-logo
+   :class: fiberfusing-home-logo only-light
+
+.. image:: _static/logo-dark.png
+   :alt: FiberFusing — Optical fiber geometry
+   :align: center
+   :width: 520px
+   :class: fiberfusing-home-logo only-dark
 
 Build fused-fiber cross-sections and sample their refractive index on a
 two-dimensional Cartesian grid. A :class:`~FiberFusing.profile.Profile`

@@ -14,6 +14,7 @@ globals().update(
         version="auto",
         repository="MartinPdeS/FiberFusing",
         logo="_static/logo.png",
+        html_theme_options={"logo": {"image_dark": "_static/logo-dark.png"}},
         logo_text="",
         logo_alt_text="FiberFusing",
         favicon="_static/favicon.png",
