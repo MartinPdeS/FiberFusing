@@ -66,7 +66,7 @@ Place SMF28 cores in a fused silica cladding surrounded by air.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.260 seconds)
+   **Total running time of the script:** (0 minutes 2.899 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_ring_3.py:
