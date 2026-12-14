@@ -1,12 +1,12 @@
 .. title:: FiberFusing
 
-.. image:: _static/logo.png
+.. image:: ../images/logo-light.svg
    :alt: FiberFusing — Optical fiber geometry
    :align: center
    :width: 520px
    :class: fiberfusing-home-logo only-light
 
-.. image:: _static/logo-dark.png
+.. image:: ../images/logo-dark.svg
    :alt: FiberFusing — Optical fiber geometry
    :align: center
    :width: 520px
