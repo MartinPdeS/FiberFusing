@@ -17,7 +17,6 @@ from FiberFusing.structures import FiberLine, FiberRing
 from FiberFusing.utils import union_geometries, NameSpace
 from FiberFusing.helper import OverlayStructureBaseClass
 
-logging.basicConfig(level=logging.INFO)
 
 class StructureType(Enum):
     CIRCULAR = "circular"

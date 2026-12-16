@@ -65,8 +65,10 @@ class Ellipse(Polygon):
             ellipse,
             xfact=1,
             yfact=self.ratio,
-            origin=(0, 0)
+            origin=(self.position.x, self.position.y)
         )
 
         super().__init__(instance=ellipse)
+        self._original_shape = self._shapely_object
+        self._axes = (self.position.x, self.position.y, self.radius, self.radius * self.ratio)
         self.core = self.center.copy()

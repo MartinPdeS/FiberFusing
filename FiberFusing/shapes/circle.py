@@ -56,4 +56,6 @@ class Circle(Polygon):
         )
 
         self._shapely_object = circle
+        self._original_shape = self._shapely_object
+        self._axes = (self.position.x, self.position.y, self.radius, self.radius)
         self.core = self.center.copy()

@@ -167,7 +167,7 @@ class ConnectionOptimization:
         for connection in self.connected_fibers:
             connection.optimize_core_positions()
 
-    def get_cost_value(self, virtual_shift: float) -> float:
+    def get_cost_value(self, virtual_shift: float, *, removed_area: float | None = None) -> float:
         """
         Computes the cost value based on the difference between added and removed areas.
 
@@ -175,6 +175,8 @@ class ConnectionOptimization:
         ----------
         virtual_shift : float
             The shift value for the virtual circles.
+        removed_area : float, optional
+            Constant overlap area in square metres for this solve.
 
         Returns
         -------
@@ -183,7 +185,8 @@ class ConnectionOptimization:
         """
         self.shift_connections(virtual_shift)
         added_area = self.get_added_section().area
-        removed_area = self.get_removed_area()
+        if removed_area is None:
+            removed_area = self.get_removed_area()
         cost = abs(added_area - removed_area)
         logging.debug(f'Fusing optimization: virtual_shift={virtual_shift:.2e} -> added_area={added_area:.2e} -> removed_area={removed_area:.2e} -> cost={cost:.2e}')
         return cost
@@ -212,8 +215,10 @@ class ConnectionOptimization:
         if np.shape(bounds) != (2,) or not np.all(np.isfinite(bounds)) or not 0 <= bounds[0] < bounds[1]:
             raise ValueError("bounds must be finite, nonnegative, and strictly increasing.")
 
+        # The input disks remain fixed while the virtual connections move.
+        removed_area = self.get_removed_area()
         result = minimize_scalar(
-            self.get_cost_value,
+            lambda shift: self.get_cost_value(shift, removed_area=removed_area),
             bounds=bounds,
             method='bounded',
             options={'xatol': core_distance * self.tolerance_factor}
@@ -233,8 +238,7 @@ class ConnectionOptimization:
             The boundaries for the virtual shift.
         """
         logging.info("Computing the optimal structure geometry")
-        shift = self.find_optimal_virtual_shift(bounds)
-        self.shift_connections(shift)
+        self.find_optimal_virtual_shift(bounds)
         self._clad_structure = self.compute_shifted_geometry()
         if not self._clad_structure._shapely_object.is_valid or not np.isfinite(self._clad_structure.area):
             raise RuntimeError("Fusion optimization produced invalid geometry.")
@@ -246,11 +250,6 @@ class ConnectionOptimization:
     def compute_shifted_geometry(self) -> Polygon:
         """
         Computes the clad geometry for a given virtual shift.
-
-        Parameters
-        ----------
-        virtual_shift : float
-            The shift value for the virtual circles.
 
         Returns
         -------

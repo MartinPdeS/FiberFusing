@@ -335,26 +335,85 @@ class Geometry:
 
         self.mesh = self.generate_mesh()
 
-    def randomize_fiber_structures_index(self, random_factor: float) -> None:
-        """
-        Randomize the refractive index of fiber structures by a specified factor.
+    def randomize_fiber_structures_index(self, random_factor: float, *, seed=None) -> None:
+        """Apply independent uniform relative index offsets and refresh the mesh.
 
         Parameters
         ----------
         random_factor : float
-            Factor to randomize the refractive index.
+            Maximum absolute fractional offset in [0, 1). A nonzero
+            index_scrambling setting scales this bound.
+        seed : int, optional
+            Seed for a local generator. Repeated calls compound offsets.
         """
-        for fiber in self.fiber_list:
-            for structure in fiber.inner_structure:
-                adjustment = (
-                    structure.refractive_index
-                    * self.refractive_index_scrambling
-                    * numpy.random.rand()
-                    * random_factor
-                )
-                structure.refractive_index += adjustment
+        from FiberFusing.fiber.generic_fiber import GenericFiber
 
+        bound = random_factor * (self.index_scrambling or 1.0)
+        if not 0 <= random_factor < 1 or not 0 <= bound < 1:
+            raise ValueError("Fractional offsets must be in [0, 1)")
+        layers = [layer for fiber in self.structure_list if isinstance(fiber, GenericFiber)
+                  for layer in fiber.inner_structure]
+        if self.coordinate_system is None or any(not numpy.isscalar(layer.refractive_index) for layer in layers):
+            raise ValueError("Initialize the geometry and use scalar fiber indices")
+        generator = numpy.random.default_rng(seed)
+        for layer in layers:
+            layer.refractive_index *= 1 + generator.uniform(-bound, bound)
         self.mesh = self.generate_mesh()
+
+    def rasterize(self, *, resolution=None, method="binary", samples=4):
+        """Return material fractions for piecewise constant layers before Gaussian filtering.
+
+        Parameters
+        ----------
+        resolution : int, optional
+            Points per axis, using the current domain bounds.
+        method : str
+            Select binary, supersampling or conservative sampling.
+        samples : int
+            Subcells per axis for supersampling.
+
+        Returns
+        -------
+        CrossSection
+            Scalar dielectric mesh. Requires a uniform background covering the domain.
+        """
+        from FiberFusing.fiber.generic_fiber import GenericFiber
+        from FiberFusing.profile import Profile
+        from FiberFusing.sampling import CrossSection, sample
+
+        if not self.structure_list or not isinstance(self.structure_list[0], FiberFusing.BackGround):
+            raise ValueError("A uniform background must be first")
+        if self.coordinate_system is None:
+            self.update_coordinate_system()
+        grid = self.coordinate_system
+        if resolution is not None:
+            grid = CoordinateSystem(nx=resolution, ny=resolution, x_min=grid.x_min, x_max=grid.x_max,
+                                    y_min=grid.y_min, y_max=grid.y_max, endpoint=grid.endpoint)
+        background = self.structure_list[0]
+        if numpy.hypot(max(abs(grid.x_vector - background.position[0])) + grid.dx / 2,
+                       max(abs(grid.y_vector - background.position[1])) + grid.dy / 2) > background.radius:
+            raise ValueError("Background must cover the full sampled domain")
+        layers = []
+        for structure in self.structure_list[1:]:
+            if isinstance(structure, Profile):
+                layers.append(("cladding", structure.clad_structure, structure.refractive_index))
+            elif isinstance(structure, GenericFiber):
+                layers.extend((layer.name, layer.polygon, layer.refractive_index) for layer in structure.inner_structure)
+            else:
+                raise TypeError("Only Profile and GenericFiber layers are supported")
+        regions = []
+        indices = [background.refractive_index]
+        names = ["background"]
+        for name, polygon, index in layers:
+            if not numpy.isscalar(index) or not numpy.isfinite(index) or index <= 0:
+                raise ValueError("Fractional sampling requires constant positive layer indices")
+            shape = polygon._shapely_object
+            ellipse = polygon._axes if shape is getattr(polygon, "_original_shape", None) else None
+            regions.append((shape, ellipse))
+            indices.append(index)
+            names.append(name)
+        return CrossSection(coordinate_system=grid, material_fractions=sample(regions=regions, grid=grid, method=method, samples=samples),
+                            indices=numpy.array(indices), names=tuple(names))
 
     def rasterize_polygons(self) -> numpy.ndarray:
         """

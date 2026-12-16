@@ -14,3 +14,7 @@ try:
 
 except ImportError:
     __version__ = "0.0.0"
+
+from .materials import Fiber, Material
+from .bundle import FiberBundle
+from .sampling import CrossSection
