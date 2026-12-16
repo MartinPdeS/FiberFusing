@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>FiberFusing &#8212; FiberFusing 2.1.0 documentation</title>
+    <title>FiberFusing &#8212; FiberFusing 2.1.1 documentation</title>
   
   
   
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=1d3a154c"></script>
+    <script src="_static/documentation_options.js?v=b47a612a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/plotly.min.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.0" />
+  <meta name="docsearch:version" content="2.1.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -193,7 +194,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
+  <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
 </li>
@@ -319,10 +320,6 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
 </div>
 
     </header>
@@ -338,7 +335,7 @@
         
       
       <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
   
@@ -368,7 +365,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
+  <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
 </li>
@@ -473,58 +470,6 @@
     
   </div>
   
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-
-
-
-
-  
-
-<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
-  <p class="bd-links__title">
-    
-    <a href="#">Documentation</a>
-    
-  </p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
-<li class="toctree-l2"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
-<li class="toctree-l2"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
-<li class="toctree-l2"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory.html">Theoretical background</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plotting.html">Interactive plots and export</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1"><a class="reference internal" href="gallery/index.html">Example gallery</a></li>
-
-
-<li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="code/bundles.html">Fibers and bundles</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/sections.html">Cross-section arrays</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/tapers.html">Tapers and relaxation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/profile.html">Profiles and catalog fibers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/geometry.html">Geometry and sampling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/coordinate_system.html">Coordinate System Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/shapes.html">Shape Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/components.html">Geometries Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/utils.html">Utilities Module</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="references.html">Model and catalog references</a></li>
-</ul>
-</details></li>
-</ul>
-</div>
-  
-</nav></div>
-    </div>
-  
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -555,13 +500,73 @@
                   
   
   
+
+
+
+<section class="mpd-hero">
+  <div class="mpd-intro">
+    <div class="mpd-kicker">Python documentation<span>2.1.1</span></div>
+    <h1>FiberFusing</h1>
+    <p>Build fused fiber bundles, follow their cores through a taper and sample refractive index on a transverse grid.</p>
+    <div class="mpd-actions">
+      
+      <a href="getting_started.html">Get started <span aria-hidden="true">→</span></a>
+      
+      <a href="examples.html">Explore examples</a>
+      
+    </div>
+    
+    <div class="mpd-command"><code>pip install FiberFusing</code></div>
+    
+  </div>
+  <img class="mpd-art" src="_images/sphx_glr_plot_twisted_pair_001.png" alt="Two core paths winding through a contracting glass cladding.">
+</section>
+
+
+<section class="mpd-explorer" style="--mpd-card:238px">
   
-  <a class="fiberfusing-home-logo only-light reference internal image-reference" href="_images/logo-light.svg"><img alt="FiberFusing — Optical fiber geometry" class="align-center fiberfusing-home-logo only-light" src="_images/logo-light.svg" style="width: 520px;" />
-</a>
-<a class="fiberfusing-home-logo only-dark reference internal image-reference" href="_images/logo-dark.svg"><img alt="FiberFusing — Optical fiber geometry" class="align-center fiberfusing-home-logo only-dark" src="_images/logo-dark.svg" style="width: 520px;" />
-</a>
-<section id="from-fibers-to-a-mesh">
-<h1>From fibers to a mesh<a class="headerlink" href="#from-fibers-to-a-mesh" title="Link to this heading">#</a></h1>
+  <div class="mpd-section-title">
+    <h2>Featured examples</h2>
+    <a href="examples.html">All examples <span aria-hidden="true">→</span></a>
+  </div>
+  
+  
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/three_d/plot_twisted_pair.html" data-section="Interactive 3D tapers" data-difficulty="" data-tags="gallery/three_d/plot_twisted_pair ">
+      <img src="_images/sphx_glr_plot_twisted_pair_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Interactive 3D tapers</small><strong>Rotate a twisted taper in 3D</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/elongation/plot_laws.html" data-section="Longitudinal elongation" data-difficulty="" data-tags="gallery/elongation/plot_laws ">
+      <img src="_images/sphx_glr_plot_laws_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Longitudinal elongation</small><strong>Compare elongation laws</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/elongation/plot_waist.html" data-section="Longitudinal elongation" data-difficulty="" data-tags="gallery/elongation/plot_waist ">
+      <img src="_images/sphx_glr_plot_waist_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Longitudinal elongation</small><strong>Build a waist and return</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/transitions/plot_bore_closure.html" data-section="Changing cross-sections" data-difficulty="" data-tags="gallery/transitions/plot_bore_closure ">
+      <img src="_images/sphx_glr_plot_bore_closure_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Changing cross-sections</small><strong>Follow a closing bore</strong></div>
+    </a>
+    
+  </div>
+  
+  
+  
+</section>
+
+  
+  <section id="fiberfusing">
+<h1>FiberFusing<a class="headerlink" href="#fiberfusing" title="Link to this heading">#</a></h1>
+<section id="choose-a-workflow">
+<h2>Choose a workflow<a class="headerlink" href="#choose-a-workflow" title="Link to this heading">#</a></h2>
+<p>See <a class="reference internal" href="elongation.html"><span class="doc">how the profile changes elongation</span></a> and
+<a class="reference internal" href="three_d.html"><span class="doc">inspect a 3D taper</span></a> before choosing an optical solver.</p>
 <p>Start with a catalog fiber, arrange the cores, and calculate the refractive
 index across the glass. Follow a single core from its physical radius to
 the fraction of each grid cell it occupies.</p>
@@ -617,6 +622,7 @@ Connect an optical solver</div>
 <p><a class="reference internal" href="gallery/geometry/plot_interactive.html#sphx-glr-gallery-geometry-plot-interactive-py"><span class="std std-ref">Rotate a 3D taper and explore a fusion slider</span></a>
 or <a class="reference internal" href="plotting.html"><span class="doc">export interactive figures</span></a>.</p>
 </div>
+</section>
 <section id="which-geometry-should-i-use">
 <h2>Which geometry should I use?<a class="headerlink" href="#which-geometry-should-i-use" title="Link to this heading">#</a></h2>
 <p>Use <a class="reference internal" href="code/bundles.html#FiberFusing.bundle.FiberBundle" title="FiberFusing.bundle.FiberBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">FiberBundle</span></code></a> for catalog-based step-index
@@ -648,24 +654,6 @@ cladding index, or the optimizer residual, follow the
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-geometry-should-i-use">Which geometry should I use?</a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

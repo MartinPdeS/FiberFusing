@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compare two catalog fibers on the same grid &#8212; FiberFusing 2.1.0 documentation</title>
+    <title>Compare two catalog fibers on the same grid &#8212; FiberFusing 2.1.1 documentation</title>
   
   
   
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1d3a154c"></script>
+    <script src="../../_static/documentation_options.js?v=b47a612a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/extra/plot_catalog_comparison';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.0" />
+  <meta name="docsearch:version" content="2.1.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -194,7 +195,7 @@
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../index.html">
+  <a class="nav-link nav-internal" href="../../examples.html">
     Examples
   </a>
 </li>
@@ -363,7 +364,7 @@
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../index.html">
+  <a class="nav-link nav-internal" href="../../examples.html">
     Examples
   </a>
 </li>
@@ -486,18 +487,34 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../index.html">Example gallery</a>
+    <a href="../../examples.html">Examples</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Materials and mesh analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="custom_graded_index_fiber.html">Inspect a graded-index fiber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="loading_fiber.html">Loading and plotting a single fiber structure</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Compare two catalog fibers on the same grid</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a></li>
-<li class="toctree-l2"><a class="reference internal" href="randomize_core.html">Effect of core randomization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="structure_shift.html">Effect of translation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../three_d/index.html">Interactive 3D tapers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_capillary.html">Look inside a narrowing capillary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_seven_cores.html">Follow seven cores through a full turn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_twisted_pair.html">Rotate a twisted two-core taper in 3D</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../elongation/index.html">Longitudinal elongation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_laws.html">Compare linear and exponential elongation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_length.html">Stretch the transition over a longer distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_material_stretch.html">Estimate the original length of glass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_smooth_draw.html">Round the ends of a transition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_waist.html">Join a contraction, straight waist and return</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../transitions/index.html">Changing cross-sections</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_bore_closure.html">Close a bore at constant glass area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_ellipticity.html">Deform a core while preserving its area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_scales.html">Control the core size and pitch separately</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Measurements and validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_area.html">Check glass area along the draw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_pitch.html">Measure actual separation as fusion changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../geometry/index.html">Fiber arrangements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -517,6 +534,16 @@
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_sampling.html">How much glass fits in one cell?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_single.html">1x1 Geometry Visualization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Materials and mesh analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="custom_graded_index_fiber.html">Inspect a graded-index fiber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="loading_fiber.html">Loading and plotting a single fiber structure</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Compare two catalog fibers on the same grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="randomize_core.html">Effect of core randomization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="structure_shift.html">Effect of translation</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -560,7 +587,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Example gallery</a></li>
+    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Examples</a></li>
     
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Materials and mesh analysis</a></li>
@@ -619,11 +646,11 @@ make its radial steps directly comparable to those of SMF28.</p>
 </span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">plotly_white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Distance from core center (µm)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Refractive index</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<iframe src="../../_static/interactive/gallery/extra/sphx_glr_plot_catalog_comparison_001.html" title="plot catalog comparison" width="100%" height="524" loading="lazy" style="border:0" allowfullscreen></iframe><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>SMF28 material indices: [1.       1.4444   1.451169]
+<div style="height:100%; width:100%;">                            <div id="28a909ab-d8df-4b8d-b15f-0cd2d9d1abd8" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("28a909ab-d8df-4b8d-b15f-0cd2d9d1abd8")) {                    Plotly.newPlot(                        "28a909ab-d8df-4b8d-b15f-0cd2d9d1abd8",                        [{"line":{"shape":"hvh"},"mode":"lines","name":"SMF28","x":{"dtype":"f8","bdata":"AAAAAICE3jzPmZmZmZm5P8+ZmZmZmck\u002fWzMzMzMz0z+wmZmZmZnZPwMAAAAAAOA\u002fLTMzMzMz4z92ZmZmZmbmP6GZmZmZmek\u002fy8zMzMzM7D8KAAAAAADwP6CZmZmZmfE\u002fNTMzMzMz8z\u002fKzMzMzMz0P29mZmZmZvY\u002fBAAAAAAA+D+ZmZmZmZn5Pz4zMzMzM\u002fs\u002f08zMzMzM\u002fD9oZmZmZmb+P\u002f7\u002f\u002f\u002f\u002f\u002f\u002f\u002f8\u002f0czMzMzMAECcmZmZmZkBQGZmZmZmZgJAOTMzMzMzA0ADAAAAAAAEQM7MzMzMzARAmZmZmZmZBUBrZmZmZmYGQDYzMzMzMwdAAAAAAAAACEDSzMzMzMwIQJ2ZmZmZmQlAaGZmZmZmCkAyMzMzMzMLQAUAAAAAAAxAz8zMzMzMDECamZmZmZkNQGxmZmZmZg5ANzMzMzMzD0ABAAAAAAAQQGZmZmZmZhBAz8zMzMzMEEA1MzMzMzMRQJqZmZmZmRFAAwAAAAAAEkBoZmZmZmYSQM7MzMzMzBJAMzMzMzMzE0CcmZmZmZkTQAEAAAAAABRAZ2ZmZmZmFEDQzMzMzMwUQDUzMzMzMxVAm5mZmZmZFUAAAAAAAAAWQGlmZmZmZhZAzszMzMzMFkA0MzMzMzMXQJ2ZmZmZmRdAAgAAAAAAGEBnZmZmZmYYQM3MzMzMzBhANjMzMzMzGUCbmZmZmZkZQAEAAAAAABpAamZmZmZmGkDPzMzMzMwaQDQzMzMzMxtAmpmZmZmZG0ADAAAAAAAcQGhmZmZmZhxAzczMzMzMHEA3MzMzMzMdQJyZmZmZmR1AAQAAAAAAHkBmZmZmZmYeQNDMzMzMzB5ANTMzMzMzH0CamZmZmZkfQAIAAAAAACBANDMzMzMzIEBnZmZmZmYgQJqZmZmZmSBAzszMzMzMIEABAAAAAAAhQDQzMzMzMyFAaGZmZmZmIUCbmZmZmZkhQM3MzMzMzCFAAAAAAAAAIkA1MzMzMzMiQGdmZmZmZiJAmpmZmZmZIkDPzMzMzMwiQAEAAAAAACNANDMzMzMzI0BnZmZmZmYjQJuZmZmZmSNAzszMzMzMI0AAAAAAAAAkQDUzMzMzMyRAaGZmZmZmJECamZmZmZkkQM3MzMzMzCRAAgAAAAAAJUA0MzMzMzMlQGdmZmZmZiVAm5mZmZmZJUDOzMzMzMwlQAEAAAAAACZAMzMzMzMzJkBoZmZmZmYmQJuZmZmZmSZAzczMzMzMJkACAAAAAAAnQDUzMzMzMydAZ2ZmZmZmJ0CamZmZmZknQM7MzMzMzCdAAQAAAAAAKEA0MzMzMzMoQGhmZmZmZihAm5mZmZmZKEDOzMzMzMwoQAAAAAAAAClANTMzMzMzKUBoZmZmZmYpQJqZmZmZmSlAz8zMzMzMKUABAAAAAAAqQDQzMzMzMypAZ2ZmZmZmKkCbmZmZmZkqQM7MzMzMzCpAAQAAAAAAK0A1MzMzMzMrQGhmZmZmZitAm5mZmZmZK0DNzMzMzMwrQAIAAAAAACxANDMzMzMzLEBnZmZmZmYsQJyZmZmZmSxAzszMzMzMLEABAAAAAAAtQDQzMzMzMy1AaGZmZmZmLUCbmZmZmZktQM7MzMzMzC1AAAAAAAAALkA="},"y":{"dtype":"f8","bdata":"8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002f8G1k8vw39z\u002fwbWTy\u002fDf3P\u002fBtZPL8N\u002fc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z8="},"type":"scatter"},{"line":{"shape":"hvh"},"mode":"lines","name":"F2028M21","x":{"dtype":"f8","bdata":"AAAAAICE3jzPmZmZmZm5P8+ZmZmZmck\u002fWzMzMzMz0z+wmZmZmZnZPwMAAAAAAOA\u002fLTMzMzMz4z92ZmZmZmbmP6GZmZmZmek\u002fy8zMzMzM7D8KAAAAAADwP6CZmZmZmfE\u002fNTMzMzMz8z\u002fKzMzMzMz0P29mZmZmZvY\u002fBAAAAAAA+D+ZmZmZmZn5Pz4zMzMzM\u002fs\u002f08zMzMzM\u002fD9oZmZmZmb+P\u002f7\u002f\u002f\u002f\u002f\u002f\u002f\u002f8\u002f0czMzMzMAECcmZmZmZkBQGZmZmZmZgJAOTMzMzMzA0ADAAAAAAAEQM7MzMzMzARAmZmZmZmZBUBrZmZmZmYGQDYzMzMzMwdAAAAAAAAACEDSzMzMzMwIQJ2ZmZmZmQlAaGZmZmZmCkAyMzMzMzMLQAUAAAAAAAxAz8zMzMzMDECamZmZmZkNQGxmZmZmZg5ANzMzMzMzD0ABAAAAAAAQQGZmZmZmZhBAz8zMzMzMEEA1MzMzMzMRQJqZmZmZmRFAAwAAAAAAEkBoZmZmZmYSQM7MzMzMzBJAMzMzMzMzE0CcmZmZmZkTQAEAAAAAABRAZ2ZmZmZmFEDQzMzMzMwUQDUzMzMzMxVAm5mZmZmZFUAAAAAAAAAWQGlmZmZmZhZAzszMzMzMFkA0MzMzMzMXQJ2ZmZmZmRdAAgAAAAAAGEBnZmZmZmYYQM3MzMzMzBhANjMzMzMzGUCbmZmZmZkZQAEAAAAAABpAamZmZmZmGkDPzMzMzMwaQDQzMzMzMxtAmpmZmZmZG0ADAAAAAAAcQGhmZmZmZhxAzczMzMzMHEA3MzMzMzMdQJyZmZmZmR1AAQAAAAAAHkBmZmZmZmYeQNDMzMzMzB5ANTMzMzMzH0CamZmZmZkfQAIAAAAAACBANDMzMzMzIEBnZmZmZmYgQJqZmZmZmSBAzszMzMzMIEABAAAAAAAhQDQzMzMzMyFAaGZmZmZmIUCbmZmZmZkhQM3MzMzMzCFAAAAAAAAAIkA1MzMzMzMiQGdmZmZmZiJAmpmZmZmZIkDPzMzMzMwiQAEAAAAAACNANDMzMzMzI0BnZmZmZmYjQJuZmZmZmSNAzszMzMzMI0AAAAAAAAAkQDUzMzMzMyRAaGZmZmZmJECamZmZmZkkQM3MzMzMzCRAAgAAAAAAJUA0MzMzMzMlQGdmZmZmZiVAm5mZmZmZJUDOzMzMzMwlQAEAAAAAACZAMzMzMzMzJkBoZmZmZmYmQJuZmZmZmSZAzczMzMzMJkACAAAAAAAnQDUzMzMzMydAZ2ZmZmZmJ0CamZmZmZknQM7MzMzMzCdAAQAAAAAAKEA0MzMzMzMoQGhmZmZmZihAm5mZmZmZKEDOzMzMzMwoQAAAAAAAAClANTMzMzMzKUBoZmZmZmYpQJqZmZmZmSlAz8zMzMzMKUABAAAAAAAqQDQzMzMzMypAZ2ZmZmZmKkCbmZmZmZkqQM7MzMzMzCpAAQAAAAAAK0A1MzMzMzMrQGhmZmZmZitAm5mZmZmZK0DNzMzMzMwrQAIAAAAAACxANDMzMzMzLEBnZmZmZmYsQJyZmZmZmSxAzszMzMzMLEABAAAAAAAtQDQzMzMzMy1AaGZmZmZmLUCbmZmZmZktQM7MzMzMzC1AAAAAAAAALkA="},"y":{"dtype":"f8","bdata":"3JBE5jZg9z\u002fckETmNmD3P9yQROY2YPc\u002f3JBE5jZg9z\u002fckETmNmD3P9yQROY2YPc\u002f3JBE5jZg9z\u002fckETmNmD3P9yQROY2YPc\u002f3JBE5jZg9z\u002fckETmNmD3P9yQROY2YPc\u002f3JBE5jZg9z\u002fckETmNmD3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z+iE6yLOk\u002f3P6ITrIs6T\u002fc\u002fohOsizpP9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z94eqUsQxz3P3h6pSxDHPc\u002feHqlLEMc9z8="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Distance from core center (\u00b5m)"}},"yaxis":{"title":{"text":"Refractive index"}}},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>SMF28 material indices: [1.       1.4444   1.451169]
 F2028M21 material indices: [1.       1.4444   1.456843 1.46099 ]
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.532 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.723 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-extra-plot-catalog-comparison-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/9774fd8a2ad12009849bc9f3111ff3be/plot_catalog_comparison.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_catalog_comparison.ipynb</span></code></a></p>

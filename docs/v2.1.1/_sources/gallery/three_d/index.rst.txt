@@ -1,0 +1,85 @@
+:orphan:
+
+Interactive 3D tapers
+=====================
+
+Drag the glass to rotate it. Hover over the core paths for axial distance
+in mm and transverse position in µm. The transverse dimensions are exaggerated.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An offset bore makes the inner wall visible through the glass. Partial collapse keeps one hole in every section so the surfaces can be joined.">
+
+.. only:: html
+
+  .. image:: /gallery/three_d/images/thumb/sphx_glr_plot_capillary_thumb.png
+    :alt:
+
+  :doc:`/gallery/three_d/plot_capillary`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Look inside a narrowing capillary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A ring of six fibers surrounds one on the axis. The central fiber provides a stationary reference for the winding paths of its neighbors.">
+
+.. only:: html
+
+  .. image:: /gallery/three_d/images/thumb/sphx_glr_plot_seven_cores_thumb.png
+    :alt:
+
+  :doc:`/gallery/three_d/plot_seven_cores`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Follow seven cores through a full turn</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two different catalog fibers share one glass boundary. Follow each core through a half turn and check the view against three transverse slices.">
+
+.. only:: html
+
+  .. image:: /gallery/three_d/images/thumb/sphx_glr_plot_twisted_pair_thumb.png
+    :alt:
+
+  :doc:`/gallery/three_d/plot_twisted_pair`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Rotate a twisted two-core taper in 3D</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/three_d/plot_capillary
+   /gallery/three_d/plot_seven_cores
+   /gallery/three_d/plot_twisted_pair
+

@@ -1,0 +1,82 @@
+
+:orphan:
+
+.. _sphx_glr_gallery_geometry_sg_execution_times:
+
+
+Computation times
+=================
+**01:19.728** total execution time for 16 files **from gallery/geometry**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_gallery_geometry_plot_fusion_sweep.py` (``plot_fusion_sweep.py``)
+     - 00:11.546
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_bundle.py` (``plot_bundle.py``)
+     - 00:08.441
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_compare_fusion.py` (``plot_compare_fusion.py``)
+     - 00:07.356
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_10.py` (``plot_ring_10.py``)
+     - 00:07.036
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_interactive.py` (``plot_interactive.py``)
+     - 00:06.316
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_4.py` (``plot_ring_4.py``)
+     - 00:05.821
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_7.py` (``plot_ring_7.py``)
+     - 00:05.651
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_sampling.py` (``plot_sampling.py``)
+     - 00:04.786
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_5.py` (``plot_ring_5.py``)
+     - 00:04.520
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_3.py` (``plot_ring_3.py``)
+     - 00:03.687
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_line_5.py` (``plot_line_5.py``)
+     - 00:03.661
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_line_4.py` (``plot_line_4.py``)
+     - 00:03.297
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_line_3.py` (``plot_line_3.py``)
+     - 00:02.947
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_2.py` (``plot_ring_2.py``)
+     - 00:02.305
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_single.py` (``plot_single.py``)
+     - 00:01.944
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_quickstart.py` (``plot_quickstart.py``)
+     - 00:00.415
+     - 0.0

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fibers and bundles &#8212; FiberFusing 2.1.0 documentation</title>
+    <title>Fibers and bundles &#8212; FiberFusing 2.1.1 documentation</title>
   
   
   
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=1d3a154c"></script>
+    <script src="../_static/documentation_options.js?v=b47a612a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/plotly.min.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/bundles';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.0" />
+  <meta name="docsearch:version" content="2.1.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -194,7 +195,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../gallery/index.html">
+  <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
 </li>
@@ -367,7 +368,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../gallery/index.html">
+  <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
 </li>
@@ -638,6 +639,7 @@ The outermost NA must be zero.</p></td>
 <dt class="sig sig-object py" id="FiberFusing.materials.Fiber.from_catalog">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_catalog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cladding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">Material.fused_silica&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/materials.html#Fiber.from_catalog"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.materials.Fiber.from_catalog" title="Link to this definition">#</a></dt>
 <dd><p>Load a step-index fiber by catalog name, optionally overriding the outer material.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/elongation/plot_laws.html">Compare linear and exponential elongation</a> · <a class="reference internal" href="../gallery/elongation/plot_length.html">Stretch the transition over a longer distance</a> · <a class="reference internal" href="../gallery/elongation/plot_material_stretch.html">Estimate the original length of glass</a> · <a class="reference internal" href="../gallery/elongation/plot_smooth_draw.html">Round the ends of a transition</a> · <a class="reference internal" href="../gallery/elongation/plot_waist.html">Join a contraction, straight waist and return</a> · <a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_interactive.html">Explore fusion and twist in three dimensions</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/three_d/plot_seven_cores.html">Follow seven cores through a full turn</a> · <a class="reference internal" href="../gallery/three_d/plot_twisted_pair.html">Rotate a twisted two-core taper in 3D</a> · <a class="reference internal" href="../gallery/transitions/plot_ellipticity.html">Deform a core while preserving its area</a> · <a class="reference internal" href="../gallery/transitions/plot_scales.html">Control the core size and pitch separately</a> · <a class="reference internal" href="../gallery/validation/plot_area.html">Check glass area along the draw</a> · <a class="reference internal" href="../gallery/validation/plot_pitch.html">Measure actual separation as fusion changes</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -662,6 +664,7 @@ The outermost NA must be zero.</p></td>
 <dd><p>Return an isolated radial PyFiberModes fiber with infinite cladding or an outer air layer.</p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/elongation/plot_laws.html">Compare linear and exponential elongation</a> · <a class="reference internal" href="../gallery/elongation/plot_waist.html">Join a contraction, straight waist and return</a> · <a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/three_d/plot_capillary.html">Look inside a narrowing capillary</a> · <a class="reference internal" href="../gallery/transitions/plot_bore_closure.html">Close a bore at constant glass area</a> · <a class="reference internal" href="../gallery/transitions/plot_scales.html">Control the core size and pitch separately</a> · <a class="reference internal" href="../gallery/validation/plot_pitch.html">Measure actual separation as fusion changes</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -793,18 +796,21 @@ Defaults illustrate numerical behavior only.</p></li>
 <dt class="sig sig-object py" id="FiberFusing.bundle.FiberBundle.circular">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">circular</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/bundle.html#FiberBundle.circular"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.bundle.FiberBundle.circular" title="Link to this definition">#</a></dt>
 <dd><p>Return a regular ring of count identical fibers.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/elongation/plot_laws.html">Compare linear and exponential elongation</a> · <a class="reference internal" href="../gallery/elongation/plot_length.html">Stretch the transition over a longer distance</a> · <a class="reference internal" href="../gallery/elongation/plot_material_stretch.html">Estimate the original length of glass</a> · <a class="reference internal" href="../gallery/elongation/plot_smooth_draw.html">Round the ends of a transition</a> · <a class="reference internal" href="../gallery/elongation/plot_waist.html">Join a contraction, straight waist and return</a> · <a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/three_d/plot_capillary.html">Look inside a narrowing capillary</a> · <a class="reference internal" href="../gallery/transitions/plot_bore_closure.html">Close a bore at constant glass area</a> · <a class="reference internal" href="../gallery/transitions/plot_ellipticity.html">Deform a core while preserving its area</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.bundle.FiberBundle.linear">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">linear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fiber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/bundle.html#FiberBundle.linear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.bundle.FiberBundle.linear" title="Link to this definition">#</a></dt>
 <dd><p>Return a linear array of count identical fibers.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/transitions/plot_scales.html">Control the core size and pitch separately</a> · <a class="reference internal" href="../gallery/validation/plot_area.html">Check glass area along the draw</a></p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.bundle.FiberBundle.hexagonal">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hexagonal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">surrounding</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rings</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/bundle.html#FiberBundle.hexagonal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.bundle.FiberBundle.hexagonal" title="Link to this definition">#</a></dt>
 <dd><p>Return a hexagonal array with complete shells and a central fiber.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/three_d/plot_seven_cores.html">Follow seven cores through a full turn</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -855,12 +861,14 @@ Defaults illustrate numerical behavior only.</p></li>
 </div>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.bundle.FiberBundle.plot">
 <span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/bundle.html#FiberBundle.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.bundle.FiberBundle.plot" title="Link to this definition">#</a></dt>
 <dd><p>Return the cladding and each optical layer as individually selectable traces.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/three_d/plot_seven_cores.html">Follow seven cores through a full turn</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -873,12 +881,14 @@ Defaults illustrate numerical behavior only.</p></li>
 Each step solves a new layout. No interpolation is applied.</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_interactive.html">Explore fusion and twist in three dimensions</a></p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.bundle.FiberBundle.taper">
 <span class="sig-name descname"><span class="pre">taper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">waist_ratio</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/bundle.html#FiberBundle.taper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.bundle.FiberBundle.taper" title="Link to this definition">#</a></dt>
 <dd><p>Create a longitudinal device of given length in metres and final radius ratio.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/elongation/plot_laws.html">Compare linear and exponential elongation</a> · <a class="reference internal" href="../gallery/elongation/plot_length.html">Stretch the transition over a longer distance</a> · <a class="reference internal" href="../gallery/elongation/plot_material_stretch.html">Estimate the original length of glass</a> · <a class="reference internal" href="../gallery/elongation/plot_smooth_draw.html">Round the ends of a transition</a> · <a class="reference internal" href="../gallery/elongation/plot_waist.html">Join a contraction, straight waist and return</a> · <a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_interactive.html">Explore fusion and twist in three dimensions</a> · <a class="reference internal" href="../gallery/three_d/plot_capillary.html">Look inside a narrowing capillary</a> · <a class="reference internal" href="../gallery/three_d/plot_seven_cores.html">Follow seven cores through a full turn</a> · <a class="reference internal" href="../gallery/three_d/plot_twisted_pair.html">Rotate a twisted two-core taper in 3D</a> · <a class="reference internal" href="../gallery/transitions/plot_bore_closure.html">Close a bore at constant glass area</a> · <a class="reference internal" href="../gallery/transitions/plot_ellipticity.html">Deform a core while preserving its area</a> · <a class="reference internal" href="../gallery/transitions/plot_scales.html">Control the core size and pitch separately</a> · <a class="reference internal" href="../gallery/validation/plot_area.html">Check glass area along the draw</a> · <a class="reference internal" href="../gallery/validation/plot_pitch.html">Measure actual separation as fusion changes</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -895,6 +905,7 @@ supplied vacuum wavelength in metres. The field plane is transverse.</p>
 <dd><p>Return a SuPyMode cross-section for a fixed vacuum wavelength and padding in metres.</p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/elongation/plot_laws.html">Compare linear and exponential elongation</a> · <a class="reference internal" href="../gallery/elongation/plot_length.html">Stretch the transition over a longer distance</a> · <a class="reference internal" href="../gallery/elongation/plot_material_stretch.html">Estimate the original length of glass</a> · <a class="reference internal" href="../gallery/elongation/plot_smooth_draw.html">Round the ends of a transition</a> · <a class="reference internal" href="../gallery/elongation/plot_waist.html">Join a contraction, straight waist and return</a> · <a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_interactive.html">Explore fusion and twist in three dimensions</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/three_d/plot_capillary.html">Look inside a narrowing capillary</a> · <a class="reference internal" href="../gallery/three_d/plot_seven_cores.html">Follow seven cores through a full turn</a> · <a class="reference internal" href="../gallery/three_d/plot_twisted_pair.html">Rotate a twisted two-core taper in 3D</a> · <a class="reference internal" href="../gallery/transitions/plot_bore_closure.html">Close a bore at constant glass area</a> · <a class="reference internal" href="../gallery/transitions/plot_ellipticity.html">Deform a core while preserving its area</a> · <a class="reference internal" href="../gallery/transitions/plot_scales.html">Control the core size and pitch separately</a> · <a class="reference internal" href="../gallery/validation/plot_area.html">Check glass area along the draw</a> · <a class="reference internal" href="../gallery/validation/plot_pitch.html">Measure actual separation as fusion changes</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 </section>

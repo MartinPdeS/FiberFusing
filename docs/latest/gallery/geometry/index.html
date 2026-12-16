@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fiber arrangements &#8212; FiberFusing 2.1.0 documentation</title>
+    <title>Fiber arrangements &#8212; FiberFusing 2.1.1 documentation</title>
   
   
   
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1d3a154c"></script>
+    <script src="../../_static/documentation_options.js?v=b47a612a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/geometry/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,11 +65,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Sample a heterogeneous taper" href="plot_bundle.html" />
-    <link rel="prev" title="Effect of translation" href="../extra/structure_shift.html" />
+    <link rel="prev" title="Resolve the waist on a fixed grid" href="../validation/plot_waist_mesh.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.0" />
+  <meta name="docsearch:version" content="2.1.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -194,7 +195,7 @@
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../index.html">
+  <a class="nav-link nav-internal" href="../../examples.html">
     Examples
   </a>
 </li>
@@ -363,7 +364,7 @@
 
 
 <li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../index.html">
+  <a class="nav-link nav-internal" href="../../examples.html">
     Examples
   </a>
 </li>
@@ -486,18 +487,34 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="../index.html">Example gallery</a>
+    <a href="../../examples.html">Examples</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Materials and mesh analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../extra/custom_graded_index_fiber.html">Inspect a graded-index fiber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/loading_fiber.html">Loading and plotting a single fiber structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/randomize_core.html">Effect of core randomization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/structure_shift.html">Effect of translation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../three_d/index.html">Interactive 3D tapers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_capillary.html">Look inside a narrowing capillary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_seven_cores.html">Follow seven cores through a full turn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_twisted_pair.html">Rotate a twisted two-core taper in 3D</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../elongation/index.html">Longitudinal elongation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_laws.html">Compare linear and exponential elongation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_length.html">Stretch the transition over a longer distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_material_stretch.html">Estimate the original length of glass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_smooth_draw.html">Round the ends of a transition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_waist.html">Join a contraction, straight waist and return</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../transitions/index.html">Changing cross-sections</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_bore_closure.html">Close a bore at constant glass area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_ellipticity.html">Deform a core while preserving its area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_scales.html">Control the core size and pitch separately</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Measurements and validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_area.html">Check glass area along the draw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_pitch.html">Measure actual separation as fusion changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Fiber arrangements</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -517,6 +534,16 @@
 <li class="toctree-l2"><a class="reference internal" href="plot_ring_7.html">7x7 Ring - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_sampling.html">How much glass fits in one cell?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_single.html">1x1 Geometry Visualization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Materials and mesh analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extra/custom_graded_index_fiber.html">Inspect a graded-index fiber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/loading_fiber.html">Loading and plotting a single fiber structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/randomize_core.html">Effect of core randomization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/structure_shift.html">Effect of translation</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -560,7 +587,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Example gallery</a></li>
+    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Examples</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Fiber arrangements</span></li>
   </ul>
@@ -583,7 +610,7 @@
   
   
   <section id="fiber-arrangements">
-<span id="geometry-index"></span><span id="sphx-glr-gallery-geometry"></span><h1>Fiber arrangements<a class="headerlink" href="#fiber-arrangements" title="Link to this heading">#</a></h1>
+<span id="geometry-index"></span><h1>Fiber arrangements<a class="headerlink" href="#fiber-arrangements" title="Link to this heading">#</a></h1>
 <p>Build single fibers, linear arrays, and rings. Use the fusion sweep to compare
 core spacing across geometries and estimate the sampling error in a small core.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The central SMF28 core and six HI1060 cores share a silica cladding. Lengths below are in metres. The bundle API also accepts quantities with a metre conversion method. Numerical apertures remain fixed as the silica index changes with vacuum wavelength."><img alt="" src="../../_images/sphx_glr_plot_bundle_thumb.png" />

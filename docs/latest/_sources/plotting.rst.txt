@@ -49,6 +49,7 @@ The 3D surface uses sampled boundaries and lines through core centers.
 Its axial coordinate is in millimeters and its transverse dimensions are
 exaggerated. Use enough sections to resolve the twist. For disconnected
 glass or changing hole counts use ``device.plot_cross_sections(count=3)``.
+See :doc:`three_d` for sampling and camera controls.
 :ref:`Try both interactive views <sphx_glr_gallery_geometry_plot_interactive.py>`.
 
 Combine views

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Profiles and catalog fibers &#8212; FiberFusing 2.1.0 documentation</title>
+    <title>Profiles and catalog fibers &#8212; FiberFusing 2.1.1 documentation</title>
   
   
   
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=1d3a154c"></script>
+    <script src="../_static/documentation_options.js?v=b47a612a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/plotly.min.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/profile';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.0" />
+  <meta name="docsearch:version" content="2.1.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -194,7 +195,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../gallery/index.html">
+  <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
 </li>
@@ -367,7 +368,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../gallery/index.html">
+  <a class="nav-link nav-internal" href="../examples.html">
     Examples
   </a>
 </li>
@@ -627,6 +628,7 @@ structure default (1e-10).</p></td>
 <dd class="field-odd"><p><a class="reference internal" href="#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile">Profile</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_single.html">1x1 Geometry Visualization</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -737,6 +739,7 @@ structure default (1e-10).</p></td>
 <dd class="field-odd"><p><a class="reference internal" href="#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile">Profile</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/randomize_core.html">Effect of core randomization</a> · <a class="reference internal" href="../gallery/extra/structure_shift.html">Effect of translation</a> · <a class="reference internal" href="../gallery/geometry/plot_line_3.html">3x3 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_4.html">4x4 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_5.html">5x5 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_2.html">2x2 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_5.html">5x5 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -762,6 +765,7 @@ structure default (1e-10).</p></td>
 <dt class="sig sig-object py" id="FiberFusing.profile.Profile.cores">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cores</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span></span><a class="headerlink" href="#FiberFusing.profile.Profile.cores" title="Link to this definition">#</a></dt>
 <dd><p>Return the shifted core points in fiber assembly order.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -776,6 +780,7 @@ structure default (1e-10).</p></td>
 <p>Absolute residuals use squared geometry units; relative residuals divide
 by the sum of the original fiber polygon areas. Values describe the last
 successful optimization, not analytical-circle discretization error.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -891,6 +896,7 @@ successful optimization, not analytical-circle discretization error.</p>
 </div>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/randomize_core.html">Effect of core randomization</a> · <a class="reference internal" href="../gallery/extra/structure_shift.html">Effect of translation</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -926,6 +932,7 @@ successful optimization, not analytical-circle discretization error.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile">Profile</a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/randomize_core.html">Effect of core randomization</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -954,6 +961,7 @@ successful optimization, not analytical-circle discretization error.</p>
 <dd class="field-odd"><p><strong>angle</strong> (<em>float</em>)</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1001,8 +1009,10 @@ remains unchanged if recomputation fails.</p>
 <dd class="field-even"><p><a class="reference internal" href="#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile"><em>Profile</em></a></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/structure_shift.html">Effect of translation</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a> · <a class="reference internal" href="../gallery/extra/plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a> · <a class="reference internal" href="../gallery/extra/randomize_core.html">Effect of core randomization</a> · <a class="reference internal" href="../gallery/extra/structure_shift.html">Effect of translation</a> · <a class="reference internal" href="../gallery/geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_line_3.html">3x3 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_4.html">4x4 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_5.html">5x5 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_10.html">Model a 10-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_2.html">2x2 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_3.html">Model a 3-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_5.html">5x5 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_single.html">1x1 Geometry Visualization</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1012,13 +1022,16 @@ remains unchanged if recomputation fails.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="FiberFusing.profile.StructureType.CIRCULAR">
 <span class="sig-name descname"><span class="pre">CIRCULAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'circular'</span></span><a class="headerlink" href="#FiberFusing.profile.StructureType.CIRCULAR" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<dd><p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_10.html">Model a 10-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_2.html">2x2 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_3.html">Model a 3-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_5.html">5x5 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a></p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="FiberFusing.profile.StructureType.LINEAR">
 <span class="sig-name descname"><span class="pre">LINEAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'linear'</span></span><a class="headerlink" href="#FiberFusing.profile.StructureType.LINEAR" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<dd><p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/randomize_core.html">Effect of core randomization</a> · <a class="reference internal" href="../gallery/extra/structure_shift.html">Effect of translation</a> · <a class="reference internal" href="../gallery/geometry/plot_line_3.html">3x3 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_4.html">4x4 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_5.html">5x5 Line - Geometry Visualization</a></p>
+</dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/randomize_core.html">Effect of core randomization</a> · <a class="reference internal" href="../gallery/extra/structure_shift.html">Effect of translation</a> · <a class="reference internal" href="../gallery/geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_line_3.html">3x3 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_4.html">4x4 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_line_5.html">5x5 Line - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_10.html">Model a 10-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_2.html">2x2 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_3.html">Model a 3-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_5.html">5x5 Ring - Geometry Visualization</a> · <a class="reference internal" href="../gallery/geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1103,6 +1116,7 @@ and create GenericFiber objects with the specified properties.</p>
 <dd class="field-odd"><p>GenericFiber</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/loading_fiber.html">Loading and plotting a single fiber structure</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -1243,6 +1257,7 @@ and create GenericFiber objects with the specified properties.</p>
 </dl>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/loading_fiber.html">Loading and plotting a single fiber structure</a></p>
 </dd></dl>
 
 </section>

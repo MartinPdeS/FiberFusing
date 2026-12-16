@@ -1,0 +1,85 @@
+:orphan:
+
+Measurements and validation
+===========================
+
+Check the glass area, measure core separation and test whether a sampled
+index mesh resolves the smallest features at the waist.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For a fixed shape, homogeneous scaling changes area as the square of the radius ratio. Compare actual polygon areas with this prediction.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_area_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_area`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check glass area along the draw</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare two identical radius laws with different fusion schedules. Center spacing includes the change in the underlying fused layout.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_pitch_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_pitch`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure actual separation as fusion changes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A fixed field of view gives fewer cells across a shrinking core. Measure the area error at the waist for three independent grids.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_waist_mesh_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_waist_mesh`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolve the waist on a fixed grid</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/validation/plot_area
+   /gallery/validation/plot_pitch
+   /gallery/validation/plot_waist_mesh
+

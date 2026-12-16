@@ -1,6 +1,4 @@
-
-
-.. _sphx_glr_gallery_geometry:
+:orphan:
 
 .. _geometry_index:
 

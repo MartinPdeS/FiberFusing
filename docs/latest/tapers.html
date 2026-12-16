@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Follow a taper from input to waist &#8212; FiberFusing 2.1.0 documentation</title>
+    <title>Follow a taper from input to waist &#8212; FiberFusing 2.1.1 documentation</title>
   
   
   
@@ -45,17 +45,18 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=1d3a154c"></script>
+    <script src="_static/documentation_options.js?v=b47a612a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/plotly.min.js"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'tapers';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,12 +65,12 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Connect an optical solver" href="solvers.html" />
+    <link rel="next" title="Choose a longitudinal elongation profile" href="elongation.html" />
     <link rel="prev" title="Choose a sampling method" href="sampling.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.0" />
+  <meta name="docsearch:version" content="2.1.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -195,7 +196,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
+  <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
 </li>
@@ -368,7 +369,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="gallery/index.html">
+  <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
 </li>
@@ -498,6 +499,8 @@
 <li class="toctree-l1"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Follow a taper from input to waist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elongation.html">Choose a longitudinal elongation profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="three_d.html">Inspect a taper in 3D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
 <li class="toctree-l1"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
@@ -568,6 +571,8 @@
   
   <section id="follow-a-taper-from-input-to-waist">
 <h1>Follow a taper from input to waist<a class="headerlink" href="#follow-a-taper-from-input-to-waist" title="Link to this heading">#</a></h1>
+<p>Choose <a class="reference internal" href="elongation.html"><span class="doc">Choose a longitudinal elongation profile</span></a> to compare radius laws and estimate material
+extension. Open <a class="reference internal" href="three_d.html"><span class="doc">Inspect a taper in 3D</span></a> to rotate a device and inspect its sections.</p>
 <p>A taper describes one transition. <code class="docutils literal notranslate"><span class="pre">at(z=...)</span></code> returns a new bundle at
 axial distance <code class="docutils literal notranslate"><span class="pre">z</span></code> between zero and the specified length. Start with
 the seven-fiber <code class="docutils literal notranslate"><span class="pre">bundle</span></code> from <a class="reference internal" href="getting_started.html"><span class="doc">Build your first mesh</span></a>.</p>
