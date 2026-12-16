@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="250" height="250" viewBox="0 0 250 250" role="img" aria-label="FiberFusing">
+  <defs>
+    <radialGradient id="glass0" gradientUnits="userSpaceOnUse" cx="153" cy="109" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#00a69e"/>
+      <stop offset=".78" stop-color="#00a69e"/>
+      <stop offset="1" stop-color="#00f0db"/>
+    </radialGradient>
+    <radialGradient id="glass1" gradientUnits="userSpaceOnUse" cx="117" cy="132" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#13b998"/>
+      <stop offset=".78" stop-color="#13b998"/>
+      <stop offset="1" stop-color="#63fac1"/>
+    </radialGradient>
+    <radialGradient id="glass2" gradientUnits="userSpaceOnUse" cx="125" cy="166" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#00899e"/>
+      <stop offset=".78" stop-color="#00899e"/>
+      <stop offset="1" stop-color="#00d9d4"/>
+    </radialGradient>
+    <radialGradient id="glass3" gradientUnits="userSpaceOnUse" cx="153" cy="179" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#0950c8"/>
+      <stop offset=".78" stop-color="#0950c8"/>
+      <stop offset="1" stop-color="#0094ff"/>
+    </radialGradient>
+    <radialGradient id="glass4" gradientUnits="userSpaceOnUse" cx="181" cy="166" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#006cdc"/>
+      <stop offset=".78" stop-color="#006cdc"/>
+      <stop offset="1" stop-color="#00a4ff"/>
+    </radialGradient>
+    <radialGradient id="glass5" gradientUnits="userSpaceOnUse" cx="186" cy="132" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#00acd9"/>
+      <stop offset=".78" stop-color="#00acd9"/>
+      <stop offset="1" stop-color="#00ecff"/>
+    </radialGradient>
+    <radialGradient id="glass6" gradientUnits="userSpaceOnUse" cx="153" cy="148" r="40">
+      <stop stop-color="#fffde1"/>
+      <stop offset=".32" stop-color="#ffe591"/>
+      <stop offset=".78" stop-color="#ffb537"/>
+      <stop offset="1" stop-color="#ffd06b"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(-28 -23)">
+    <path d="M117 88Q126 106 151 110Q126 111 120 128Q128 105 117 88Z M189 88Q180 106 155 110Q180 111 186 128Q178 105 189 88Z M101 149Q116 143 122 131Q114 147 122 166Q116 154 101 149Z M205 149Q190 143 184 131Q192 147 184 166Q190 154 205 149Z M118 208Q128 190 151 186Q126 185 120 168Q128 190 118 208Z M188 208Q178 190 155 186Q180 185 186 168Q178 190 188 208Z" fill="#326574"/>
+    <circle cx="153" cy="68" r="43.5" fill="url(#glass0)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="83" cy="110" r="43.5" fill="url(#glass1)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="83" cy="188" r="43.5" fill="url(#glass2)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="153" cy="225" r="43.5" fill="url(#glass3)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="223" cy="188" r="43.5" fill="url(#glass4)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="223" cy="110" r="43.5" fill="url(#glass5)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="153" cy="148" r="38.5" fill="url(#glass6)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+  </g>
+
+</svg>

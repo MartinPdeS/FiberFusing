@@ -74,8 +74,11 @@ distance law when propagating the launch.
    print(result.total_power[-1])
 
 This single-mode example checks power conservation. A multimode calculation
-is needed for power transfer. Use a single linear or exponential transition
-with uniform transverse scaling. Changing twist, core and pitch ratios
+is needed for power transfer. SuPyMode 2.9.0 supports one linear or exponential
+transition. With the companion development version of SuPyMode, use
+compound devices and analytical gradients through uniform scaling.
+For example, replace the taper above with
+``bundle.pull(heating_length=1e-3, stretching_length=40e-6)``. Changing twist, core and pitch ratios
 independently, fusion, bore closure or diffusion requires a different
 modal basis. See :doc:`elongation` for the rate used in propagation.
 
@@ -85,6 +88,31 @@ For a fixed wavelength and extra padding, pass
 This small run checks the interface. Refine both the transverse grid
 and the slice count before reporting mode values. If importing SuPyMode
 fails on ``Taper``, check that its native extensions match its Python sources.
+
+Scan a two-mode splitting
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For two resolved supermodes the half-beat length is the ratio of pi to
+the magnitude of their propagation constant difference. To search a
+bounded pitch interval with a solver configured for two modes, use
+``optimize_coupling``. This scan minimizes the absolute error among the
+sample points. It does not predict total transferred power.
+
+.. code-block:: python
+
+   from dataclasses import replace
+   from FiberFusing import optimize_coupling
+
+   pair = FiberBundle.linear(fiber=fiber, count=2, fusion_degree=0.4,
+                             scale=0.15, pitch_scale=0.15, core_scale=0.15)
+   pair_solver = replace(solver, cross_section=pair, n_modes=2, n_extra_candidates=4)
+   report = optimize_coupling(solver=pair_solver, parameter="pitch_ratio",
+                              bounds=(0.9, 1.0), target_length=1.23e-3, samples=3)
+   print(report["parameter"], report["lengths"])
+
+Track mode identity under refinement. Near degeneracies a small error
+in either propagation constant can dominate the splitting.
+See :doc:`checks` for a radial reference calculation.
 
 LightWave2D
 -----------

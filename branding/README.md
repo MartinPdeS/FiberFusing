@@ -1,6 +1,8 @@
 # FiberFusing branding
 
-The active identity is [Ring Seven](optics-family/ring-seven/). The README and documentation header use its navy and blue wordmark with the subtitle “Optical fiber geometry”. The [editable layout](optics-family/ring-seven/wordmark.svg) reuses the original Ring Seven artwork. The documentation uses its square symbol for gallery thumbnails and its favicon for browser tabs. The selected artwork and generation prompt are in the same folder.
+The active identity is option 05 from the [gradient studies](logo-studies/gradients/concepts.png). Six turquoise and blue fibers surround an amber center. The [original prompt](logo-studies/gradients/prompt.txt) and [editable icon](logo-studies/gradients/icon.svg) are preserved with the design. The README and documentation share the [light](../docs/images/logo-light.svg) and [dark](../docs/images/logo-dark.svg) SVG wordmarks. The [gallery and home-screen icon](../docs/source/_static/icon.png) and [favicon](../docs/source/_static/favicon-seven.png) are transparent exports of the icon at 512 and 64 pixels.
+
+The previous [Ring Seven](optics-family/ring-seven/) artwork remains available.
 
 ## Earlier candidates
 

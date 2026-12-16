@@ -11,6 +11,11 @@ Each example includes the code, its output and downloads for Python and Jupyter.
    :hidden:
    :maxdepth: 2
 
+   /gallery/interactive/index
+   /gallery/fabrication/index
+   /gallery/structures/index
+   /gallery/inverse/index
+   /gallery/exchange/index
    /gallery/three_d/index
    /gallery/elongation/index
    /gallery/transitions/index

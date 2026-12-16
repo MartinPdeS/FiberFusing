@@ -4,6 +4,10 @@ FiberFusing
 Choose a workflow
 -----------------
 
+Explore :doc:`a synchronized 3D view <gallery/interactive/plot_dashboard>`,
+:doc:`plan a pull <fabrication>`, :doc:`fit a design <design>` or
+:doc:`export geometry and index maps <exchange>`.
+
 See :doc:`how the profile changes elongation <elongation>` and
 :doc:`inspect a 3D taper <three_d>` before choosing an optical solver.
 

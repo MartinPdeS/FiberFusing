@@ -18,7 +18,7 @@ regressions for scientific behavior; plots alone do not establish correctness.
 
 Documentation uses MartinPdeS-docs 0.11.3 or later. Install the documentation
 extra and Chrome or Chromium for Kaleido previews. Run `make docs` to execute
-the six gallery sections with warnings treated as errors. Use a top-level
+the eleven gallery sections with warnings treated as errors. Use a top-level
 `# %%` before each figure and display it once. New sections need an entry in
 `docs/source/conf.py`, a gallery toctree entry in `docs/source/examples.rst`
 and a section README. Generated gallery pages, caches and builds are ignored.

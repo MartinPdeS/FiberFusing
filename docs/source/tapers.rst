@@ -4,7 +4,7 @@ Follow a taper from input to waist
 Choose :doc:`elongation` to compare radius laws and estimate material
 extension. Open :doc:`three_d` to rotate a device and inspect its sections.
 
-A taper describes one transition. ``at(z=...)`` returns a new bundle at
+A call to ``bundle.taper`` describes one transition. Use ``Taper(bundle=bundle)`` for a :doc:`sequence <fabrication>`. ``at(z=...)`` returns a new bundle at
 axial distance ``z`` between zero and the specified length. Start with
 the seven-fiber ``bundle`` from :doc:`getting_started`.
 
