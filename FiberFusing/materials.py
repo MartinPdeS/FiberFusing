@@ -1,15 +1,19 @@
 """Lossless step-index fiber definitions shared by transverse and radial solvers."""
 from dataclasses import dataclass
 import numpy as np
-from FiberFusing.fiber.loader import FiberLoader
+
+
+def scalar(value, *, unit):
+    """Convert a real scalar quantity to the requested SI unit or accept an SI magnitude."""
+    value = value.m_as(unit) if hasattr(value, "m_as") else value
+    if np.asarray(value).dtype.kind not in "iuf" or np.ndim(value) or not np.isfinite(value):
+        raise ValueError(f"Expected a finite real scalar in {unit}")
+    return float(value)
 
 
 def metres(value):
     """Convert a scalar SI length or compatible quantity to finite metres."""
-    value = value.m_as("meter") if hasattr(value, "m_as") else value
-    if np.ndim(value) or not np.isfinite(value) or np.iscomplexobj(value):
-        raise ValueError("Expected a finite real scalar length")
-    return float(value)
+    return scalar(value, unit="meter")
 
 
 class Material:
@@ -61,7 +65,7 @@ class Fiber:
 
     def __post_init__(self):
         """Validate nesting and normalize radii once."""
-        layers = tuple((name, metres(radius), float(aperture)) for name, radius, aperture in self.layers)
+        layers = tuple((name, metres(radius), scalar(aperture, unit="dimensionless")) for name, radius, aperture in self.layers)
         if not layers or layers[0][2] or any(radius <= 0 or aperture < 0 or not np.isfinite(aperture)
                                               for _, radius, aperture in layers):
             raise ValueError("Require positive radii, finite nonnegative NA and zero outer NA")
@@ -70,8 +74,15 @@ class Fiber:
         object.__setattr__(self, "layers", layers)
 
     @classmethod
+    def step_index(cls, *, core_radius, cladding_radius, numerical_aperture, name="step index", cladding=Material.fused_silica):
+        """Build a two-layer fiber from radii in metres and a dimensionless NA."""
+        aperture = scalar(numerical_aperture, unit="dimensionless")
+        return cls(name=name, cladding=cladding, layers=(("cladding", cladding_radius, 0), ("core", core_radius, aperture)))
+
+    @classmethod
     def from_catalog(cls, *, name, cladding=Material.fused_silica):
         """Load a step-index fiber by catalog name, optionally overriding the outer material."""
+        from FiberFusing.fiber.loader import FiberLoader
         loader = FiberLoader()
         data = loader.load_yaml_configuration(loader.get_fiber_file_path(name))
         layers = tuple((layer["name"], float(layer["radius"]), layer["NA"] if index else 0)

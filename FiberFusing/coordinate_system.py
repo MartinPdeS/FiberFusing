@@ -8,6 +8,7 @@ from pydantic import field_validator
 from dataclasses import field
 
 from FiberFusing.utils import config_dict
+from FiberFusing.materials import metres
 
 
 @dataclass(config=config_dict)
@@ -66,6 +67,12 @@ class CoordinateSystem:
     y_min: float = field(metadata={"description": "Minimum y boundary"})
     y_max: float = field(metadata={"description": "Maximum y boundary"})
     endpoint: bool = field(default=True, metadata={"description": "Include boundary points"})
+
+    @field_validator("x_min", "x_max", "y_min", "y_max", mode="before")
+    @classmethod
+    def validate_length(cls, value):
+        """Convert quantity-valued grid bounds to metres before checking their order."""
+        return metres(value) if hasattr(value, "m_as") else value
 
     @field_validator('nx', 'ny')
     @classmethod

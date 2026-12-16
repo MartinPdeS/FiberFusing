@@ -51,8 +51,10 @@ release = ["martinpdes-maintenance"]
 dev = ["martinpdes-maintenance[quality]", "twine>=6,<7"]
 testing = ["martinpdes-maintenance[testing]"]
 
+cad = ["gmsh>=4.11", "h5py>=3.8"]
+units = ["TypedUnit>=0.6"]
 export = ["kaleido>=1,<2"]
-documentation = ["MartinPdeS-docs>=0.11.3", "kaleido>=1,<2"]
+documentation = ["MartinPdeS-docs>=0.11.3", "kaleido>=1,<2", "TypedUnit>=0.6", "h5py>=3.8"]
 
 [tool.setuptools.packages.find]
 include = ["FiberFusing", "FiberFusing.*"]

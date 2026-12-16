@@ -1,6 +1,7 @@
 """Continuous fused layouts and wavelength-independent geometry sampling."""
 from dataclasses import dataclass, replace
-from functools import cached_property
+from functools import cached_property, lru_cache
+from concurrent.futures import ThreadPoolExecutor
 from math import cos, sin, pi
 import numpy as np
 import shapely
@@ -8,15 +9,16 @@ import plotly.graph_objects as go
 from shapely import affinity
 from scipy.ndimage import gaussian_filter
 from FiberFusing.coordinate_system import CoordinateSystem
-from FiberFusing.materials import Fiber, Material, metres, index_at
+from FiberFusing.materials import Fiber, Material, metres, index_at, scalar
 from FiberFusing.plottings import plotting, plot_polygon, GLASS, CORE
 from FiberFusing.profile import Profile, StructureType
 from FiberFusing.relaxation import relax
+from FiberFusing.designs import Designs
 from FiberFusing.sampling import CrossSection, sample
 
 
 @dataclass(frozen=True, kw_only=True)
-class FiberBundle:
+class FiberBundle(Designs):
     """An assembly of concentric fibers in a common cladding.
 
     Parameters
@@ -57,15 +59,25 @@ class FiberBundle:
     ellipticity: float = 1.0
     diffusion: float = 0.0
     bores: tuple = ()
+    boundary: object = None
+    inserts: tuple = ()
     collapse: float = 0.0
 
     def __post_init__(self):
         """Freeze geometry inputs and check the material and domain contracts."""
+        for key, unit in (("tension", "newton / meter"), ("viscosity", "pascal * second"), ("duration", "second"),
+                          ("angle", "radian"), ("diffusion", "meter"), ("fusion_degree", "dimensionless"),
+                          ("scale", "dimensionless"), ("pitch_scale", "dimensionless"), ("core_scale", "dimensionless"),
+                          ("collapse", "dimensionless"), ("ellipticity", "dimensionless")):
+            object.__setattr__(self, key, scalar(getattr(self, key), unit=unit))
         object.__setattr__(self, "fibers", tuple(self.fibers))
         object.__setattr__(self, "positions", tuple((metres(x), metres(y)) for x, y in self.positions))
         object.__setattr__(self, "bores", tuple((metres(x), metres(y), metres(radius)) for x, y, radius in self.bores))
         if not 0 <= self.collapse <= 1 or any(radius <= 0 for _, _, radius in self.bores):
             raise ValueError("Use positive bore radii and collapse in [0, 1]")
+        object.__setattr__(self, "inserts", tuple(self.inserts))
+        if self.boundary is not None and (self.fusion_degree or self.layout != "custom"):
+            raise ValueError("Explicit cladding requires fixed positions and zero fusion.")
         if not self.fibers or not 0 <= self.fusion_degree <= 1:
             raise ValueError("Provide fibers and a fusion degree in [0, 1]")
         if self.layout not in ("custom", "circular", "linear") or self.model not in ("geometric", "surface_energy", "viscous"):
@@ -105,23 +117,8 @@ class FiberBundle:
     @cached_property
     def geometry(self):
         """Return the cladding polygon and ordered core centers in metres."""
-        radii = np.array([fiber.layers[0][1] for fiber in self.fibers])
-        if self.layout != "custom" and len(radii) > 1:
-            if not np.all(radii == radii[0]):
-                raise ValueError("Use custom positions for unequal outer radii")
-            profile = Profile().add_structure(structure_type=StructureType(self.layout), number_of_fibers=len(radii),
-                                              fiber_radius=radii[0], fusion_degree=self.fusion_degree or None)
-            shape = profile.clad_structure._shapely_object
-            centers = np.array([(point.x, point.y) for point in profile.cores])
-        else:
-            centers = np.array(self.positions or [(0., 0.)])
-            origin = np.average(centers, axis=0, weights=radii**2)
-            centers = origin + (centers - origin) * (1 - 0.25 * self.fusion_degree)
-            shape = shapely.union_all([shapely.Point(point).buffer(radius, quad_segs=256)
-                                       for point, radius in zip(centers, radii)])
-            factor = np.sqrt(np.sum(pi * radii**2) / shape.area)
-            shape = affinity.scale(shape, xfact=factor, yfact=factor, origin=tuple(origin))
-            centers = origin + (centers - origin) * factor
+        shape, centers = _base_layout(fibers=tuple(f.layers[0][1] for f in self.fibers), positions=self.positions,
+                                      layout=self.layout, fusion_degree=self.fusion_degree, boundary=self.boundary)
         if self.bores:
             holes = [shapely.Point(x, y).buffer(radius, quad_segs=256) for x, y, radius in self.bores]
             for number, hole in enumerate(holes):
@@ -162,7 +159,52 @@ class FiberBundle:
                         raise ValueError("Inner layers overlap or extend outside the glass")
                     occupied = occupied.union(disk)
                 regions.append((disk, (x, y, horizontal, vertical)))
+        for name, polygon, material in self.inserts:
+            inclusion = affinity.rotate(affinity.scale(polygon, xfact=self.scale, yfact=self.scale, origin=(0, 0)),
+                                        self.angle, origin=(0, 0), use_radians=True)
+            if not shape.covers(inclusion) or occupied.intersection(inclusion).area > 0:
+                raise ValueError("Inclusions must fit inside glass without overlap.")
+            regions.append((inclusion, None))
+            occupied = occupied.union(inclusion)
         return tuple(regions)
+
+    def iter_tiles(self, *, grid, wavelength, rows=128, workers=1, method="binary", samples=4):
+        """Yield row slices and sampled cross-sections with bounded working memory.
+
+        Parameters
+        ----------
+        grid : CoordinateSystem
+            Uniform physical grid in metres.
+        wavelength : length
+            Vacuum wavelength in metres.
+        rows, workers : int
+            Target rows per tile and number of concurrent tiles. A final single row joins the preceding tile.
+        method, samples : str, int
+            Sampling algorithm and subcells per axis.
+
+        Yields
+        ------
+        tuple
+            Row slice and CrossSection in increasing y order. Diffusion requires a full grid.
+        """
+        if self.diffusion or type(rows) is not int or rows < 2 or type(workers) is not int or workers < 1:
+            raise ValueError("Use at least two rows, positive workers and no diffusion.")
+        _ = self.regions
+        y = grid.y_vector
+        ranges = [slice(start, min(start+rows, grid.ny)) for start in range(0, grid.ny, rows)]
+        if ranges[-1].stop-ranges[-1].start == 1:
+            ranges[-2:] = [slice(ranges[-2].start, grid.ny)]
+
+        def compute(interval):
+            """Sample one tile with the exact input cell centers."""
+            tile = CoordinateSystem(nx=grid.nx, ny=interval.stop-interval.start, x_min=grid.x_min, x_max=grid.x_max,
+                                    y_min=float(y[interval.start]), y_max=float(y[interval.stop-1]+(0 if grid.endpoint else grid.dy)),
+                                    endpoint=grid.endpoint)
+            return interval, self.rasterize(wavelength=wavelength, grid=tile, method=method, samples=samples)
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for start in range(0, len(ranges), workers):
+                yield from pool.map(compute, ranges[start:start+workers])
 
     def rasterize(self, *, wavelength, resolution=350, padding=0., method="binary", samples=4, grid=None):
         """Return a lossless CrossSection sampled at a vacuum wavelength.
@@ -212,6 +254,9 @@ class FiberBundle:
             values = fiber.indices(wavelength=wave)
             indices.extend(values if number == 0 else values[1:])
             names.extend(f"{number}:{name}" for name, _, _ in fiber.layers[1:])
+        for name, polygon, material in self.inserts:
+            names.append(name)
+            indices.append(index_at(material=material, wavelength=wave))
         return CrossSection(coordinate_system=grid, indices=np.array(indices), names=tuple(names), material_fractions=fractions)
 
     @plotting()
@@ -221,6 +266,7 @@ class FiberBundle:
         labels = ["Cladding"]
         for number, fiber in enumerate(self.fibers):
             labels.extend(f"{number} · {fiber.name} · {name}" for name, _, _ in fiber.layers[1:])
+        labels.extend(name for name, _, _ in self.inserts)
         for index, ((shape, _), label) in enumerate(zip(self.regions, labels)):
             plot_polygon(figure=figure, polygon=shape, label=label, facecolor=GLASS if index == 0 else CORE,
                          alpha=0.65 if index == 0 else 1)
@@ -257,6 +303,17 @@ class FiberBundle:
                              sliders=[dict(active=0, steps=steps, currentvalue=dict(prefix="Fusion degree  "))])
         return figure
 
+    def optimize(self, *, targets, variables, **options):
+        """Fit bounded geometry parameters to target measurements in SI units."""
+        from FiberFusing.inverse import optimize
+        return optimize(bundle=self, targets=targets, variables=variables, **options)
+
+    def pull(self, *, heating_length, stretching_length, alpha=0.0, symmetric=True):
+        """Create a hot-zone draw using lengths in metres or compatible quantities."""
+        from FiberFusing.taper import TaperSequence
+        return TaperSequence(bundle=self).add_pull(heating_length=heating_length, stretching_length=stretching_length,
+                                                   alpha=alpha, symmetric=symmetric)
+
     def taper(self, *, length, waist_ratio, **options):
         """Create a longitudinal device of given length in metres and final radius ratio."""
         from FiberFusing.taper import Taper
@@ -281,3 +338,29 @@ class FiberBundle:
         """Return a SuPyMode cross-section for a fixed vacuum wavelength and padding in metres."""
         from FiberFusing.adapters_supymode import BundleSection
         return BundleSection(bundle=self, wave=metres(wavelength), margin=metres(padding), method=method)
+
+
+@lru_cache(maxsize=32)
+def _base_layout(*, fibers, positions, layout, fusion_degree, boundary):
+    """Reuse the unscaled domain across axial slices and wavelengths."""
+    radii = np.array(fibers)
+    if boundary is not None:
+        shape, centers = boundary, np.asarray(positions)
+    elif layout != "custom" and len(radii) > 1:
+        if not np.all(radii == radii[0]):
+            raise ValueError("Use custom positions for unequal outer radii")
+        profile = Profile().add_structure(structure_type=StructureType(layout), number_of_fibers=len(radii),
+                                          fiber_radius=radii[0], fusion_degree=fusion_degree or None)
+        shape = profile.clad_structure._shapely_object
+        centers = np.array([(point.x, point.y) for point in profile.cores])
+    else:
+        centers = np.array(positions or [(0., 0.)])
+        origin = np.average(centers, axis=0, weights=radii**2)
+        centers = origin + (centers - origin) * (1 - 0.25 * fusion_degree)
+        shape = shapely.union_all([shapely.Point(point).buffer(radius, quad_segs=256)
+                                   for point, radius in zip(centers, radii)])
+        factor = np.sqrt(np.sum(pi * radii**2) / shape.area)
+        shape = affinity.scale(shape, xfact=factor, yfact=factor, origin=tuple(origin))
+        centers = origin + (centers - origin) * factor
+    centers.setflags(write=False)
+    return shape, centers

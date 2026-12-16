@@ -18,3 +18,8 @@ except ImportError:
 from .materials import Fiber, Material
 from .bundle import FiberBundle
 from .sampling import CrossSection
+
+from .draw import Pull, Viscosity
+from .taper import TaperSequence as Taper, Taper as Transition
+from .export import export_mesh, export_geometry, export_taper
+from .inverse import segment_image, measurements, tolerance_study, compare_image, optimize_coupling

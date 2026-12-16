@@ -89,10 +89,15 @@ def sample(*, regions, grid, method, samples):
     covered = shapely.Polygon()
     count = samples if method == "supersampling" else 1
     offsets = (np.arange(count) + 0.5) / count - 0.5
+    active = range(len(regions), 0, -1)
+    if len(regions) > 16:
+        tree = shapely.STRtree([shape for shape, _ in regions])
+        bounds = shapely.box(x[0]-grid.dx, y[0]-grid.dy, x[-1]+grid.dx, y[-1]+grid.dy)
+        active = sorted(tree.query(bounds)+1, reverse=True)
     for vertical in offsets:
         for horizontal in offsets:
             remaining.fill(1)
-            for index in range(len(regions), 0, -1):
+            for index in active:
                 shape, ellipse = regions[index - 1]
                 if method == "conservative":
                     visible = shape.difference(covered)
