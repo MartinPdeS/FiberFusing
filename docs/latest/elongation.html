@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choose a longitudinal elongation profile &#8212; FiberFusing 2.1.1 documentation</title>
+    <title>Choose a longitudinal elongation profile &#8212; FiberFusing 2.2.0 documentation</title>
   
   
   
@@ -30,12 +30,13 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="_static/icon.png?v=adfc6807" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=ce2febc1" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
@@ -45,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b47a612a"></script>
+    <script src="_static/documentation_options.js?v=b06a6580"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,21 +57,21 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
-    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="icon" href="_static/favicon-seven.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Inspect a taper in 3D" href="three_d.html" />
+    <link rel="next" title="From stage travel to a finished taper" href="fabrication.html" />
     <link rel="prev" title="Follow a taper from input to waist" href="tapers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.1" />
+  <meta name="docsearch:version" content="2.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -497,15 +498,19 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design.html">Choose a cross-section and fit a design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Choose a longitudinal elongation profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fabrication.html">From stage travel to a finished taper</a></li>
 <li class="toctree-l1"><a class="reference internal" href="three_d.html">Inspect a taper in 3D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
 <li class="toctree-l1"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical background</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plotting.html">Interactive plots and export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exchange.html">Export geometry and optical data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checks.html">Check a simulation before using it</a></li>
 </ul></div>
   
 </nav></div>
@@ -572,7 +577,7 @@
   <section id="choose-a-longitudinal-elongation-profile">
 <h1>Choose a longitudinal elongation profile<a class="headerlink" href="#choose-a-longitudinal-elongation-profile" title="Link to this heading">#</a></h1>
 <p>Suppose a 125 µm diameter fiber must reach a 25 µm diameter over 30 mm.
-The radius ratio is 0.2. The two built-in laws give identical end faces
+The radius ratio is 0.2. The linear and exponential laws give identical end faces
 and different radii everywhere between them. The 30 mm is the <strong>finished
 transition length</strong>. It does not specify how far to pull a stage.</p>
 <figure class="align-default" id="id1">
@@ -607,6 +612,22 @@ At the midpoint the two profiles differ by about 9.55 µm in radius.</span><a cl
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;exponential&quot;</span></code> (default)</p></td>
 <td><p><span class="math notranslate nohighlight">\(r^t\)</span></p></td>
 <td><p>Each millimeter removes a constant fraction of the remaining radius.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cubic&quot;</span></code></p></td>
+<td><p>Smoothstep</p></td>
+<td><p>The radius slope must vanish at both ends.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;quintic&quot;</span></code></p></td>
+<td><p>Fifth-order smoothstep</p></td>
+<td><p>The first two derivatives should vanish at the joins.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;gaussian&quot;</span></code></p></td>
+<td><p>Normalized Gaussian progress</p></td>
+<td><p>Radius changes slowly at the input and most rapidly in the interior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;alpha&quot;</span></code></p></td>
+<td><p>Variable hot-zone law</p></td>
+<td><p>The hot-zone growth is known. See <a class="reference internal" href="fabrication.html"><span class="doc">From stage travel to a finished taper</span></a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -688,8 +709,10 @@ use the reciprocal ratio to recover the input dimensions.</span><a class="header
 </figure>
 <p>Use <code class="docutils literal notranslate"><span class="pre">waist_ratio=1</span></code> for a constant scale and a value above one for
 expansion. For smooth joins, <a class="reference internal" href="gallery/elongation/plot_smooth_draw.html"><span class="doc">remap the axial coordinate</span></a>. The cubic example constructs a
-sequence of sections. Only linear and exponential laws are accepted by
-the <code class="docutils literal notranslate"><span class="pre">profile</span></code> argument.</p>
+sequence of sections. For the same law in a solver pass <code class="docutils literal notranslate"><span class="pre">profile=&quot;cubic&quot;</span></code>.
+Compare <a class="reference internal" href="gallery/elongation/plot_polynomial.html"><span class="doc">polynomial slopes</span></a> and
+<a class="reference internal" href="gallery/elongation/plot_gaussian.html"><span class="doc">Gaussian contraction</span></a>. For native
+composition see <a class="reference internal" href="fabrication.html"><span class="doc">From stage travel to a finished taper</span></a>.</p>
 </section>
 <section id="when-the-cross-section-changes">
 <h2>When the cross-section changes<a class="headerlink" href="#when-the-cross-section-changes" title="Link to this heading">#</a></h2>

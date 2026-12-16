@@ -2,7 +2,7 @@ Choose a longitudinal elongation profile
 ========================================
 
 Suppose a 125 µm diameter fiber must reach a 25 µm diameter over 30 mm.
-The radius ratio is 0.2. The two built-in laws give identical end faces
+The radius ratio is 0.2. The linear and exponential laws give identical end faces
 and different radii everywhere between them. The 30 mm is the **finished
 transition length**. It does not specify how far to pull a stage.
 
@@ -32,6 +32,18 @@ Let :math:`t=z/L` for axial position :math:`0 \le z \le L`, and let
    * - ``"exponential"`` (default)
      - :math:`r^t`
      - Each millimeter removes a constant fraction of the remaining radius.
+   * - ``"cubic"``
+     - Smoothstep
+     - The radius slope must vanish at both ends.
+   * - ``"quintic"``
+     - Fifth-order smoothstep
+     - The first two derivatives should vanish at the joins.
+   * - ``"gaussian"``
+     - Normalized Gaussian progress
+     - Radius changes slowly at the input and most rapidly in the interior.
+   * - ``"alpha"``
+     - Variable hot-zone law
+     - The hot-zone growth is known. See :doc:`fabrication`.
 
 .. code-block:: python
 
@@ -112,8 +124,10 @@ Build a complete device
 Use ``waist_ratio=1`` for a constant scale and a value above one for
 expansion. For smooth joins, :doc:`remap the axial coordinate
 <gallery/elongation/plot_smooth_draw>`. The cubic example constructs a
-sequence of sections. Only linear and exponential laws are accepted by
-the ``profile`` argument.
+sequence of sections. For the same law in a solver pass ``profile="cubic"``.
+Compare :doc:`polynomial slopes <gallery/elongation/plot_polynomial>` and
+:doc:`Gaussian contraction <gallery/elongation/plot_gaussian>`. For native
+composition see :doc:`fabrication`.
 
 When the cross-section changes
 ------------------------------

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>FiberFusing &#8212; FiberFusing 2.1.1 documentation</title>
+    <title>FiberFusing &#8212; FiberFusing 2.2.0 documentation</title>
   
   
   
@@ -30,12 +30,13 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="_static/icon.png?v=adfc6807" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=ce2febc1" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
@@ -45,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b47a612a"></script>
+    <script src="_static/documentation_options.js?v=b06a6580"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,20 +56,20 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
-    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="icon" href="_static/favicon-seven.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Build your first mesh" href="getting_started.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.1" />
+  <meta name="docsearch:version" content="2.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -505,7 +506,7 @@
 
 <section class="mpd-hero">
   <div class="mpd-intro">
-    <div class="mpd-kicker">Python documentation<span>2.1.1</span></div>
+    <div class="mpd-kicker">Python documentation<span>2.2.0</span></div>
     <h1>FiberFusing</h1>
     <p>Build fused fiber bundles, follow their cores through a taper and sample refractive index on a transverse grid.</p>
     <div class="mpd-actions">
@@ -519,7 +520,7 @@
     <div class="mpd-command"><code>pip install FiberFusing</code></div>
     
   </div>
-  <img class="mpd-art" src="_images/sphx_glr_plot_twisted_pair_001.png" alt="Two core paths winding through a contracting glass cladding.">
+  <img class="mpd-art" src="_static/glass-taper-light.webp" alt="Turquoise and amber strands crossing inside a tapered glass fiber.">
 </section>
 
 
@@ -534,9 +535,9 @@
   
   <div class="mpd-cards">
     
-    <a class="mpd-card" href="gallery/three_d/plot_twisted_pair.html" data-section="Interactive 3D tapers" data-difficulty="" data-tags="gallery/three_d/plot_twisted_pair ">
-      <img src="_images/sphx_glr_plot_twisted_pair_thumb.png" loading="lazy" alt="">
-      <div class="mpd-caption"><small>Interactive 3D tapers</small><strong>Rotate a twisted taper in 3D</strong></div>
+    <a class="mpd-card" href="gallery/interactive/plot_dashboard.html" data-section="Interactive devices" data-difficulty="" data-tags="gallery/interactive/plot_dashboard ">
+      <img src="_images/sphx_glr_plot_dashboard_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Interactive devices</small><strong>Move a plane through a 3D taper</strong></div>
     </a>
     
     <a class="mpd-card" href="gallery/elongation/plot_laws.html" data-section="Longitudinal elongation" data-difficulty="" data-tags="gallery/elongation/plot_laws ">
@@ -544,14 +545,14 @@
       <div class="mpd-caption"><small>Longitudinal elongation</small><strong>Compare elongation laws</strong></div>
     </a>
     
-    <a class="mpd-card" href="gallery/elongation/plot_waist.html" data-section="Longitudinal elongation" data-difficulty="" data-tags="gallery/elongation/plot_waist ">
-      <img src="_images/sphx_glr_plot_waist_thumb.png" loading="lazy" alt="">
-      <div class="mpd-caption"><small>Longitudinal elongation</small><strong>Build a waist and return</strong></div>
+    <a class="mpd-card" href="gallery/fabrication/plot_target.html" data-section="Fabrication and pulling" data-difficulty="" data-tags="gallery/fabrication/plot_target ">
+      <img src="_images/sphx_glr_plot_target_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Fabrication and pulling</small><strong>Design a hot-zone pull</strong></div>
     </a>
     
-    <a class="mpd-card" href="gallery/transitions/plot_bore_closure.html" data-section="Changing cross-sections" data-difficulty="" data-tags="gallery/transitions/plot_bore_closure ">
-      <img src="_images/sphx_glr_plot_bore_closure_thumb.png" loading="lazy" alt="">
-      <div class="mpd-caption"><small>Changing cross-sections</small><strong>Follow a closing bore</strong></div>
+    <a class="mpd-card" href="gallery/structures/plot_lantern.html" data-section="Microstructured fibers" data-difficulty="" data-tags="gallery/structures/plot_lantern ">
+      <img src="_images/sphx_glr_plot_lantern_thumb.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Microstructured fibers</small><strong>Explore a photonic lantern</strong></div>
     </a>
     
   </div>
@@ -565,6 +566,9 @@
 <h1>FiberFusing<a class="headerlink" href="#fiberfusing" title="Link to this heading">#</a></h1>
 <section id="choose-a-workflow">
 <h2>Choose a workflow<a class="headerlink" href="#choose-a-workflow" title="Link to this heading">#</a></h2>
+<p>Explore <a class="reference internal" href="gallery/interactive/plot_dashboard.html"><span class="doc">a synchronized 3D view</span></a>,
+<a class="reference internal" href="fabrication.html"><span class="doc">plan a pull</span></a>, <a class="reference internal" href="design.html"><span class="doc">fit a design</span></a> or
+<a class="reference internal" href="exchange.html"><span class="doc">export geometry and index maps</span></a>.</p>
 <p>See <a class="reference internal" href="elongation.html"><span class="doc">how the profile changes elongation</span></a> and
 <a class="reference internal" href="three_d.html"><span class="doc">inspect a 3D taper</span></a> before choosing an optical solver.</p>
 <p>Start with a catalog fiber, arrange the cores, and calculate the refractive

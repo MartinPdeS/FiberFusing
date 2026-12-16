@@ -1,0 +1,138 @@
+:orphan:
+
+Interactive devices
+===================
+
+Use the time controls, move a cutting plane and compare two devices at the same scale.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The hole disappears in the last frame. Two-dimensional slices support this topology change.">
+
+.. only:: html
+
+  .. image:: /gallery/interactive/images/thumb/sphx_glr_plot_collapse_thumb.png
+    :alt:
+
+  :doc:`/gallery/interactive/plot_collapse`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Animate closure of an air channel</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The left transition is linear. Rotate each panel to see where the exponential transition on the right narrows fastest.">
+
+.. only:: html
+
+  .. image:: /gallery/interactive/images/thumb/sphx_glr_plot_compare_thumb.png
+    :alt:
+
+  :doc:`/gallery/interactive/plot_compare`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare two tapers at equal scale</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Drag the slider to link the orange plane, transverse outline, radius marker and index map. Both transverse panels use micrometers.">
+
+.. only:: html
+
+  .. image:: /gallery/interactive/images/thumb/sphx_glr_plot_dashboard_thumb.png
+    :alt:
+
+  :doc:`/gallery/interactive/plot_dashboard`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Move a plane through a twisted pair</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The animation represents a symmetric draw at a constant stage separation speed. Playback duration on screen is illustrative.">
+
+.. only:: html
+
+  .. image:: /gallery/interactive/images/thumb/sphx_glr_plot_pull_thumb.png
+    :alt:
+
+  :doc:`/gallery/interactive/plot_pull`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Watch a pull in physical time</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The return retraces the twist as well as the radius. The intermediate straight waist holds both fixed.">
+
+.. only:: html
+
+  .. image:: /gallery/interactive/images/thumb/sphx_glr_plot_return_thumb.png
+    :alt:
+
+  :doc:`/gallery/interactive/plot_return`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Trace a mirrored return in 3D</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The two catalog fibers have different indices at 1550 nm. Toggle the cladding to reveal both core boundaries.">
+
+.. only:: html
+
+  .. image:: /gallery/interactive/images/thumb/sphx_glr_plot_volumes_thumb.png
+    :alt:
+
+  :doc:`/gallery/interactive/plot_volumes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Color core surfaces by bulk index</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/interactive/plot_collapse
+   /gallery/interactive/plot_compare
+   /gallery/interactive/plot_dashboard
+   /gallery/interactive/plot_pull
+   /gallery/interactive/plot_return
+   /gallery/interactive/plot_volumes
+

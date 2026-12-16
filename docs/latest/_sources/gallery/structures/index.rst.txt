@@ -1,0 +1,246 @@
+:orphan:
+
+Microstructured fibers
+======================
+
+Start with a solid jacket, introduce cavities or polished faces, and inspect the resulting material domains.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A circular row of cavities leaves narrow glass webs. Check the bridge between neighboring holes before sampling.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_air_clad_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_air_clad`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect bridges in an air-clad fiber</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Inspect the negative curvature of six thin walls. The geometry alone cannot predict a transmission band.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_antiresonant_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_antiresonant`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Build a six-tube hollow guide</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Intersect a glass disk with a strip while preserving an offset core. Coordinates in a Shapely polygon use meters.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_d_shape_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_d_shape`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Clip a jacket to a D shape</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sample the air core and its first ring of holes. The center cell should be air.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_hollow_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_hollow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Map a hollow central defect</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Follow the outer cores toward a central core in a common jacket. Check all inner layers at the output before studying modal conversion.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_lantern_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_lantern`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Design a seven-port lantern transition</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Count the holes in a three-ring photonic crystal fiber. A missing central hole leaves a solid defect.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_lattice_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_lattice`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cut a triangular air-hole lattice</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The jacket radius and core coordinates are independent. Compare the minimum center separation with the diagonal distance.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_multicore_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_multicore`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pack four cores into a common jacket</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The smaller tubes attach to the outward wall of each larger tube. Examine the attachment at high zoom.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_nested_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_nested`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Nest capillaries inside the jacket</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Measure the geometry of the two stress rods. Their scalar indices describe no stress or birefringence.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_panda_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_panda`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Place stress rods in a PANDA layout</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Locate a flat sensing face 2 µm from the core edge. Subtract the desired clearance and the core radius from the jacket radius.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_polished_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_polished`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Set the residual glass above a core</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Parse a polygon encoded as WKT. Scale the original micrometer coordinates exactly once before placing the core.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_polygon_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_polygon`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Import an asymmetric polygon</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Convert diameters to radii before defining the layer stack. The material model applies the numerical aperture to the cladding at 1310 nm.">
+
+.. only:: html
+
+  .. image:: /gallery/structures/images/thumb/sphx_glr_plot_step_thumb.png
+    :alt:
+
+  :doc:`/gallery/structures/plot_step`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Define a fiber using physical diameters</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/structures/plot_air_clad
+   /gallery/structures/plot_antiresonant
+   /gallery/structures/plot_d_shape
+   /gallery/structures/plot_hollow
+   /gallery/structures/plot_lantern
+   /gallery/structures/plot_lattice
+   /gallery/structures/plot_multicore
+   /gallery/structures/plot_nested
+   /gallery/structures/plot_panda
+   /gallery/structures/plot_polished
+   /gallery/structures/plot_polygon
+   /gallery/structures/plot_step
+

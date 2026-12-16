@@ -1,0 +1,85 @@
+:orphan:
+
+Changing cross-sections
+=======================
+
+Separate the effects of fusion, inner-layer size, pitch, ellipticity and
+bore closure. Inspect actual sections before passing a mesh to a solver.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A 40 µm bore closes inside a 60 µm outer radius. The glass contracts around the disappearing hole. Use sections for the topology change.">
+
+.. only:: html
+
+  .. image:: /gallery/transitions/images/thumb/sphx_glr_plot_bore_closure_thumb.png
+    :alt:
+
+  :doc:`/gallery/transitions/plot_bore_closure`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Close a bore at constant glass area</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Set the outer scale to one to isolate ellipticity. The vertical to horizontal axis ratio rises from one to four in the laboratory frame.">
+
+.. only:: html
+
+  .. image:: /gallery/transitions/images/thumb/sphx_glr_plot_ellipticity_thumb.png
+    :alt:
+
+  :doc:`/gallery/transitions/plot_ellipticity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deform a core while preserving its area</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Give the cladding, core radii and center coordinates three different endpoint ratios. Keep the fusion degree fixed to isolate these effects.">
+
+.. only:: html
+
+  .. image:: /gallery/transitions/images/thumb/sphx_glr_plot_scales_thumb.png
+    :alt:
+
+  :doc:`/gallery/transitions/plot_scales`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Control the core size and pitch separately</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/transitions/plot_bore_closure
+   /gallery/transitions/plot_ellipticity
+   /gallery/transitions/plot_scales
+

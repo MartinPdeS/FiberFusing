@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Inspect a taper in 3D &#8212; FiberFusing 2.1.1 documentation</title>
+    <title>Inspect a taper in 3D &#8212; FiberFusing 2.2.0 documentation</title>
   
   
   
@@ -30,12 +30,13 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="_static/icon.png?v=adfc6807" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=ce2febc1" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
@@ -45,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b47a612a"></script>
+    <script src="_static/documentation_options.js?v=b06a6580"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,21 +56,21 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
-    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="icon" href="_static/favicon-seven.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Connect an optical solver" href="solvers.html" />
-    <link rel="prev" title="Choose a longitudinal elongation profile" href="elongation.html" />
+    <link rel="prev" title="From stage travel to a finished taper" href="fabrication.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.1" />
+  <meta name="docsearch:version" content="2.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -496,15 +497,19 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design.html">Choose a cross-section and fit a design</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
 <li class="toctree-l1"><a class="reference internal" href="elongation.html">Choose a longitudinal elongation profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fabrication.html">From stage travel to a finished taper</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Inspect a taper in 3D</a></li>
 <li class="toctree-l1"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
 <li class="toctree-l1"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical background</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plotting.html">Interactive plots and export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exchange.html">Export geometry and optical data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="checks.html">Check a simulation before using it</a></li>
 </ul></div>
   
 </nav></div>

@@ -10,15 +10,19 @@ bounds when comparing the resulting meshes.
    :maxdepth: 1
 
    layouts
+   design
    sampling
    tapers
    elongation
+   fabrication
    three_d
    solvers
    profiles
    cuts
    theory
    plotting
+   exchange
+   checks
 
 Common questions
 ----------------

@@ -20,6 +20,40 @@ assemble a waist with a return. Each script starts from a catalog fiber.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The normalized Gaussian progress reaches the requested radius at a finite endpoint. Find the largest logarithmic slope on a dense grid.">
+
+.. only:: html
+
+  .. image:: /gallery/elongation/images/thumb/sphx_glr_plot_gaussian_thumb.png
+    :alt:
+
+  :doc:`/gallery/elongation/plot_gaussian`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Locate peak contraction of a Gaussian shoulder</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Solve for a physical axial position with a bracketed root finder. Each transition below crosses a ratio of one half exactly once.">
+
+.. only:: html
+
+  .. image:: /gallery/elongation/images/thumb/sphx_glr_plot_half_radius_thumb.png
+    :alt:
+
+  :doc:`/gallery/elongation/plot_half_radius`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the half-radius station</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Both paths start at a radius of 62.5 µm and end at 12.5 µm over 30 mm. The difference is largest inside the transition. Hover to compare radii.">
 
 .. only:: html
@@ -71,6 +105,23 @@ assemble a waist with a return. Each script starts from a catalog fiber.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Both laws have zero end slopes. The quintic also has vanishing second derivatives at the joins.">
+
+.. only:: html
+
+  .. image:: /gallery/elongation/images/thumb/sphx_glr_plot_polynomial_thumb.png
+    :alt:
+
+  :doc:`/gallery/elongation/plot_polynomial`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare cubic and quintic slopes</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A smooth start and finish are useful when joining a straight section. Sample a linear taper at a remapped coordinate to prescribe a cubic law. The physical distance remains the horizontal axis.">
 
 .. only:: html
@@ -113,9 +164,12 @@ assemble a waist with a return. Each script starts from a catalog fiber.
 .. toctree::
    :hidden:
 
+   /gallery/elongation/plot_gaussian
+   /gallery/elongation/plot_half_radius
    /gallery/elongation/plot_laws
    /gallery/elongation/plot_length
    /gallery/elongation/plot_material_stretch
+   /gallery/elongation/plot_polynomial
    /gallery/elongation/plot_smooth_draw
    /gallery/elongation/plot_waist
 

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Coordinate System Module &#8212; FiberFusing 2.1.1 documentation</title>
+    <title>Coordinate System Module &#8212; FiberFusing 2.2.0 documentation</title>
   
   
   
@@ -30,12 +30,13 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="../_static/icon.png?v=adfc6807" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=4340df76" />
+    <link rel="stylesheet" type="text/css" href="../_static/default.css?v=ce2febc1" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=0a4cfd6e" />
   
@@ -45,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b47a612a"></script>
+    <script src="../_static/documentation_options.js?v=b06a6580"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,13 +56,13 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/martinpdes_ui.js?v=30bbec54"></script>
-    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="icon" href="../_static/favicon-seven.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Shape Module" href="shapes.html" />
@@ -69,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.1" />
+  <meta name="docsearch:version" content="2.2.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -499,6 +500,7 @@
 <li class="toctree-l1"><a class="reference internal" href="bundles.html">Fibers and bundles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="sections.html">Cross-section arrays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tapers.html">Tapers and relaxation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design.html">Design, fabrication and exchange</a></li>
 <li class="toctree-l1"><a class="reference internal" href="profile.html">Profiles and catalog fibers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="geometry.html">Geometry and sampling</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Coordinate System Module</a></li>
@@ -669,6 +671,12 @@ and grid manipulations commonly needed in optical fiber modeling.</p>
 <dt class="sig sig-object py" id="FiberFusing.coordinate_system.CoordinateSystem.endpoint">
 <span class="sig-name descname"><span class="pre">endpoint</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#FiberFusing.coordinate_system.CoordinateSystem.endpoint" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="FiberFusing.coordinate_system.CoordinateSystem.validate_length">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/coordinate_system.html#CoordinateSystem.validate_length"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.coordinate_system.CoordinateSystem.validate_length" title="Link to this definition">#</a></dt>
+<dd><p>Convert quantity-valued grid bounds to metres before checking their order.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.coordinate_system.CoordinateSystem.validate_grid_points">
@@ -858,7 +866,7 @@ and grid manipulations commonly needed in optical fiber modeling.</p>
 <dd class="field-even"><p>float</p>
 </dd>
 </dl>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/validation/plot_aliasing.html">Detect an unresolved annular wall</a> · <a class="reference internal" href="../gallery/validation/plot_conservation.html">Track dopant coverage under smoothing</a> · <a class="reference internal" href="../gallery/validation/plot_tiles.html">Stream a rectangular field in parallel</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -873,7 +881,7 @@ and grid manipulations commonly needed in optical fiber modeling.</p>
 <dd class="field-even"><p>float</p>
 </dd>
 </dl>
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/validation/plot_tiles.html">Stream a rectangular field in parallel</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 <dl class="py property">
@@ -1462,7 +1470,7 @@ around origin using the maximum absolute boundary. Default is True.</p>
 </dl>
 </dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/custom_graded_index_fiber.html">Inspect a graded-index fiber</a> · <a class="reference internal" href="../gallery/extra/custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a> · <a class="reference internal" href="../gallery/extra/plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a> · <a class="reference internal" href="../gallery/extra/plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a> · <a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/extra/custom_graded_index_fiber.html">Inspect a graded-index fiber</a> · <a class="reference internal" href="../gallery/extra/custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a> · <a class="reference internal" href="../gallery/extra/plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a> · <a class="reference internal" href="../gallery/extra/plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a> · <a class="reference internal" href="../gallery/geometry/plot_bundle.html">Sample a heterogeneous taper</a> · <a class="reference internal" href="../gallery/geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a> · <a class="reference internal" href="../gallery/geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a> · <a class="reference internal" href="../gallery/geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a> · <a class="reference internal" href="../gallery/geometry/plot_sampling.html">How much glass fits in one cell?</a> · <a class="reference internal" href="../gallery/validation/plot_tiles.html">Stream a rectangular field in parallel</a> · <a class="reference internal" href="../gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></p>
 </dd></dl>
 
 </section>
@@ -1500,6 +1508,7 @@ around origin using the maximum absolute boundary. Default is True.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.coordinate_system.CoordinateSystem.y_min"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.y_min</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.coordinate_system.CoordinateSystem.y_max"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.y_max</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.coordinate_system.CoordinateSystem.endpoint"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.endpoint</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.coordinate_system.CoordinateSystem.validate_length"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.validate_length()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.coordinate_system.CoordinateSystem.validate_grid_points"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.validate_grid_points()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.coordinate_system.CoordinateSystem.validate_x_bounds"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.validate_x_bounds()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.coordinate_system.CoordinateSystem.validate_y_bounds"><code class="docutils literal notranslate"><span class="pre">CoordinateSystem.validate_y_bounds()</span></code></a></li>

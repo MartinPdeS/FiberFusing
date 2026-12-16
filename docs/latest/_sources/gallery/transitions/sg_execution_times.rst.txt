@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:15.561** total execution time for 3 files **from gallery/transitions**:
+**00:10.817** total execution time for 3 files **from gallery/transitions**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_transitions_plot_scales.py` (``plot_scales.py``)
-     - 00:10.037
+     - 00:04.661
      - 0.0
    * - :ref:`sphx_glr_gallery_transitions_plot_bore_closure.py` (``plot_bore_closure.py``)
-     - 00:03.738
+     - 00:04.196
      - 0.0
    * - :ref:`sphx_glr_gallery_transitions_plot_ellipticity.py` (``plot_ellipticity.py``)
-     - 00:01.786
+     - 00:01.961
      - 0.0

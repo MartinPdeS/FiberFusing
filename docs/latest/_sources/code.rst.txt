@@ -71,6 +71,7 @@ placement, start with profiles and geometry.
    code/bundles
    code/sections
    code/tapers
+   code/design
    code/profile.rst
    code/geometry.rst
    code/coordinate_system.rst

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Build your first mesh &#8212; FiberFusing 2.1.1 documentation</title>
+    <title>Build your first mesh &#8212; FiberFusing 2.2.0 documentation</title>
   
   
   
@@ -30,12 +30,13 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="_static/icon.png?v=adfc6807" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=ce2febc1" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
@@ -45,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=b47a612a"></script>
+    <script src="_static/documentation_options.js?v=b06a6580"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,13 +57,13 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
-    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="icon" href="_static/favicon-seven.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Modeling guide" href="guide.html" />
@@ -70,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.1" />
+  <meta name="docsearch:version" content="2.2.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -501,18 +502,80 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Start</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="design.html">Choose a cross-section and fit a design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
 <li class="toctree-l2"><a class="reference internal" href="elongation.html">Choose a longitudinal elongation profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fabrication.html">From stage travel to a finished taper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="three_d.html">Inspect a taper in 3D</a></li>
 <li class="toctree-l2"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
 <li class="toctree-l2"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html">Theoretical background</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plotting.html">Interactive plots and export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exchange.html">Export geometry and optical data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="checks.html">Check a simulation before using it</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/interactive/index.html">Interactive devices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/interactive/plot_collapse.html">Animate closure of an air channel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/interactive/plot_compare.html">Compare two tapers at equal scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/interactive/plot_dashboard.html">Move a plane through a twisted pair</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/interactive/plot_pull.html">Watch a pull in physical time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/interactive/plot_return.html">Trace a mirrored return in 3D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/interactive/plot_volumes.html">Color core surfaces by bulk index</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fabrication/index.html">Fabrication and pulling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_alpha.html">Change the hot-zone growth rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_asymmetric.html">Join dissimilar shoulders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_brush.html">Trace an idealized brushing trajectory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_constant.html">Pull with a constant hot zone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_published.html">Reconstruct a published diameter change</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_sequence.html">Combine two heating stages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_stages.html">Split stage travel asymmetrically</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_target.html">Solve for a prescribed waist diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_viscosity.html">Evaluate a calibrated Arrhenius relation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fabrication/plot_volume.html">Recover the initial heated length</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/structures/index.html">Microstructured fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_air_clad.html">Inspect bridges in an air-clad fiber</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_antiresonant.html">Build a six-tube hollow guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_d_shape.html">Clip a jacket to a D shape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_hollow.html">Map a hollow central defect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_lantern.html">Design a seven-port lantern transition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_lattice.html">Cut a triangular air-hole lattice</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_multicore.html">Pack four cores into a common jacket</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_nested.html">Nest capillaries inside the jacket</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_panda.html">Place stress rods in a PANDA layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_polished.html">Set the residual glass above a core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_polygon.html">Import an asymmetric polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/structures/plot_step.html">Define a fiber using physical diameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/inverse/index.html">Inverse design and metrology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_bound.html">Recognize an infeasible target</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_fill.html">Tune the fraction of a bounding rectangle occupied by glass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_fusion.html">Recover a hidden fusion degree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_image.html">Recover cores from a transverse image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_precision.html">Propagate measurement uncertainty into ratios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_registration.html">Measure residuals against a nominal design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_targets.html">Fit three dimensions simultaneously</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/plot_tolerance.html">Estimate yield for a pitch specification</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/exchange/index.html">Geometry and field exchange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/exchange/plot_archive.html">Reconstruct index from saved fractions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/exchange/plot_dxf.html">Check DXF layer separation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/exchange/plot_hdf5.html">Read a window of an HDF5 mesh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/exchange/plot_mat.html">Prepare an x-first optical index dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/exchange/plot_svg.html">Inspect SVG paths and physical units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/exchange/plot_table.html">Write a COMSOL interpolation table</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/exchange/plot_vtk.html">Check a rectilinear VTK grid</a></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/three_d/index.html">Interactive 3D tapers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/three_d/plot_capillary.html">Look inside a narrowing capillary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/three_d/plot_seven_cores.html">Follow seven cores through a full turn</a></li>
@@ -520,9 +583,12 @@
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/elongation/index.html">Longitudinal elongation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_gaussian.html">Locate peak contraction of a Gaussian shoulder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_half_radius.html">Find the half-radius station</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_laws.html">Compare linear and exponential elongation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_length.html">Stretch the transition over a longer distance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_material_stretch.html">Estimate the original length of glass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_polynomial.html">Compare cubic and quintic slopes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_smooth_draw.html">Round the ends of a transition</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/elongation/plot_waist.html">Join a contraction, straight waist and return</a></li>
 </ul>
@@ -534,8 +600,16 @@
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Measurements and validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_aliasing.html">Detect an unresolved annular wall</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_area.html">Check glass area along the draw</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_conservation.html">Track dopant coverage under smoothing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_dispersion.html">Reuse material coverage across wavelengths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_gradient.html">Measure convergence of a numerical derivative</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_interfaces.html">Check the scalar dielectric mixing rule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_pitch.html">Measure actual separation as fusion changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_rotation.html">Check rigid rotation of center coordinates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_tiles.html">Stream a rectangular field in parallel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_unit_equivalence.html">Check unit-bearing inputs against SI</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></li>
 </ul>
 </details></li>
@@ -574,6 +648,7 @@
 <li class="toctree-l2"><a class="reference internal" href="code/bundles.html">Fibers and bundles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/sections.html">Cross-section arrays</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/tapers.html">Tapers and relaxation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/design.html">Design, fabrication and exchange</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/profile.html">Profiles and catalog fibers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/geometry.html">Geometry and sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/coordinate_system.html">Coordinate System Module</a></li>

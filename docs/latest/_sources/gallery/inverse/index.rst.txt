@@ -1,0 +1,174 @@
+:orphan:
+
+Inverse design and metrology
+============================
+
+Recover target dimensions, test sensitivity to fabrication errors and compare registered transverse images with geometry.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A 30 µm core exceeds the permitted growth of an 8.2 µm core. A minimum residual at the bound still misses the target.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_bound_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_bound`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recognize an infeasible target</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The filling fraction here uses the axis-aligned bounding box, including its empty corners. Hold the orientation fixed.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_fill_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_fill`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tune the fraction of a bounding rectangle occupied by glass</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use a known pitch measurement from an independent synthetic layout. Constrain the search to a physical range.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_fusion_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_fusion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recover a hidden fusion degree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The synthetic grayscale frame has a 1 µm pixel pitch. Threshold the jacket and bright cores separately and check the vertical axis sign.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_image_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_image`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recover cores from a transverse image</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The weighted fit assumes independent diameter and pitch measurements. Read local standard errors only for identifiable interior fits.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_precision_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_precision`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Propagate measurement uncertainty into ratios</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare a registered synthetic image to two nominal positions. Assignment minimizes total squared distance in the calibrated plane.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_registration_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_registration`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure residuals against a nominal design</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Let cladding, pitch and core diameter scale independently. Inspect residuals before using the fitted geometry.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_targets_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_targets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fit three dimensions simultaneously</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Draw reproducible independent Gaussian errors. Invalid designs count against yield and stay visible in the report.">
+
+.. only:: html
+
+  .. image:: /gallery/inverse/images/thumb/sphx_glr_plot_tolerance_thumb.png
+    :alt:
+
+  :doc:`/gallery/inverse/plot_tolerance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Estimate yield for a pitch specification</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/inverse/plot_bound
+   /gallery/inverse/plot_fill
+   /gallery/inverse/plot_fusion
+   /gallery/inverse/plot_image
+   /gallery/inverse/plot_precision
+   /gallery/inverse/plot_registration
+   /gallery/inverse/plot_targets
+   /gallery/inverse/plot_tolerance
+

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="250" viewBox="0 0 740 250" role="img" aria-label="FiberFusing">
+  <defs>
+    <radialGradient id="glass0" gradientUnits="userSpaceOnUse" cx="153" cy="109" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#00a69e"/>
+      <stop offset=".78" stop-color="#00a69e"/>
+      <stop offset="1" stop-color="#00f0db"/>
+    </radialGradient>
+    <radialGradient id="glass1" gradientUnits="userSpaceOnUse" cx="117" cy="132" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#13b998"/>
+      <stop offset=".78" stop-color="#13b998"/>
+      <stop offset="1" stop-color="#63fac1"/>
+    </radialGradient>
+    <radialGradient id="glass2" gradientUnits="userSpaceOnUse" cx="125" cy="166" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#00899e"/>
+      <stop offset=".78" stop-color="#00899e"/>
+      <stop offset="1" stop-color="#00d9d4"/>
+    </radialGradient>
+    <radialGradient id="glass3" gradientUnits="userSpaceOnUse" cx="153" cy="179" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#0950c8"/>
+      <stop offset=".78" stop-color="#0950c8"/>
+      <stop offset="1" stop-color="#0094ff"/>
+    </radialGradient>
+    <radialGradient id="glass4" gradientUnits="userSpaceOnUse" cx="181" cy="166" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#006cdc"/>
+      <stop offset=".78" stop-color="#006cdc"/>
+      <stop offset="1" stop-color="#00a4ff"/>
+    </radialGradient>
+    <radialGradient id="glass5" gradientUnits="userSpaceOnUse" cx="186" cy="132" r="87">
+      <stop stop-color="#a7efeb"/>
+      <stop offset=".46" stop-color="#00acd9"/>
+      <stop offset=".78" stop-color="#00acd9"/>
+      <stop offset="1" stop-color="#00ecff"/>
+    </radialGradient>
+    <radialGradient id="glass6" gradientUnits="userSpaceOnUse" cx="153" cy="148" r="40">
+      <stop stop-color="#fffde1"/>
+      <stop offset=".32" stop-color="#ffe591"/>
+      <stop offset=".78" stop-color="#ffb537"/>
+      <stop offset="1" stop-color="#ffd06b"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(-28 -23)">
+    <path d="M117 88Q126 106 151 110Q126 111 120 128Q128 105 117 88Z M189 88Q180 106 155 110Q180 111 186 128Q178 105 189 88Z M101 149Q116 143 122 131Q114 147 122 166Q116 154 101 149Z M205 149Q190 143 184 131Q192 147 184 166Q190 154 205 149Z M118 208Q128 190 151 186Q126 185 120 168Q128 190 118 208Z M188 208Q178 190 155 186Q180 185 186 168Q178 190 188 208Z" fill="#326574"/>
+    <circle cx="153" cy="68" r="43.5" fill="url(#glass0)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="83" cy="110" r="43.5" fill="url(#glass1)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="83" cy="188" r="43.5" fill="url(#glass2)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="153" cy="225" r="43.5" fill="url(#glass3)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="223" cy="188" r="43.5" fill="url(#glass4)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="223" cy="110" r="43.5" fill="url(#glass5)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <circle cx="153" cy="148" r="38.5" fill="url(#glass6)" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(276 -23) scale(.95 1) translate(-304 0)" fill="#002d3e" fill-rule="evenodd">
+    <path id="F" d="M304 107H350V121H320V133H345V147H320V170H304Z"/>
+    <path id="i" d="M355 125H370V170H355ZM354 113a8.5 8.5 0 1 0 17 0 8.5 8.5 0 1 0-17 0"/>
+    <path id="b" d="M379 105H394V130C406 116 429 125 429 147S406 179 394 165V170H379ZM393 147.5a10 10.5 0 1 0 20 0 10 10.5 0 1 0-20 0"/>
+    <path d="M480 151H448C450 160 462 161 469 155L478 163C465 178 433 172 433 148C433 116 484 114 480 151ZM448 142H465C464 133 450 132 448 142Z"/>
+    <path d="M486 125H501V132Q505 123 517 124V139Q501 137 501 151V170H486Z"/>
+    <use xlink:href="#F" x="219"/>
+    <path d="M573 125H588V150C588 161 603 161 603 149V125H618V170H603V165C594 176 573 173 573 154Z"/>
+    <path d="M663 130L657 140C650 135 639 133 639 138C639 143 664 140 664 156C664 174 639 175 623 165L629 154C637 160 649 162 649 157C649 152 624 155 624 139C624 121 649 120 663 130Z"/>
+    <use xlink:href="#i" x="314"/>
+    <path d="M692 125H707V130C717 119 737 122 737 141V170H722V145C722 134 707 134 707 146V170H692Z" transform="translate(690 0) scale(.91 1) translate(-692 0)"/>
+    <path transform="translate(736 0) translate(-710 0)" d="M745 125H760V167C760 193 729 195 711 184L717 173C728 180 746 181 745 164C732 176 710 167 710 147C710 126 733 117 745 130ZM726 147a10 10 0 1 0 20 0 10 10 0 1 0-20 0"/>
+  </g>
+</svg>

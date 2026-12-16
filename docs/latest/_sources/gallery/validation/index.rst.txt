@@ -20,6 +20,23 @@ index mesh resolves the smallest features at the waist.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Count the cells across a thin wall before attempting an optical calculation. Cell coverage alone does not establish mode convergence.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_aliasing_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_aliasing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Detect an unresolved annular wall</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="For a fixed shape, homogeneous scaling changes area as the square of the radius ratio. Compare actual polygon areas with this prediction.">
 
 .. only:: html
@@ -37,6 +54,74 @@ index mesh resolves the smallest features at the waist.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the integrated core coverage before and after a Gaussian blur far from the glass boundary. Normalization near a surface can change this result.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_conservation_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_conservation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Track dopant coverage under smoothing</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A fixed geometry permits one cached set of area fractions. Only wavelength-dependent indices change.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_dispersion_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_dispersion`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reuse material coverage across wavelengths</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hold the evaluation position fixed and halve the difference step. Compare to the analytical slope of the exponential profile.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_gradient_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_gradient`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure convergence of a numerical derivative</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Locate a cell containing both air and glass. Compare index averaging to the square root of averaged relative permittivity.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_interfaces_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_interfaces`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check the scalar dielectric mixing rule</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Compare two identical radius laws with different fusion schedules. Center spacing includes the change in the underlying fused layout.">
 
 .. only:: html
@@ -49,6 +134,57 @@ index mesh resolves the smallest features at the waist.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Measure actual separation as fusion changes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rotating a two-core bundle by 90 degrees preserves pitch and glass area. Compare every coordinate to the analytical rotation.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_rotation_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_rotation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check rigid rotation of center coordinates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Measure the area of one core without retaining the full three-dimensional fraction array. Adjacent row tiles share no cells.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_tiles_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_tiles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Stream a rectangular field in parallel</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Specify the same taper using millimeters and meters. Validate degrees against radians at an interior section.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_plot_unit_equivalence_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/plot_unit_equivalence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check unit-bearing inputs against SI</div>
     </div>
 
 
@@ -79,7 +215,15 @@ index mesh resolves the smallest features at the waist.
 .. toctree::
    :hidden:
 
+   /gallery/validation/plot_aliasing
    /gallery/validation/plot_area
+   /gallery/validation/plot_conservation
+   /gallery/validation/plot_dispersion
+   /gallery/validation/plot_gradient
+   /gallery/validation/plot_interfaces
    /gallery/validation/plot_pitch
+   /gallery/validation/plot_rotation
+   /gallery/validation/plot_tiles
+   /gallery/validation/plot_unit_equivalence
    /gallery/validation/plot_waist_mesh
 

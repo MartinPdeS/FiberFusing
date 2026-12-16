@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:10.394** total execution time for 5 files **from gallery/elongation**:
+**00:17.361** total execution time for 8 files **from gallery/elongation**:
 
 .. container::
 
@@ -33,17 +33,26 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_elongation_plot_laws.py` (``plot_laws.py``)
-     - 00:03.500
+     - 00:03.893
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_material_stretch.py` (``plot_material_stretch.py``)
-     - 00:01.769
-     - 0.0
-   * - :ref:`sphx_glr_gallery_elongation_plot_waist.py` (``plot_waist.py``)
-     - 00:01.739
+     - 00:01.996
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_length.py` (``plot_length.py``)
-     - 00:01.701
+     - 00:01.950
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_polynomial.py` (``plot_polynomial.py``)
+     - 00:01.949
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_gaussian.py` (``plot_gaussian.py``)
+     - 00:01.910
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_smooth_draw.py` (``plot_smooth_draw.py``)
-     - 00:01.685
+     - 00:01.902
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_waist.py` (``plot_waist.py``)
+     - 00:01.885
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_half_radius.py` (``plot_half_radius.py``)
+     - 00:01.876
      - 0.0

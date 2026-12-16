@@ -1,0 +1,55 @@
+
+:orphan:
+
+.. _sphx_glr_gallery_exchange_sg_execution_times:
+
+
+Computation times
+=================
+**00:14.632** total execution time for 7 files **from gallery/exchange**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_gallery_exchange_plot_hdf5.py` (``plot_hdf5.py``)
+     - 00:02.136
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_vtk.py` (``plot_vtk.py``)
+     - 00:02.114
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_table.py` (``plot_table.py``)
+     - 00:02.106
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_svg.py` (``plot_svg.py``)
+     - 00:02.099
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_mat.py` (``plot_mat.py``)
+     - 00:02.083
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_dxf.py` (``plot_dxf.py``)
+     - 00:02.058
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_archive.py` (``plot_archive.py``)
+     - 00:02.036
+     - 0.0
