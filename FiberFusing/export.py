@@ -83,11 +83,11 @@ def export_geometry(*, bundle, path, length=None, tolerance=0.1e-6, mesh_size=5e
     path : path-like
         SVG and DXF outlines in mm, STEP and STL extrusions in mm,
         or a triangular Gmsh MSH file with physical groups in mm.
-    length : length, optional
+    length : float or quantity, optional
         Extrusion length for STEP and STL, in metres.
-    tolerance : length
+    tolerance : float or quantity
         Maximum polygon simplification deviation in metres for Gmsh.
-    mesh_size : length
+    mesh_size : float or quantity
         Nominal Gmsh surface element size in metres.
     """
     target = Path(path)

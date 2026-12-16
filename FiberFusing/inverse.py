@@ -178,7 +178,7 @@ def segment_image(*, image, pixel_size, glass_threshold, core_threshold, minimum
     ----------
     image : ndarray
         Finite grayscale array (rows, columns), row zero at the top.
-    pixel_size : length
+    pixel_size : float or quantity
         Square pixel pitch in metres.
     glass_threshold, core_threshold : float
         Lower intensity thresholds for glass and bright cores.
@@ -239,7 +239,7 @@ def optimize_coupling(*, solver, parameter, bounds, target_length, samples=9, mo
         One of fusion_degree, pitch_ratio, core_ratio or waist_ratio.
     bounds : pair
         Dimensionless scan limits.
-    target_length : length
+    target_length : float or quantity
         Desired half-beat length in metres.
     samples : int
         Number of uniformly spaced candidates.

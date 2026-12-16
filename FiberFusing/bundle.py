@@ -175,7 +175,7 @@ class FiberBundle(Designs):
         ----------
         grid : CoordinateSystem
             Uniform physical grid in metres.
-        wavelength : length
+        wavelength : float or quantity
             Vacuum wavelength in metres.
         rows, workers : int
             Target rows per tile and number of concurrent tiles. A final single row joins the preceding tile.

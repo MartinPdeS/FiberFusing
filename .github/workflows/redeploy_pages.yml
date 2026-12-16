@@ -1,0 +1,56 @@
+name: Redeploy versioned documentation
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fiberfusing-pages-recovery
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      SITE: github-pages-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: documentation_page
+          persist-credentials: false
+      - name: Check the published site layout
+        run: |
+          test -s index.html
+          test -s docs/latest/index.html
+          test -s version_switcher.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: ${{ env.SITE }}
+          path: .
+      # Pages resolves the artifact by name through the workflow run API.
+      - name: Wait for the uploaded site to appear in the run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..12}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$SITE" \
+              --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$SITE"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact $SITE is unavailable"
+          exit 1
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        with:
+          artifact_name: ${{ env.SITE }}

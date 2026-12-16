@@ -65,7 +65,7 @@ class Pull:
 
     Parameters
     ----------
-    heating_length, stretching_length : length
+    heating_length, stretching_length : float or quantity
         Initial hot zone and total stage separation increase, in metres.
     alpha : float
         Hot-zone length change divided by extension, less than one.

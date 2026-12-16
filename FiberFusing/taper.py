@@ -104,7 +104,7 @@ class TaperViews(AxialProfile):
             Cladding opacity from zero to one.
         volumetric : bool
             Draw innermost core surfaces instead of paths.
-        wavelength : length, optional
+        wavelength : float or quantity, optional
             Color core surfaces by bulk index at this wavelength in metres.
 
         Notes
