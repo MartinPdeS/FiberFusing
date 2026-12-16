@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "FiberFusing"
-version = "2.0.0"
+version = "2.1.0"
 description = "Parametrized fused-fiber cross-sections and refractive-index meshes."
 license = "MIT"
 license-files = ["LICENSE"]
