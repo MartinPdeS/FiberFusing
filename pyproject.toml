@@ -52,7 +52,7 @@ dev = ["martinpdes-maintenance[quality]", "twine>=6,<7"]
 testing = ["martinpdes-maintenance[testing]"]
 
 export = ["kaleido>=1,<2"]
-documentation = ["MartinPdeS-docs", "kaleido>=1,<2"]
+documentation = ["MartinPdeS-docs>=0.11.3", "kaleido>=1,<2"]
 
 [tool.setuptools.packages.find]
 include = ["FiberFusing", "FiberFusing.*"]

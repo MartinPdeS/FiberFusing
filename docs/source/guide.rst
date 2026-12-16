@@ -12,6 +12,8 @@ bounds when comparing the resulting meshes.
    layouts
    sampling
    tapers
+   elongation
+   three_d
    solvers
    profiles
    cuts

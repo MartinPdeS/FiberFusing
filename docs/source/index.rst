@@ -1,19 +1,11 @@
-.. title:: FiberFusing
+FiberFusing
+===========
 
-.. image:: ../images/logo-light.svg
-   :alt: FiberFusing — Optical fiber geometry
-   :align: center
-   :width: 520px
-   :class: fiberfusing-home-logo only-light
+Choose a workflow
+-----------------
 
-.. image:: ../images/logo-dark.svg
-   :alt: FiberFusing — Optical fiber geometry
-   :align: center
-   :width: 520px
-   :class: fiberfusing-home-logo only-dark
-
-From fibers to a mesh
-=====================
+See :doc:`how the profile changes elongation <elongation>` and
+:doc:`inspect a 3D taper <three_d>` before choosing an optical solver.
 
 Start with a catalog fiber, arrange the cores, and calculate the refractive
 index across the glass. Follow a single core from its physical radius to
@@ -78,6 +70,6 @@ cladding index, or the optimizer residual, follow the
 
    Start <getting_started>
    Guide <guide>
-   Examples <gallery/index>
+   Examples <examples>
    API <code>
    Resources <resources>

@@ -44,9 +44,10 @@ the same cladding convention. This reference does not include neighbor coupling.
 SuPyMode
 --------
 
-Pass the adapted cross-section to ``ModeSolver``. Its resolution controls
-the number of transverse samples. The solver's taper ratios govern the
-subsequent calculation independently of any FiberFusing taper schedule.
+SuPyMode 2.9 accepts a FiberFusing bundle and its longitudinal taper
+directly. The solver samples the bundle at its own wavelength. Solve
+the full range of inverse taper ratios first, then supply the physical
+distance law when propagating the launch.
 
 .. code-block:: python
 
@@ -55,11 +56,11 @@ subsequent calculation independently of any FiberFusing taper schedule.
 
    fiber = Fiber.from_catalog(name="SMF28")
    bundle = FiberBundle.circular(fiber=fiber, count=1)
-   cross_section = bundle.to_supymode(wavelength=1.55e-6, padding=10e-6)
+   taper = bundle.taper(length=50e-6, waist_ratio=0.97, profile="exponential")
    solver = ModeSolver(
-       cross_section=cross_section,
+       cross_section=bundle,
        wavelength=1550 * ureg.nanometer,
-       resolution=81,
+       resolution=41,
        boundaries=[Boundaries()],
        n_modes=1,
        n_extra_candidates=2,
@@ -69,6 +70,17 @@ subsequent calculation independently of any FiberFusing taper schedule.
        auto_label=False,
    )
    modes = solver.solve()
+   result = modes.propagate(taper=taper, launch=modes[0])
+   print(result.total_power[-1])
+
+This single-mode example checks power conservation. A multimode calculation
+is needed for power transfer. Use a single linear or exponential transition
+with uniform transverse scaling. Changing twist, core and pitch ratios
+independently, fusion, bore closure or diffusion requires a different
+modal basis. See :doc:`elongation` for the rate used in propagation.
+
+For a fixed wavelength and extra padding, pass
+``bundle.to_supymode(wavelength=1.55e-6, padding=10e-6)`` as the cross-section.
 
 This small run checks the interface. Refine both the transverse grid
 and the slice count before reporting mode values. If importing SuPyMode

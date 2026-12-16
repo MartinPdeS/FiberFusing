@@ -1,9 +1,8 @@
 """Sphinx-Gallery callbacks for local, interactive Plotly figures and PNG previews."""
-from html import escape
-import os
+from textwrap import indent
 from pathlib import Path
 import plotly.io as pio
-from plotly.io._base_renderers import ExternalRenderer
+from plotly.io.base_renderers import ExternalRenderer
 
 
 class GalleryRenderer(ExternalRenderer):
@@ -25,25 +24,17 @@ def capture(gallery_conf, file):
 
 
 def scrape(block, block_vars, gallery_conf):
-    """Return local iframe embeds and write numbered static previews for Sphinx."""
-    source = Path(gallery_conf["src_dir"]).resolve()
-    script = Path(block_vars["target_file"]).resolve()
-    directory = source / "_static" / "interactive" / script.parent.relative_to(source)
+    """Embed each figure after its code and keep a PNG for gallery cards and guides."""
     markup = []
     pending = pio.renderers["fiber_gallery"].figures
     for specification in pending:
-        directory.mkdir(parents=True, exist_ok=True)
         preview = Path(next(block_vars["image_path_iterator"]))
-        page = directory / (preview.stem + ".html")
         layout = specification["layout"]
         width = layout.pop("width", None) or 900
         height = layout.get("height", 500)
-        title = escape(layout.get("title", {}).get("text", script.stem.replace("_", " ")))
-        pio.write_html(specification, page, include_plotlyjs="directory", auto_play=False,
-                       config={"responsive": True, "displaylogo": False})
         pio.write_image(specification, preview, width=width, height=height)
-        link = escape(Path(os.path.relpath(page, script.parent)).as_posix())
-        markup.append(f'\n.. raw:: html\n\n   <iframe src="{link}" title="{title}" width="100%" '
-                      f'height="{height + 24}" loading="lazy" style="border:0" allowfullscreen></iframe>\n\n')
+        content = pio.to_html(specification, full_html=False, include_plotlyjs=False, auto_play=False,
+                              config={"responsive": True, "displaylogo": False})
+        markup.append("\n.. raw:: html\n\n" + indent(content, "    ") + "\n\n")
     pending.clear()
     return "".join(markup)
