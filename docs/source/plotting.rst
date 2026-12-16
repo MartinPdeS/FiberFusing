@@ -11,11 +11,15 @@ and accept ``show=False`` for scripts, notebooks, and headless use::
 
 Supply ``axes=`` to draw into an existing figure. ``Geometry.plot`` requires
 two axes, while single-panel methods require one. All supplied axes must belong
-to the same figure. Plot methods also accept ``save_as``, ``figure_size``,
+to the same figure. Methods using the standard plotting decorator also accept ``save_as``, ``figure_size``,
 ``tight_layout``, ``xscale``, ``yscale``, ``xlim``, and ``ylim``.
 
 The ``style`` argument accepts a Matplotlib style name or dictionary and applies
 only during that call. With no style argument, the caller's Matplotlib settings
-are preserved. No external plotting-style package is required. Existing
-interactive behavior is retained: plots display by default, so set
-``show=False`` when automatic display is unwanted.
+are preserved. No external plotting-style package is required. Plots
+display by default. Set ``show=False`` for batch runs.
+
+The bundle plot uses meters for the transverse axes. The sampled
+cross-section plot uses micrometers. ``device.plot_cross_sections(count=3,
+show=False)`` creates its own shared axes. To place sections in an existing
+figure, call ``device.at(z=...).plot(axes=axis, show=False)`` for each panel.

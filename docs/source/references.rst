@@ -17,8 +17,8 @@ Catalog inputs
 --------------
 
 For the examples in this documentation, the bundled YAML records specify radii
-in meters and layer numerical apertures. The modeled cladding index is supplied
-by the caller. Inspect the records to reproduce a calculation or compare fibers
+in meters and layer numerical apertures. The profile workflow takes a cladding index from the caller. Bundles
+evaluate the cladding material at the chosen vacuum wavelength. Inspect the records to reproduce a calculation or compare fibers
 with different layer counts.
 
 * `SMF28 catalog record <https://github.com/MartinPdeS/FiberFusing/blob/master/FiberFusing/fiber/fiber_files/SMF28.yaml>`_

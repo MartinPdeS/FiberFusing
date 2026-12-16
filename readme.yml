@@ -1,20 +1,88 @@
 introduction: |
-  Start with a circular or linear arrangement of optical fibers and vary the fusion
-  degree to change the cladding boundary and core positions. Place catalog fibers
-  at those positions and rasterize the cross-section to obtain a two-dimensional
-  refractive-index mesh.
+  **How much of a grid cell lies inside a fiber core?** The answer matters
+  when a core spans only a few samples. FiberFusing builds the glass boundary,
+  places catalog layers at each core, and gives you both a refractive-index
+  grid and the fraction of each cell occupied by each region.
 
-  Run the `Colab notebook <https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb>`_
-  in your browser, or explore other arrangements in the
-  `example gallery <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/index.html>`_.
+  Build a ring, row, hexagonal array, or custom layout. Keep the geometry
+  fixed for a wavelength sweep, or vary the pitch, twist, and bore radius
+  along a taper.
+
+  `Getting started <https://martinpdes.github.io/FiberFusing/docs/latest/getting_started.html>`__ ·
+  `Example gallery <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/index.html>`__ ·
+  `API reference <https://martinpdes.github.io/FiberFusing/docs/latest/code.html>`__ ·
+  `Colab notebook <https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb>`__
+figure:
+  path: docs/images/core-coverage.png
+  caption: |
+    One SMF28 core on a 1.25 µm grid. The orange circle marks the 4.1 µm radius.
+    Errors compare sampled area with the circle area at this particular offset.
+    `Reproduce the comparison <https://github.com/MartinPdeS/FiberFusing/blob/HEAD/docs/examples/geometry/plot_sampling.py>`__.
 quickstart:
-  title: Model a three-fiber ring
+  title: Measure a core in a seven-fiber bundle
   description: |
-    Arrange three SMF28 fibers in air with a cladding radius of 62.5 µm and a
-    fusion degree of 0.4. The script uses meters for length and dimensionless
-    refractive indices. For headless use, ``geometry.plot(show=False)`` returns
-    the Matplotlib figure.
-  source: docs/examples/geometry/plot_ring_3.py
-  figure:
-    path: docs/images/example_3x3.png
-    caption: Three-fiber fused cross-section and its refractive-index mesh.
+    Use the editable checkout above for the new bundle API if your installed
+    release lacks ``FiberBundle``. Place six HI1060 fibers around one SMF28
+    fiber and sample at a vacuum wavelength of 1.55 µm. Bare lengths are in meters.
+  source: docs/examples/geometry/plot_quickstart.py
+sections:
+  - title: Read the result
+    content: |
+      Expected output for the bundled catalog
+
+      .. code-block:: text
+
+         (350, 350)
+         Center core area = 52.810 µm²
+
+      The first axis runs along y and the second along x. The area agrees to
+      three decimal places with π × (4.1 µm)². Check the quantity your solver
+      uses separately. A good area estimate alone cannot establish mode accuracy.
+
+      .. list-table::
+         :header-rows: 1
+
+         * - Array
+           - Meaning
+         * - ``section.refractive_index``
+           - Scalar index at each cell, shape ``(ny, nx)``
+         * - ``section.permittivity``
+           - Relative permittivity, averaged by region coverage
+         * - ``section.material_fractions``
+           - Coverage in ``section.names`` order, shape ``(regions, ny, nx)``
+         * - ``section.material_ids``
+           - Index of the largest fraction in each cell
+
+      To inspect the mesh, call ``section.plot()``. To save it without opening
+      a window, use ``section.plot(show=False).savefig("bundle.png", dpi=180)``.
+  - title: Sweep wavelength or taper the bundle
+    content: |
+      Reuse the last grid and sampling settings to evaluate another wavelength.
+      By default the silica index changes with wavelength and catalog numerical
+      apertures stay fixed.
+
+      .. code-block:: python
+
+         second = bundle.rasterize(wavelength=1.31e-6, grid=grid, method="conservative")
+         print(section.indices[2], second.indices[2])
+
+         device = bundle.taper(length=30e-3, waist_ratio=0.2, twist=0.52)
+         waist = device.at(z=30e-3)
+         device.plot_cross_sections(count=3)
+
+      Twist is in radians. A waist ratio of 0.2 scales the cladding, pitch,
+      and inner radii to one fifth of their input values by default.
+      `Run the full taper and capillary example <https://github.com/MartinPdeS/FiberFusing/blob/HEAD/docs/examples/geometry/plot_bundle.py>`__.
+  - title: Choose a workflow
+    content: |
+      * Use ``FiberBundle`` for lossless step-index layers and wavelength sweeps.
+      * Use ``Profile`` and ``Geometry`` for explicit cladding indices, graded
+        layers, or access to the geometric optimizer's area residual.
+        `Start with a three-fiber ring <https://github.com/MartinPdeS/FiberFusing/blob/HEAD/docs/examples/geometry/plot_ring_3.py>`__.
+      * For optical calculations, export an isolated radial fiber to PyFiberModes,
+        a transverse section to SuPyMode, or a lossless dielectric to LightWave2D.
+        Install the solver separately.
+
+      Regular rings and rows use the geometric optimizer. Hexagonal and custom
+      layouts prescribe pitch contraction. The optional surface-energy and
+      viscous models are experimental and have no fabrication calibration.
