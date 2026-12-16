@@ -52,7 +52,7 @@ Inspect the result
 
    print(section.names)
    print(section.indices)
-   section.plot(show=False).savefig("bundle.png", dpi=180)
+   section.plot(show=False).write_html("bundle.html")
 
 .. figure:: /gallery/geometry/images/sphx_glr_plot_bundle_001.png
    :alt: Index map of seven fused fibers in air, with a central SMF28 fiber and six HI1060 neighbors.

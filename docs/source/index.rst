@@ -52,6 +52,11 @@ the fraction of each grid cell it occupies.
 
       Match axes, units, and material conventions across three solvers.
 
+.. seealso::
+
+   :ref:`Rotate a 3D taper and explore a fusion slider <sphx_glr_gallery_geometry_plot_interactive.py>`
+   or :doc:`export interactive figures <plotting>`.
+
 Which geometry should I use?
 ----------------------------
 

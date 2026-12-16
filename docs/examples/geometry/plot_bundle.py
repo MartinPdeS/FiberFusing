@@ -8,9 +8,8 @@ with a metre conversion method. Numerical apertures remain fixed as
 the silica index changes with vacuum wavelength.
 """
 
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
-from matplotlib.patches import Rectangle
 from FiberFusing import Fiber, FiberBundle
 
 bundle = FiberBundle.hexagonal(
@@ -30,17 +29,17 @@ print("Central core indices", section.indices[2], second.indices[2])
 # with a narrower color range inside the central 16 µm window.
 
 grid = section.coordinate_system
-figure, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
-for axis, half_width, lower, title in zip(
-    axes, (205, 8), section.indices[:2], ("Seven fibers in air", "Center core in silica")
-):
-    image = axis.pcolormesh(grid.x_vector * 1e6, grid.y_vector * 1e6, section.mesh,
-                            shading="nearest", cmap="viridis", vmin=lower, vmax=section.indices[2])
-    axis.set(xlim=(-half_width, half_width), ylim=(-half_width, half_width), aspect="equal",
-             xlabel="x (µm)", ylabel="y (µm)", title=title)
-    figure.colorbar(image, ax=axis, shrink=0.78, label="Refractive index")
-axes[0].add_patch(Rectangle((-8, -8), 16, 16, fill=False, edgecolor="#103d60", linewidth=1.5))
-plt.show()
+figure = make_subplots(cols=2, subplot_titles=["Seven fibers in air", "Center core in silica"], horizontal_spacing=0.2)
+for column, (half_width, lower) in enumerate(zip((205, 8), section.indices[:2]), 1):
+    figure.add_heatmap(x=grid.x_vector * 1e6, y=grid.y_vector * 1e6, z=section.mesh, colorscale="Viridis",
+                       zmin=lower, zmax=section.indices[2], colorbar=dict(x=0.4 if column == 1 else 1, title="n", thickness=12),
+                       hovertemplate="x = %{x:.3f} µm<br>y = %{y:.3f} µm<br>n = %{z:.6f}<extra></extra>", row=1, col=column)
+    figure.update_xaxes(range=[-half_width, half_width], title="x (µm)", constrain="domain", row=1, col=column)
+    figure.update_yaxes(range=[-half_width, half_width], title="y (µm)", scaleanchor="x" if column == 1 else "x2",
+                        constrain="domain", row=1, col=column)
+figure.add_shape(type="rect", x0=-8, x1=8, y0=-8, y1=8, line_color="#103d60", row=1, col=1)
+figure.update_layout(template="plotly_white", height=440)
+figure.show()
 
 # %%
 # Each cell holds one fraction per region, including background. Later
@@ -61,24 +60,14 @@ np.testing.assert_allclose(areas[2], np.pi * (4.1e-6)**2, rtol=1e-5, atol=0)
 device = bundle.taper(length=30e-3, waist_ratio=0.2, fusion_degree=(0.4, 0.7), twist=np.pi / 6)
 
 # %%
-# Compare the input, midpoint, and waist on shared axes.
+# Compare the input, midpoint, and waist at a common transverse scale.
 
 device.plot_cross_sections(count=3)
 
 # %%
 # The radial, core, and pitch scales follow the same exponential law.
 
-distances = np.linspace(0, device.length, 51)
-sections = [device.at(z=z) for z in distances]
-figure, axis = plt.subplots(figsize=(8, 3.5), layout="constrained")
-axis.plot(distances * 1e3, [part.scale for part in sections], color="#165775", linewidth=2.5,
-          label="Cladding, core and pitch scale")
-axis.plot(distances * 1e3, [part.fusion_degree for part in sections], color="#bb5427", linewidth=2.5,
-          label="Fusion degree")
-axis.set(xlabel="Axial position (mm)", ylabel="Dimensionless value", xlim=(0, 30))
-axis.grid(alpha=0.18)
-axis.legend(frameon=False)
-plt.show()
+device.plot_longitudinal()
 
 # %%
 # A hollow tube

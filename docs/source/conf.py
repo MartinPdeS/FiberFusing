@@ -1,11 +1,13 @@
 """Shared Sphinx configuration for FiberFusing."""
 
 from pathlib import Path
-
+import sys
 from martinpdes_docs import configure
 
 
 docs_source = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(docs_source))
 
 globals().update(
     configure(
@@ -24,6 +26,9 @@ globals().update(
             "gallery_dirs": "gallery",
             "abort_on_example_error": True,
             "capture_repr": (),
+            "reset_modules": ("plotly_gallery.capture",),
+            "reset_modules_order": "before",
+            "image_scrapers": ("plotly_gallery.scrape",),
         },
     )
 )

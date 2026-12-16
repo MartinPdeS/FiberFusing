@@ -6,7 +6,7 @@ Sample a single SMF28 core displaced from the origin. A horizontal cut fixes
 the row nearest the core's y coordinate and varies the column along x.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from FiberFusing import Geometry
 from FiberFusing.profile import Profile
@@ -22,10 +22,10 @@ grid = geometry.coordinate_system
 row = np.argmin(np.abs(grid.y_vector - core_y))
 
 # %%
-figure, axis = plt.subplots(layout="constrained")
-axis.step(grid.x_vector * 1e6, geometry.mesh[row, :], where="mid")
-axis.set(xlabel="x (µm)", ylabel="Refractive index", title=f"Horizontal cut at y = {grid.y_vector[row]*1e6:.1f} µm")
-plt.show()
+figure = go.Figure(go.Scatter(x=grid.x_vector * 1e6, y=geometry.mesh[row, :], mode="lines", line_shape="hvh"))
+figure.update_layout(template="plotly_white", xaxis_title="x (µm)", yaxis_title="Refractive index",
+                     title=f"Horizontal cut at y = {grid.y_vector[row]*1e6:.1f} µm")
+figure.show()
 
 # %%
 # The field of view lies inside the cladding. Air is part of the assembly,

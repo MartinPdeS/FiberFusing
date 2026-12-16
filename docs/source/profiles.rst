@@ -52,7 +52,7 @@ of 0.14 and the supplied cladding index to calculate the core index.
    The right panel shows the refractive index assigned to each sample. The cores
    occupy only a few pixels at this scale.
 
-Save the two panels from a script with ``geometry.plot(show=False).savefig("ring.png")``.
+Save the two panels from a script with ``geometry.plot(show=False).write_html("ring.html")``.
 To extract numbers from the same mesh, continue to :doc:`cuts`. The
 :ref:`complete ring example <sphx_glr_gallery_geometry_plot_ring_3.py>` includes
 a downloadable script.

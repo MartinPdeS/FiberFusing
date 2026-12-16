@@ -54,7 +54,23 @@ sections:
            - Index of the largest fraction in each cell
 
       To inspect the mesh, call ``section.plot()``. To save it without opening
-      a window, use ``section.plot(show=False).savefig("bundle.png", dpi=180)``.
+      a window, use ``section.plot(show=False).write_html("bundle.html")``.
+  - title: Explore an interactive layout
+    content: |
+      FiberFusing returns Plotly figures. Click a layer in the legend to
+      toggle it, hover over a cell for its index and coverage, or drag to
+      rotate a tapered device. Transverse axes use micrometers.
+
+      .. code-block:: python
+
+         bundle.plot_fusion(degrees=[0.1, 0.3, 0.5, 0.7])
+         section.plot(region="0:core", xlim=(-8, 8), ylim=(-8, 8))
+
+      HTML export works offline. For optional PNG or SVG output, install
+      ``FiberFusing[export]`` and Chrome, then use ``figure.write_image("bundle.svg")``.
+      Existing scripts can replace ``axes=`` with ``figure=`` and Plotly
+      subplot coordinates.
+
   - title: Sweep wavelength or taper the bundle
     content: |
       Reuse the last grid and sampling settings to evaluate another wavelength.
@@ -69,6 +85,7 @@ sections:
          device = bundle.taper(length=30e-3, waist_ratio=0.2, twist=0.52)
          waist = device.at(z=30e-3)
          device.plot_cross_sections(count=3)
+         device.plot_3d(theme="dark", show=False).write_html("taper.html")
 
       Twist is in radians. A waist ratio of 0.2 scales the cladding, pitch,
       and inner radii to one fifth of their input values by default.

@@ -7,10 +7,9 @@ center moves across a grid. Hold the geometry and sampling points fixed
 to compare three estimates of its area. The grid spacing is 1.25 µm.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.patches import Circle
 from FiberFusing import Fiber, FiberBundle
 from FiberFusing.coordinate_system import CoordinateSystem
 
@@ -29,26 +28,24 @@ for method in methods:
 # of each cell inside the core. Summing these fractions and multiplying by
 # cell area gives an estimate to compare with the analytical area.
 
-palette = LinearSegmentedColormap.from_list("coverage", ["#f1f6fa", "#51c4bf", "#09466b"])
-figure, axes = plt.subplots(1, 3, figsize=(10, 4.1), layout="constrained")
-for axis, (method, title) in zip(axes, methods.items()):
+figure = make_subplots(cols=3, subplot_titles=list(methods.values()), horizontal_spacing=0.05)
+for column, method in enumerate(methods, 1):
     coverage = fractions[method]
     area = coverage.sum() * grid.dx * grid.dy
     error = abs(area / (np.pi * radius**2) - 1)
     print(f"{method:14}   {area * 1e12:.5f} µm²   {error:.5%} error")
-    image = axis.pcolormesh(grid.x_vector * 1e6, grid.y_vector * 1e6, coverage,
-                            cmap=palette, shading="nearest", vmin=0, vmax=1)
-    axis.add_patch(Circle((0.35, -0.2), radius * 1e6, fill=False, color="#e47628", linewidth=1.7))
-    axis.set(aspect="equal", xlim=(-6.875, 6.875), ylim=(-6.875, 6.875))
-    axis.set_xticks(np.arange(-6.875, 7, 1.25))
-    axis.set_yticks(np.arange(-6.875, 7, 1.25))
-    axis.grid(color="white", linewidth=0.6, alpha=0.65)
-    axis.tick_params(length=0, labelbottom=False, labelleft=False)
-    axis.spines[:].set_visible(False)
-    axis.set_title(title, fontsize=14, weight="bold", color="#163859", pad=10)
-    axis.set_xlabel(f"{error:.3%} area error" if error >= 1e-4 else f"{error:.5%} area error", color="#163859", fontsize=12)
-figure.colorbar(image, ax=axes, orientation="horizontal", shrink=0.55, aspect=40, label="Core fraction per cell")
-plt.show()
+    figure.add_heatmap(x=grid.x_vector * 1e6, y=grid.y_vector * 1e6, z=coverage, coloraxis="coloraxis",
+                       hovertemplate="Coverage %{z:.3%}<extra></extra>", xgap=1, ygap=1, row=1, col=column)
+    figure.add_shape(type="circle", x0=0.35 - radius * 1e6, x1=0.35 + radius * 1e6,
+                     y0=-0.2 - radius * 1e6, y1=-0.2 + radius * 1e6, line_color="#e47628", row=1, col=column)
+    figure.update_xaxes(title_text=f"{error:.5%} area error", row=1, col=column)
+    figure.update_yaxes(scaleanchor="x" if column == 1 else f"x{column}", row=1, col=column)
+figure.update_xaxes(range=[-6.875, 6.875], showticklabels=False, constrain="domain")
+figure.update_yaxes(range=[-6.875, 6.875], showticklabels=False, constrain="domain")
+figure.update_layout(template="plotly_white", height=430, margin=dict(t=60, l=20, r=20, b=110),
+                     coloraxis=dict(cmin=0, cmax=1, colorscale=["#f1f6fa", "#51c4bf", "#09466b"],
+                                    colorbar=dict(orientation="h", len=0.65, y=-0.46, thickness=12, title="Core fraction")))
+figure.show()
 
 # %%
 # A change of grid origin can change which cells cross the boundary.
@@ -71,10 +68,9 @@ assert max(errors["conservative"]) < 1e-5
 # The vertical scale is logarithmic. A factor of ten separates successive
 # powers of ten. This test measures area alone.
 
-figure, axis = plt.subplots(figsize=(8, 4), layout="constrained")
+figure = go.Figure()
 for (method, title), color in zip(methods.items(), ("#bc5424", "#177d80", "#173e64")):
-    axis.semilogy(offsets * 1e6, np.array(errors[method]) * 100, ".-", label=title, color=color)
-axis.set(xlabel="Horizontal core offset (µm)", ylabel="Absolute area error (%)", xlim=(0, grid.dx * 1e6))
-axis.grid(alpha=0.2)
-axis.legend(ncol=3, loc="center")
-plt.show()
+    figure.add_scatter(x=offsets * 1e6, y=np.array(errors[method]) * 100, name=title, line_color=color)
+figure.update_layout(template="plotly_white", xaxis_title="Horizontal core offset (µm)",
+                     yaxis_title="Absolute area error (%)", yaxis_type="log", legend_orientation="h")
+figure.show()
