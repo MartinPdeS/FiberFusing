@@ -3,39 +3,33 @@ FiberFusing
 
 .. image:: https://raw.githubusercontent.com/MartinPdeS/FiberFusing/HEAD/docs/images/logo-light.svg#gh-light-mode-only
    :alt: FiberFusing logo
-   :width: 100%
+   :width: 410px
 
 .. image:: https://raw.githubusercontent.com/MartinPdeS/FiberFusing/HEAD/docs/images/logo-dark.svg#gh-dark-mode-only
    :alt: FiberFusing logo
-   :width: 100%
-
-Parametrized fused-fiber cross-sections and refractive-index meshes.
+   :width: 410px
 
 |mps-pypi| |mps-downloads| |mps-pypi-release|
 
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-**How much of a grid cell lies inside a fiber core?** The answer matters
-when a core spans only a few samples. FiberFusing builds the glass boundary,
-places catalog layers at each core, and gives you both a refractive-index
-grid and the fraction of each cell occupied by each region.
+**Design a fused fiber bundle and follow its cores through a taper.**
+FiberFusing turns a fiber layout into glass boundaries, a refractive-index
+grid and a longitudinal profile. Inspect the geometry in Plotly or pass
+a cross-section to an optical solver.
 
-Build a ring, row, hexagonal array, or custom layout. Keep the geometry
-fixed for a wavelength sweep, or vary the pitch, twist, and bore radius
-along a taper.
+`Move a plane through a twisted pair in 3D <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/interactive/plot_dashboard.html>`__
+to see the core positions and index map change together. Drag the slider
+to the waist, then rotate the glass to inspect the two paths.
 
-`Getting started <https://martinpdes.github.io/FiberFusing/docs/latest/getting_started.html>`__ ·
-`Example gallery <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/index.html>`__ ·
-`API reference <https://martinpdes.github.io/FiberFusing/docs/latest/code.html>`__ ·
-`Colab notebook <https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb>`__
+.. image:: https://raw.githubusercontent.com/MartinPdeS/FiberFusing/HEAD/docs/images/twisted-pair.png
+   :target: https://martinpdes.github.io/FiberFusing/docs/latest/gallery/interactive/plot_dashboard.html
+   :alt: At 10 mm the twisted pair has a radius ratio of 0.725. The orange plane marks the cross-section shown in the geometry and index maps.
+   :width: 100%
+
+`Documentation <https://martinpdes.github.io/FiberFusing/>`__ · `Getting started <https://martinpdes.github.io/FiberFusing/docs/latest/getting_started.html>`__ · `Example gallery <https://martinpdes.github.io/FiberFusing/docs/latest/examples.html>`__ · `API reference <https://martinpdes.github.io/FiberFusing/docs/latest/code.html>`__ · `Colab notebook <https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb>`__
 
 |mps-docs| |mps-python|
-
-.. figure:: https://raw.githubusercontent.com/MartinPdeS/FiberFusing/HEAD/docs/images/core-coverage.png
-
-   One SMF28 core on a 1.25 µm grid. The orange circle marks the 4.1 µm radius.
-   Errors compare sampled area with the circle area at this particular offset.
-   `Reproduce the comparison <https://github.com/MartinPdeS/FiberFusing/blob/HEAD/docs/examples/geometry/plot_sampling.py>`__.
 
 Installation
 ------------
@@ -54,12 +48,16 @@ Requires Python ``>=3.10``.
 
    conda install -c martinpdes fiberfusing
 
-Measure a core in a seven-fiber bundle
---------------------------------------
+Build a seven-fiber bundle at 1550 nm
+-------------------------------------
 
-Use the editable checkout above for the new bundle API if your installed
-release lacks ``FiberBundle``. Place six HI1060 fibers around one SMF28
-fiber and sample at a vacuum wavelength of 1.55 µm. Bare lengths are in meters.
+Place six HI1060 fibers around one SMF28 fiber. The center core has
+a radius of 4.1 µm. How closely does its area on a 350 × 350 grid
+match the area of a disk?
+
+The conservative sampler records the fraction of each cell inside
+each region. Sum the center core's fractions and multiply by the cell
+area. Bare lengths are in meters and the final factor converts m² to µm².
 
 .. code-block:: python
 
@@ -85,95 +83,149 @@ fiber and sample at a vacuum wavelength of 1.55 µm. Bare lengths are in meters.
 
 `View the example source <https://github.com/MartinPdeS/FiberFusing/blob/HEAD/docs/examples/geometry/plot_quickstart.py>`__.
 
-Documentation
--------------
+Check the mesh
+--------------
 
-Use the `FiberFusing documentation <https://martinpdes.github.io/FiberFusing/>`__ to work through
-examples and look up the inputs and return values of individual functions.
-
-Read the result
----------------
-
-Expected output for the bundled catalog
+With the bundled catalog the example prints
 
 .. code-block:: text
 
    (350, 350)
    Center core area = 52.810 µm²
 
-The first axis runs along y and the second along x. The area agrees to
-three decimal places with π × (4.1 µm)². Check the quantity your solver
-uses separately. A good area estimate alone cannot establish mode accuracy.
+This agrees with π × (4.1 µm)² to three decimal places. A cell
+with 30% core coverage contributes 0.3 cell areas even when its
+center lies outside the core.
+
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/FiberFusing/HEAD/docs/images/core-coverage.png
+   :alt: Three sampling methods applied to the same circular core on a coarse grid.
+
+   A separate test on a 1.25 µm grid. The orange circle marks the
+   physical boundary. `Compare sampling methods <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/geometry/plot_sampling.html>`__
+   to see how a small shift of the grid affects each estimate.
+
+Arrays use **row y, column x** ordering. Choose the field that
+matches your solver's input.
 
 .. list-table::
    :header-rows: 1
 
-   * - Array
+   * - Field
+     - Shape
      - Meaning
    * - ``section.refractive_index``
-     - Scalar index at each cell, shape ``(ny, nx)``
+     - ``(ny, nx)``
+     - Scalar refractive index
    * - ``section.permittivity``
-     - Relative permittivity, averaged by region coverage
+     - ``(ny, nx)``
+     - Relative permittivity averaged by area
    * - ``section.material_fractions``
-     - Coverage in ``section.names`` order, shape ``(regions, ny, nx)``
+     - ``(regions, ny, nx)``
+     - Coverage in ``section.names`` order
    * - ``section.material_ids``
-     - Index of the largest fraction in each cell
+     - ``(ny, nx)``
+     - Region with the largest coverage
 
-To inspect the mesh, call ``section.plot()``. To save it without opening
-a window, use ``section.plot(show=False).write_html("bundle.html")``.
-
-Explore an interactive layout
------------------------------
-
-FiberFusing returns Plotly figures. Click a layer in the legend to
-toggle it, hover over a cell for its index and coverage, or drag to
-rotate a tapered device. Transverse axes use micrometers.
-
-.. code-block:: python
-
-   bundle.plot_fusion(degrees=[0.1, 0.3, 0.5, 0.7])
-   section.plot(region="0:core", xlim=(-8, 8), ylim=(-8, 8))
-
-HTML export works offline. For optional PNG or SVG output, install
-``FiberFusing[export]`` and Chrome, then use ``figure.write_image("bundle.svg")``.
-Existing scripts can replace ``axes=`` with ``figure=`` and Plotly
-subplot coordinates.
-
-Sweep wavelength or taper the bundle
-------------------------------------
-
-Reuse the last grid and sampling settings to evaluate another wavelength.
-By default the silica index changes with wavelength and catalog numerical
-apertures stay fixed.
+For a wavelength sweep, hold the grid fixed. To check convergence,
+refine the grid and compare the optical quantity you need, such as
+effective index. The area check alone cannot establish mode accuracy.
 
 .. code-block:: python
 
    second = bundle.rasterize(wavelength=1.31e-6, grid=grid, method="conservative")
-   print(section.indices[2], second.indices[2])
+   center = section.names.index("0:core")
+   print(section.indices[center], second.indices[center])
 
-   device = bundle.taper(length=30e-3, waist_ratio=0.2, twist=0.52)
-   waist = device.at(z=30e-3)
-   device.plot_cross_sections(count=3)
-   device.plot_3d(theme="dark", show=False).write_html("taper.html")
+Compare two tapers with the same waist
+--------------------------------------
 
-Twist is in radians. A waist ratio of 0.2 scales the cladding, pitch,
-and inner radii to one fifth of their input values by default.
-`Run the full taper and capillary example <https://github.com/MartinPdeS/FiberFusing/blob/HEAD/docs/examples/geometry/plot_bundle.py>`__.
+Reduce every transverse dimension to 20% of its initial value
+over 30 mm. Both devices have the same end faces. Their
+cross-sections halfway along the transition differ.
 
-Choose a workflow
------------------
+.. code-block:: python
 
-* Use ``FiberBundle`` for lossless step-index layers and wavelength sweeps.
-* Use ``Profile`` and ``Geometry`` for explicit cladding indices, graded
-  layers, or access to the geometric optimizer's area residual.
-  `Start with a three-fiber ring <https://github.com/MartinPdeS/FiberFusing/blob/HEAD/docs/examples/geometry/plot_ring_3.py>`__.
-* For optical calculations, export an isolated radial fiber to PyFiberModes,
-  a transverse section to SuPyMode, or a lossless dielectric to LightWave2D.
-  Install the solver separately.
+   for law in ("linear", "exponential"):
+       device = bundle.taper(length=30e-3, waist_ratio=0.2, profile=law)
+       print(f"{law} at 15 mm = {device.ratio(z=15e-3):.3f}")
 
-Regular rings and rows use the geometric optimizer. Hexagonal and custom
-layouts prescribe pitch contraction. The optional surface-energy and
-viscous models are experimental and have no fabrication calibration.
+The linear profile retains **60.0%** of the input radius at 15 mm.
+The exponential profile retains **44.7%**. To see the effect on
+core spacing, open the interactive HTML file in a browser and move
+the slider. This uses the exponential device from the loop.
+
+.. code-block:: python
+
+   view = device.plot_dashboard(wavelength=1.55e-6, count=11, show=False)
+   view.write_html("taper.html")
+
+`Compare all six profiles <https://martinpdes.github.io/FiberFusing/docs/latest/elongation.html>`__
+or `join a taper, waist and return <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/elongation/plot_waist.html>`__.
+Twist angles are in radians.
+
+How far should the stages move?
+-------------------------------
+
+The finished transition length and the change in stage separation
+describe different distances. For a separate draw with a constant
+4 mm hot zone, use the same target ratio to estimate the pull.
+
+.. code-block:: python
+
+   from FiberFusing import Pull
+
+   draw = Pull.for_waist(heating_length=4e-3, waist_ratio=0.2, alpha=0.0)
+   print(f"Total pull = {draw.stretching_length * 1e3:.2f} mm")
+   print(f"One transition = {draw.transition_length * 1e3:.2f} mm")
+
+The model predicts **12.88 mm** of total extension and **6.44 mm**
+per transition for a symmetric draw. These values assume a uniform
+hot zone and incompressible glass. Calibrate the effective hot-zone
+length against your setup before using the prediction in fabrication.
+
+Save a cross-section or hand it to a solver
+-------------------------------------------
+
+Save the original input mesh with its region fractions and export
+the waist outline separately. The SVG uses millimeters.
+
+.. code-block:: python
+
+   from FiberFusing import export_geometry, export_mesh
+
+   export_mesh(section=section, path="input.npz")
+   export_geometry(bundle=device.at(z=30e-3), path="waist.svg")
+
+* **SuPyMode** uses a transverse grid and the longitudinal profile.
+* **PyFiberModes** accepts an isolated, concentric step-index fiber.
+* **LightWave2D** accepts a lossless dielectric map.
+
+Install the solver separately and use the same vacuum wavelength
+when evaluating the material indices and solving for the fields.
+`Follow the solver examples <https://martinpdes.github.io/FiberFusing/docs/latest/solvers.html>`__.
+
+Explore the gallery
+-------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Design question
+     - Worked example
+   * - How do the cores move as the glass contracts?
+     - `Inspect a photonic lantern <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/structures/plot_lantern.html>`__
+   * - Which combination of pitch, core size and cladding meets a target?
+     - `Fit three dimensions <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/inverse/plot_targets.html>`__
+   * - What changes when the hot zone grows during a pull?
+     - `Solve for a prescribed waist <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/fabrication/plot_target.html>`__
+   * - Can I recover the index map from saved region fractions?
+     - `Check a NumPy round trip <https://martinpdes.github.io/FiberFusing/docs/latest/gallery/exchange/plot_archive.html>`__
+
+The base install supports interactive Plotly views and offline HTML.
+Add ``FiberFusing[cad]`` for Gmsh and HDF5, ``FiberFusing[units]``
+for TypedUnit, or ``FiberFusing[export]`` plus Chrome for static
+Plotly images. See the `file format guide <https://martinpdes.github.io/FiberFusing/docs/latest/exchange.html>`__
+for units and limits on three-dimensional exports.
 
 Contributing
 ------------
