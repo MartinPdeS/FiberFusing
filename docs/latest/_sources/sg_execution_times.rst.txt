@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**04:50.171** total execution time for 91 files **from all galleries**:
+**04:23.260** total execution time for 91 files **from all galleries**:
 
 .. container::
 
@@ -33,275 +33,275 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_geometry_plot_fusion_sweep.py` (``../examples/geometry/plot_fusion_sweep.py``)
-     - 00:12.686
+     - 00:11.152
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_bundle.py` (``../examples/geometry/plot_bundle.py``)
-     - 00:09.384
+     - 00:08.777
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_compare_fusion.py` (``../examples/geometry/plot_compare_fusion.py``)
-     - 00:08.006
-     - 0.0
-   * - :ref:`sphx_glr_gallery_geometry_plot_ring_10.py` (``../examples/geometry/plot_ring_10.py``)
-     - 00:07.808
-     - 0.0
-   * - :ref:`sphx_glr_gallery_three_d_plot_seven_cores.py` (``../examples/three_d/plot_seven_cores.py``)
-     - 00:06.942
+     - 00:07.032
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_structure_shift.py` (``../examples/extra/structure_shift.py``)
-     - 00:06.924
+     - 00:06.767
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_10.py` (``../examples/geometry/plot_ring_10.py``)
+     - 00:06.689
+     - 0.0
+   * - :ref:`sphx_glr_gallery_three_d_plot_seven_cores.py` (``../examples/three_d/plot_seven_cores.py``)
+     - 00:06.496
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_interactive.py` (``../examples/geometry/plot_interactive.py``)
-     - 00:06.816
-     - 0.0
-   * - :ref:`sphx_glr_gallery_three_d_plot_capillary.py` (``../examples/three_d/plot_capillary.py``)
-     - 00:06.784
+     - 00:06.459
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_randomize_core.py` (``../examples/extra/randomize_core.py``)
-     - 00:06.420
+     - 00:06.354
      - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_lantern.py` (``../examples/structures/plot_lantern.py``)
-     - 00:06.420
-     - 0.0
-   * - :ref:`sphx_glr_gallery_geometry_plot_ring_4.py` (``../examples/geometry/plot_ring_4.py``)
-     - 00:06.393
+   * - :ref:`sphx_glr_gallery_three_d_plot_capillary.py` (``../examples/three_d/plot_capillary.py``)
+     - 00:06.287
      - 0.0
    * - :ref:`sphx_glr_gallery_three_d_plot_twisted_pair.py` (``../examples/three_d/plot_twisted_pair.py``)
-     - 00:06.320
+     - 00:05.902
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_4.py` (``../examples/geometry/plot_ring_4.py``)
+     - 00:05.826
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_7.py` (``../examples/geometry/plot_ring_7.py``)
-     - 00:06.295
-     - 0.0
-   * - :ref:`sphx_glr_gallery_interactive_plot_return.py` (``../examples/interactive/plot_return.py``)
-     - 00:05.564
+     - 00:05.367
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_sampling.py` (``../examples/geometry/plot_sampling.py``)
-     - 00:05.391
+     - 00:04.928
      - 0.0
-   * - :ref:`sphx_glr_gallery_interactive_plot_volumes.py` (``../examples/interactive/plot_volumes.py``)
-     - 00:05.099
-     - 0.0
-   * - :ref:`sphx_glr_gallery_geometry_plot_ring_5.py` (``../examples/geometry/plot_ring_5.py``)
-     - 00:04.996
-     - 0.0
-   * - :ref:`sphx_glr_gallery_interactive_plot_dashboard.py` (``../examples/interactive/plot_dashboard.py``)
-     - 00:04.707
+   * - :ref:`sphx_glr_gallery_structures_plot_lantern.py` (``../examples/structures/plot_lantern.py``)
+     - 00:04.779
      - 0.0
    * - :ref:`sphx_glr_gallery_transitions_plot_scales.py` (``../examples/transitions/plot_scales.py``)
-     - 00:04.661
+     - 00:04.534
      - 0.0
-   * - :ref:`sphx_glr_gallery_interactive_plot_collapse.py` (``../examples/interactive/plot_collapse.py``)
-     - 00:04.360
+   * - :ref:`sphx_glr_gallery_interactive_plot_return.py` (``../examples/interactive/plot_return.py``)
+     - 00:04.412
      - 0.0
-   * - :ref:`sphx_glr_gallery_interactive_plot_compare.py` (``../examples/interactive/plot_compare.py``)
-     - 00:04.222
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_5.py` (``../examples/geometry/plot_ring_5.py``)
+     - 00:04.393
      - 0.0
    * - :ref:`sphx_glr_gallery_transitions_plot_bore_closure.py` (``../examples/transitions/plot_bore_closure.py``)
-     - 00:04.196
-     - 0.0
-   * - :ref:`sphx_glr_gallery_geometry_plot_line_5.py` (``../examples/geometry/plot_line_5.py``)
-     - 00:04.105
-     - 0.0
-   * - :ref:`sphx_glr_gallery_geometry_plot_ring_3.py` (``../examples/geometry/plot_ring_3.py``)
-     - 00:04.068
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extra_loading_fiber.py` (``../examples/extra/loading_fiber.py``)
-     - 00:03.911
+     - 00:04.109
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_laws.py` (``../examples/elongation/plot_laws.py``)
      - 00:03.893
      - 0.0
+   * - :ref:`sphx_glr_gallery_extra_loading_fiber.py` (``../examples/extra/loading_fiber.py``)
+     - 00:03.892
+     - 0.0
+   * - :ref:`sphx_glr_gallery_interactive_plot_volumes.py` (``../examples/interactive/plot_volumes.py``)
+     - 00:03.811
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_line_5.py` (``../examples/geometry/plot_line_5.py``)
+     - 00:03.710
+     - 0.0
+   * - :ref:`sphx_glr_gallery_geometry_plot_ring_3.py` (``../examples/geometry/plot_ring_3.py``)
+     - 00:03.667
+     - 0.0
+   * - :ref:`sphx_glr_gallery_interactive_plot_dashboard.py` (``../examples/interactive/plot_dashboard.py``)
+     - 00:03.607
+     - 0.0
+   * - :ref:`sphx_glr_gallery_interactive_plot_compare.py` (``../examples/interactive/plot_compare.py``)
+     - 00:03.554
+     - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_line_4.py` (``../examples/geometry/plot_line_4.py``)
-     - 00:03.732
+     - 00:03.445
+     - 0.0
+   * - :ref:`sphx_glr_gallery_interactive_plot_collapse.py` (``../examples/interactive/plot_collapse.py``)
+     - 00:03.146
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_line_3.py` (``../examples/geometry/plot_line_3.py``)
-     - 00:03.215
+     - 00:03.061
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_aliasing.py` (``../examples/validation/plot_aliasing.py``)
-     - 00:02.683
+     - 00:02.536
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_unit_equivalence.py` (``../examples/validation/plot_unit_equivalence.py``)
-     - 00:02.668
+     - 00:02.484
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_ring_2.py` (``../examples/geometry/plot_ring_2.py``)
-     - 00:02.608
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_air_clad.py` (``../examples/structures/plot_air_clad.py``)
-     - 00:02.361
+     - 00:02.410
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_area.py` (``../examples/validation/plot_area.py``)
-     - 00:02.345
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_hollow.py` (``../examples/structures/plot_hollow.py``)
-     - 00:02.300
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_lattice.py` (``../examples/structures/plot_lattice.py``)
-     - 00:02.263
+     - 00:02.265
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_conservation.py` (``../examples/validation/plot_conservation.py``)
-     - 00:02.245
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_nested.py` (``../examples/structures/plot_nested.py``)
-     - 00:02.175
-     - 0.0
-   * - :ref:`sphx_glr_gallery_exchange_plot_hdf5.py` (``../examples/exchange/plot_hdf5.py``)
-     - 00:02.136
+     - 00:02.181
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_single.py` (``../examples/geometry/plot_single.py``)
-     - 00:02.129
-     - 0.0
-   * - :ref:`sphx_glr_gallery_exchange_plot_vtk.py` (``../examples/exchange/plot_vtk.py``)
-     - 00:02.114
+     - 00:02.146
      - 0.0
    * - :ref:`sphx_glr_gallery_exchange_plot_table.py` (``../examples/exchange/plot_table.py``)
-     - 00:02.106
+     - 00:02.043
      - 0.0
    * - :ref:`sphx_glr_gallery_exchange_plot_svg.py` (``../examples/exchange/plot_svg.py``)
-     - 00:02.099
-     - 0.0
-   * - :ref:`sphx_glr_gallery_exchange_plot_mat.py` (``../examples/exchange/plot_mat.py``)
-     - 00:02.083
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_bound.py` (``../examples/inverse/plot_bound.py``)
-     - 00:02.075
+     - 00:02.016
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_tiles.py` (``../examples/validation/plot_tiles.py``)
-     - 00:02.065
+     - 00:01.995
      - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_fill.py` (``../examples/inverse/plot_fill.py``)
-     - 00:02.065
-     - 0.0
-   * - :ref:`sphx_glr_gallery_exchange_plot_dxf.py` (``../examples/exchange/plot_dxf.py``)
-     - 00:02.058
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_tolerance.py` (``../examples/inverse/plot_tolerance.py``)
-     - 00:02.057
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_antiresonant.py` (``../examples/structures/plot_antiresonant.py``)
-     - 00:02.045
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extra_custom_step_index_fiber.py` (``../examples/extra/custom_step_index_fiber.py``)
-     - 00:02.040
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_targets.py` (``../examples/inverse/plot_targets.py``)
-     - 00:02.039
-     - 0.0
-   * - :ref:`sphx_glr_gallery_exchange_plot_archive.py` (``../examples/exchange/plot_archive.py``)
-     - 00:02.036
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_fusion.py` (``../examples/inverse/plot_fusion.py``)
-     - 00:02.034
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_panda.py` (``../examples/structures/plot_panda.py``)
-     - 00:02.027
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_multicore.py` (``../examples/structures/plot_multicore.py``)
-     - 00:02.024
+   * - :ref:`sphx_glr_gallery_exchange_plot_mat.py` (``../examples/exchange/plot_mat.py``)
+     - 00:01.994
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_interfaces.py` (``../examples/validation/plot_interfaces.py``)
-     - 00:02.015
+     - 00:01.993
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_material_stretch.py` (``../examples/elongation/plot_material_stretch.py``)
-     - 00:01.996
+     - 00:01.991
      - 0.0
-   * - :ref:`sphx_glr_gallery_validation_plot_rotation.py` (``../examples/validation/plot_rotation.py``)
-     - 00:01.992
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_stages.py` (``../examples/fabrication/plot_stages.py``)
+   * - :ref:`sphx_glr_gallery_inverse_plot_fill.py` (``../examples/inverse/plot_fill.py``)
      - 00:01.990
      - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_step.py` (``../examples/structures/plot_step.py``)
-     - 00:01.976
+   * - :ref:`sphx_glr_gallery_inverse_plot_bound.py` (``../examples/inverse/plot_bound.py``)
+     - 00:01.988
      - 0.0
-   * - :ref:`sphx_glr_gallery_validation_plot_waist_mesh.py` (``../examples/validation/plot_waist_mesh.py``)
-     - 00:01.968
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_volume.py` (``../examples/fabrication/plot_volume.py``)
-     - 00:01.964
+   * - :ref:`sphx_glr_gallery_exchange_plot_vtk.py` (``../examples/exchange/plot_vtk.py``)
+     - 00:01.977
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_custom_graded_index_fiber.py` (``../examples/extra/custom_graded_index_fiber.py``)
-     - 00:01.964
+     - 00:01.976
      - 0.0
-   * - :ref:`sphx_glr_gallery_transitions_plot_ellipticity.py` (``../examples/transitions/plot_ellipticity.py``)
-     - 00:01.961
+   * - :ref:`sphx_glr_gallery_exchange_plot_dxf.py` (``../examples/exchange/plot_dxf.py``)
+     - 00:01.966
      - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_brush.py` (``../examples/fabrication/plot_brush.py``)
-     - 00:01.952
+   * - :ref:`sphx_glr_gallery_elongation_plot_waist.py` (``../examples/elongation/plot_waist.py``)
+     - 00:01.954
      - 0.0
-   * - :ref:`sphx_glr_gallery_extra_plot_catalog_comparison.py` (``../examples/extra/plot_catalog_comparison.py``)
+   * - :ref:`sphx_glr_gallery_structures_plot_air_clad.py` (``../examples/structures/plot_air_clad.py``)
      - 00:01.951
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_length.py` (``../examples/elongation/plot_length.py``)
-     - 00:01.950
+     - 00:01.948
      - 0.0
-   * - :ref:`sphx_glr_gallery_elongation_plot_polynomial.py` (``../examples/elongation/plot_polynomial.py``)
-     - 00:01.949
+   * - :ref:`sphx_glr_gallery_exchange_plot_hdf5.py` (``../examples/exchange/plot_hdf5.py``)
+     - 00:01.946
      - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_constant.py` (``../examples/fabrication/plot_constant.py``)
-     - 00:01.945
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_polygon.py` (``../examples/structures/plot_polygon.py``)
-     - 00:01.940
+   * - :ref:`sphx_glr_gallery_validation_plot_rotation.py` (``../examples/validation/plot_rotation.py``)
+     - 00:01.943
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_pitch.py` (``../examples/validation/plot_pitch.py``)
-     - 00:01.938
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_registration.py` (``../examples/inverse/plot_registration.py``)
-     - 00:01.935
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_asymmetric.py` (``../examples/fabrication/plot_asymmetric.py``)
-     - 00:01.934
-     - 0.0
-   * - :ref:`sphx_glr_gallery_interactive_plot_pull.py` (``../examples/interactive/plot_pull.py``)
-     - 00:01.929
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_sequence.py` (``../examples/fabrication/plot_sequence.py``)
-     - 00:01.919
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_polished.py` (``../examples/structures/plot_polished.py``)
-     - 00:01.918
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_alpha.py` (``../examples/fabrication/plot_alpha.py``)
-     - 00:01.914
-     - 0.0
-   * - :ref:`sphx_glr_gallery_validation_plot_gradient.py` (``../examples/validation/plot_gradient.py``)
-     - 00:01.911
-     - 0.0
-   * - :ref:`sphx_glr_gallery_elongation_plot_gaussian.py` (``../examples/elongation/plot_gaussian.py``)
-     - 00:01.910
+     - 00:01.937
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_smooth_draw.py` (``../examples/elongation/plot_smooth_draw.py``)
-     - 00:01.902
+     - 00:01.935
      - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_target.py` (``../examples/fabrication/plot_target.py``)
-     - 00:01.902
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_image.py` (``../examples/inverse/plot_image.py``)
-     - 00:01.899
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_viscosity.py` (``../examples/fabrication/plot_viscosity.py``)
-     - 00:01.893
-     - 0.0
-   * - :ref:`sphx_glr_gallery_inverse_plot_precision.py` (``../examples/inverse/plot_precision.py``)
-     - 00:01.891
-     - 0.0
-   * - :ref:`sphx_glr_gallery_elongation_plot_waist.py` (``../examples/elongation/plot_waist.py``)
-     - 00:01.885
+   * - :ref:`sphx_glr_gallery_elongation_plot_gaussian.py` (``../examples/elongation/plot_gaussian.py``)
+     - 00:01.935
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_half_radius.py` (``../examples/elongation/plot_half_radius.py``)
-     - 00:01.876
+     - 00:01.932
      - 0.0
-   * - :ref:`sphx_glr_gallery_extra_plot_index_cross_section.py` (``../examples/extra/plot_index_cross_section.py``)
-     - 00:01.872
+   * - :ref:`sphx_glr_gallery_exchange_plot_archive.py` (``../examples/exchange/plot_archive.py``)
+     - 00:01.928
      - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_d_shape.py` (``../examples/structures/plot_d_shape.py``)
-     - 00:01.871
+   * - :ref:`sphx_glr_gallery_extra_custom_step_index_fiber.py` (``../examples/extra/custom_step_index_fiber.py``)
+     - 00:01.924
      - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_published.py` (``../examples/fabrication/plot_published.py``)
-     - 00:01.855
+   * - :ref:`sphx_glr_gallery_inverse_plot_fusion.py` (``../examples/inverse/plot_fusion.py``)
+     - 00:01.920
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_hollow.py` (``../examples/structures/plot_hollow.py``)
+     - 00:01.915
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extra_plot_catalog_comparison.py` (``../examples/extra/plot_catalog_comparison.py``)
+     - 00:01.911
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_step.py` (``../examples/structures/plot_step.py``)
+     - 00:01.907
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_polynomial.py` (``../examples/elongation/plot_polynomial.py``)
+     - 00:01.905
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_dispersion.py` (``../examples/validation/plot_dispersion.py``)
-     - 00:01.835
+     - 00:01.898
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extra_plot_index_cross_section.py` (``../examples/extra/plot_index_cross_section.py``)
+     - 00:01.885
+     - 0.0
+   * - :ref:`sphx_glr_gallery_transitions_plot_ellipticity.py` (``../examples/transitions/plot_ellipticity.py``)
+     - 00:01.877
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_gradient.py` (``../examples/validation/plot_gradient.py``)
+     - 00:01.877
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_waist_mesh.py` (``../examples/validation/plot_waist_mesh.py``)
+     - 00:01.876
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_plot_tolerance.py` (``../examples/inverse/plot_tolerance.py``)
+     - 00:01.866
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_plot_targets.py` (``../examples/inverse/plot_targets.py``)
+     - 00:01.845
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_plot_registration.py` (``../examples/inverse/plot_registration.py``)
+     - 00:01.839
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_plot_precision.py` (``../examples/inverse/plot_precision.py``)
+     - 00:01.826
+     - 0.0
+   * - :ref:`sphx_glr_gallery_inverse_plot_image.py` (``../examples/inverse/plot_image.py``)
+     - 00:01.821
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_lattice.py` (``../examples/structures/plot_lattice.py``)
+     - 00:01.801
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_nested.py` (``../examples/structures/plot_nested.py``)
+     - 00:01.787
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_antiresonant.py` (``../examples/structures/plot_antiresonant.py``)
+     - 00:01.741
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_multicore.py` (``../examples/structures/plot_multicore.py``)
+     - 00:01.687
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_volume.py` (``../examples/fabrication/plot_volume.py``)
+     - 00:01.685
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_polygon.py` (``../examples/structures/plot_polygon.py``)
+     - 00:01.668
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_brush.py` (``../examples/fabrication/plot_brush.py``)
+     - 00:01.649
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_viscosity.py` (``../examples/fabrication/plot_viscosity.py``)
+     - 00:01.645
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_constant.py` (``../examples/fabrication/plot_constant.py``)
+     - 00:01.642
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_sequence.py` (``../examples/fabrication/plot_sequence.py``)
+     - 00:01.638
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_target.py` (``../examples/fabrication/plot_target.py``)
+     - 00:01.635
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_panda.py` (``../examples/structures/plot_panda.py``)
+     - 00:01.633
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_published.py` (``../examples/fabrication/plot_published.py``)
+     - 00:01.631
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_asymmetric.py` (``../examples/fabrication/plot_asymmetric.py``)
+     - 00:01.608
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_polished.py` (``../examples/structures/plot_polished.py``)
+     - 00:01.600
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_d_shape.py` (``../examples/structures/plot_d_shape.py``)
+     - 00:01.592
+     - 0.0
+   * - :ref:`sphx_glr_gallery_interactive_plot_pull.py` (``../examples/interactive/plot_pull.py``)
+     - 00:01.587
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_stages.py` (``../examples/fabrication/plot_stages.py``)
+     - 00:01.584
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_alpha.py` (``../examples/fabrication/plot_alpha.py``)
+     - 00:01.552
      - 0.0
    * - :ref:`sphx_glr_gallery_geometry_plot_quickstart.py` (``../examples/geometry/plot_quickstart.py``)
-     - 00:00.471
+     - 00:00.389
      - 0.0

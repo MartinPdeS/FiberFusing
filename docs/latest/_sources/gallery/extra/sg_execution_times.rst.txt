@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:25.082** total execution time for 7 files **from gallery/extra**:
+**00:24.709** total execution time for 7 files **from gallery/extra**:
 
 .. container::
 
@@ -33,23 +33,23 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_extra_structure_shift.py` (``structure_shift.py``)
-     - 00:06.924
+     - 00:06.767
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_randomize_core.py` (``randomize_core.py``)
-     - 00:06.420
+     - 00:06.354
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_loading_fiber.py` (``loading_fiber.py``)
-     - 00:03.911
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extra_custom_step_index_fiber.py` (``custom_step_index_fiber.py``)
-     - 00:02.040
+     - 00:03.892
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_custom_graded_index_fiber.py` (``custom_graded_index_fiber.py``)
-     - 00:01.964
+     - 00:01.976
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extra_custom_step_index_fiber.py` (``custom_step_index_fiber.py``)
+     - 00:01.924
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_catalog_comparison.py` (``plot_catalog_comparison.py``)
-     - 00:01.951
+     - 00:01.911
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_index_cross_section.py` (``plot_index_cross_section.py``)
-     - 00:01.872
+     - 00:01.885
      - 0.0

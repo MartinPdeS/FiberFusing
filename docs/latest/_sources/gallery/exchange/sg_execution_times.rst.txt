@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:14.632** total execution time for 7 files **from gallery/exchange**:
+**00:13.871** total execution time for 7 files **from gallery/exchange**:
 
 .. container::
 
@@ -32,24 +32,24 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_exchange_plot_hdf5.py` (``plot_hdf5.py``)
-     - 00:02.136
-     - 0.0
-   * - :ref:`sphx_glr_gallery_exchange_plot_vtk.py` (``plot_vtk.py``)
-     - 00:02.114
-     - 0.0
    * - :ref:`sphx_glr_gallery_exchange_plot_table.py` (``plot_table.py``)
-     - 00:02.106
+     - 00:02.043
      - 0.0
    * - :ref:`sphx_glr_gallery_exchange_plot_svg.py` (``plot_svg.py``)
-     - 00:02.099
+     - 00:02.016
      - 0.0
    * - :ref:`sphx_glr_gallery_exchange_plot_mat.py` (``plot_mat.py``)
-     - 00:02.083
+     - 00:01.994
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_vtk.py` (``plot_vtk.py``)
+     - 00:01.977
      - 0.0
    * - :ref:`sphx_glr_gallery_exchange_plot_dxf.py` (``plot_dxf.py``)
-     - 00:02.058
+     - 00:01.966
+     - 0.0
+   * - :ref:`sphx_glr_gallery_exchange_plot_hdf5.py` (``plot_hdf5.py``)
+     - 00:01.946
      - 0.0
    * - :ref:`sphx_glr_gallery_exchange_plot_archive.py` (``plot_archive.py``)
-     - 00:02.036
+     - 00:01.928
      - 0.0

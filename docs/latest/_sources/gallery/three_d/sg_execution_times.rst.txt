@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:20.046** total execution time for 3 files **from gallery/three_d**:
+**00:18.685** total execution time for 3 files **from gallery/three_d**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_three_d_plot_seven_cores.py` (``plot_seven_cores.py``)
-     - 00:06.942
+     - 00:06.496
      - 0.0
    * - :ref:`sphx_glr_gallery_three_d_plot_capillary.py` (``plot_capillary.py``)
-     - 00:06.784
+     - 00:06.287
      - 0.0
    * - :ref:`sphx_glr_gallery_three_d_plot_twisted_pair.py` (``plot_twisted_pair.py``)
-     - 00:06.320
+     - 00:05.902
      - 0.0

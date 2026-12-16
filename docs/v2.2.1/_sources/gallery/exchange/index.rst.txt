@@ -1,0 +1,156 @@
+:orphan:
+
+Geometry and field exchange
+===========================
+
+Inspect the file contents and axis conventions. Each script writes into a temporary directory so the gallery leaves no output files behind.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Verify the scalar permittivity convention after a compressed NumPy round trip. No pickled Python objects are needed.">
+
+.. only:: html
+
+  .. image:: /gallery/exchange/images/thumb/sphx_glr_plot_archive_thumb.png
+    :alt:
+
+  :doc:`/gallery/exchange/plot_archive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reconstruct index from saved fractions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Closed polylines preserve cladding and core outlines on numbered layers. The DXF insertion unit is millimeters.">
+
+.. only:: html
+
+  .. image:: /gallery/exchange/images/thumb/sphx_glr_plot_dxf_thumb.png
+    :alt:
+
+  :doc:`/gallery/exchange/plot_dxf`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check DXF layer separation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Read a small window without loading every region fraction. Rows correspond to increasing y.">
+
+.. only:: html
+
+  .. image:: /gallery/exchange/images/thumb/sphx_glr_plot_hdf5_thumb.png
+    :alt:
+
+  :doc:`/gallery/exchange/plot_hdf5`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read a window of an HDF5 mesh</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Check coordinates and transpose convention before importing the MATLAB arrays into an optical solver.">
+
+.. only:: html
+
+  .. image:: /gallery/exchange/images/thumb/sphx_glr_plot_mat_thumb.png
+    :alt:
+
+  :doc:`/gallery/exchange/plot_mat`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Prepare an x-first optical index dataset</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Export a drawing with one compound path per material. The view box accounts for the opposite vertical direction used by SVG.">
+
+.. only:: html
+
+  .. image:: /gallery/exchange/images/thumb/sphx_glr_plot_svg_thumb.png
+    :alt:
+
+  :doc:`/gallery/exchange/plot_svg`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect SVG paths and physical units</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Each row contains two coordinates in meters followed by dimensionless index. Check three consecutive rows for the fast coordinate.">
+
+.. only:: html
+
+  .. image:: /gallery/exchange/images/thumb/sphx_glr_plot_table_thumb.png
+    :alt:
+
+  :doc:`/gallery/exchange/plot_table`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Write a COMSOL interpolation table</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The planar export uses one z plane at zero and stores both refractive index and dominant material ID.">
+
+.. only:: html
+
+  .. image:: /gallery/exchange/images/thumb/sphx_glr_plot_vtk_thumb.png
+    :alt:
+
+  :doc:`/gallery/exchange/plot_vtk`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check a rectilinear VTK grid</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/exchange/plot_archive
+   /gallery/exchange/plot_dxf
+   /gallery/exchange/plot_hdf5
+   /gallery/exchange/plot_mat
+   /gallery/exchange/plot_svg
+   /gallery/exchange/plot_table
+   /gallery/exchange/plot_vtk
+

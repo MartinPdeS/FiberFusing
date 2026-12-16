@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Reconstruct a published diameter change &#8212; FiberFusing 2.2.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="../../_static/icon.png?v=adfc6807" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=ce2febc1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=192a11e6"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/fabrication/plot_published';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="icon" href="../../_static/favicon-seven.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Combine two heating stages" href="plot_sequence.html" />
+    <link rel="prev" title="Pull with a constant hot zone" href="plot_constant.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="FiberFusing"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="FiberFusing"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/FiberFusing" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/FiberFusing/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/FiberFusing" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/FiberFusing" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/FiberFusing/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/FiberFusing" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="../../examples.html">Examples</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../interactive/index.html">Interactive devices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_collapse.html">Animate closure of an air channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_compare.html">Compare two tapers at equal scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_dashboard.html">Move a plane through a twisted pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_pull.html">Watch a pull in physical time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_return.html">Trace a mirrored return in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_volumes.html">Color core surfaces by bulk index</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Fabrication and pulling</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_alpha.html">Change the hot-zone growth rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_asymmetric.html">Join dissimilar shoulders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_brush.html">Trace an idealized brushing trajectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_constant.html">Pull with a constant hot zone</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Reconstruct a published diameter change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_sequence.html">Combine two heating stages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_stages.html">Split stage travel asymmetrically</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_target.html">Solve for a prescribed waist diameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_viscosity.html">Evaluate a calibrated Arrhenius relation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_volume.html">Recover the initial heated length</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structures/index.html">Microstructured fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_air_clad.html">Inspect bridges in an air-clad fiber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_antiresonant.html">Build a six-tube hollow guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_d_shape.html">Clip a jacket to a D shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_hollow.html">Map a hollow central defect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_lantern.html">Design a seven-port lantern transition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_lattice.html">Cut a triangular air-hole lattice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_multicore.html">Pack four cores into a common jacket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_nested.html">Nest capillaries inside the jacket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_panda.html">Place stress rods in a PANDA layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_polished.html">Set the residual glass above a core</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_polygon.html">Import an asymmetric polygon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_step.html">Define a fiber using physical diameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../inverse/index.html">Inverse design and metrology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_bound.html">Recognize an infeasible target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_fill.html">Tune the fraction of a bounding rectangle occupied by glass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_fusion.html">Recover a hidden fusion degree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_image.html">Recover cores from a transverse image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_precision.html">Propagate measurement uncertainty into ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_registration.html">Measure residuals against a nominal design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_targets.html">Fit three dimensions simultaneously</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_tolerance.html">Estimate yield for a pitch specification</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../exchange/index.html">Geometry and field exchange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_archive.html">Reconstruct index from saved fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_dxf.html">Check DXF layer separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_hdf5.html">Read a window of an HDF5 mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_mat.html">Prepare an x-first optical index dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_svg.html">Inspect SVG paths and physical units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_table.html">Write a COMSOL interpolation table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_vtk.html">Check a rectilinear VTK grid</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../three_d/index.html">Interactive 3D tapers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_capillary.html">Look inside a narrowing capillary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_seven_cores.html">Follow seven cores through a full turn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_twisted_pair.html">Rotate a twisted two-core taper in 3D</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../elongation/index.html">Longitudinal elongation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_gaussian.html">Locate peak contraction of a Gaussian shoulder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_half_radius.html">Find the half-radius station</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_laws.html">Compare linear and exponential elongation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_length.html">Stretch the transition over a longer distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_material_stretch.html">Estimate the original length of glass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_polynomial.html">Compare cubic and quintic slopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_smooth_draw.html">Round the ends of a transition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_waist.html">Join a contraction, straight waist and return</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../transitions/index.html">Changing cross-sections</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_bore_closure.html">Close a bore at constant glass area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_ellipticity.html">Deform a core while preserving its area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_scales.html">Control the core size and pitch separately</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Measurements and validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_aliasing.html">Detect an unresolved annular wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_area.html">Check glass area along the draw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_conservation.html">Track dopant coverage under smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_dispersion.html">Reuse material coverage across wavelengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_gradient.html">Measure convergence of a numerical derivative</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_interfaces.html">Check the scalar dielectric mixing rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_pitch.html">Measure actual separation as fusion changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_rotation.html">Check rigid rotation of center coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_tiles.html">Stream a rectangular field in parallel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_unit_equivalence.html">Check unit-bearing inputs against SI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../geometry/index.html">Fiber arrangements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_bundle.html">Sample a heterogeneous taper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_interactive.html">Explore fusion and twist in three dimensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_3.html">3x3 Line - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_4.html">4x4 Line - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_5.html">5x5 Line - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_10.html">Model a 10-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_2.html">2x2 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_3.html">Model a 3-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_5.html">5x5 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_sampling.html">How much glass fits in one cell?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_single.html">1x1 Geometry Visualization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Materials and mesh analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extra/custom_graded_index_fiber.html">Inspect a graded-index fiber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/loading_fiber.html">Loading and plotting a single fiber structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/randomize_core.html">Effect of core randomization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/structure_shift.html">Effect of translation</a></li>
+</ul>
+</details></li>
+</ul></div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Fabrication and pulling</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Reconstruct a published diameter change</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-gallery-fabrication-plot-published-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="reconstruct-a-published-diameter-change">
+<span id="sphx-glr-gallery-fabrication-plot-published-py"></span><h1>Reconstruct a published diameter change<a class="headerlink" href="#reconstruct-a-published-diameter-change" title="Link to this heading">#</a></h1>
+<p>Figure 9 of the experimental study linked below shows a reduction from 125 to 58 µm. Use the 2 mm effective hot zone from Figure 10 as a separate illustrative input. This reconstructs the endpoints and does not independently validate the pull distance.</p>
+<p><a class="reference external" href="https://doi.org/10.1140/epjti/s40485-020-00062-3">Read the measurements</a>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly</span><span class="nn">.</span><span class="nn">graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pull</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/design.html#FiberFusing.draw.Pull" title="FiberFusing.Pull"><span class="n">draw</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-method reference internal" href="../../code/design.html#FiberFusing.draw.Pull.for_waist" title="FiberFusing.Pull.for_waist"><span class="n">Pull</span><span class="o">.</span><span class="n">for_waist</span></a><span class="p">(</span><span class="n">heating_length</span><span class="o">=</span><span class="mf">2e-3</span><span class="p">,</span> <span class="n">waist_ratio</span><span class="o">=</span><span class="mi">58</span><span class="o">/</span><span class="mi">125</span><span class="p">)</span><span class="w">
+</span><span class="n">path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-method reference internal" href="../../code/design.html#FiberFusing.draw.Pull.trajectory" title="FiberFusing.Pull.trajectory"><span class="n">draw</span><span class="o">.</span><span class="n">trajectory</span></a><span class="p">(</span><span class="n">speed</span><span class="o">=</span><span class="mf">20e-6</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Predicted extension </span><span class="si">{</span><a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/design.html#FiberFusing.draw.Pull" title="FiberFusing.Pull"><span class="n">draw</span></a><span class="o">.</span><span class="n">stretching_length</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mm</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Predicted extension 3.071 mm
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">path</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">125</span><span class="o">*</span><span class="n">path</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">ratio</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Constant zone</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">path</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="p">]</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="mi">125</span><span class="p">,</span><span class="mi">58</span><span class="p">]</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">markers</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Specified diameters</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">plotly_white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Model time (s)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Diameter (µm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div style="height:100%; width:100%;">                            <div id="ed7ec2d2-5ab2-420c-a482-65f3927c4656" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ed7ec2d2-5ab2-420c-a482-65f3927c4656")) {                    Plotly.newPlot(                        "ed7ec2d2-5ab2-420c-a482-65f3927c4656",                        [{"name":"Constant zone","x":{"dtype":"f8","bdata":"AAAAAAAAAAChsOVNUajTP6Gw5U1RqOM\u002f8YjY9Hl87T+hsOVNUajzP8kcX6Flkvg\u002f8YjY9Hl8\u002fT+N+igkRzMBQKGw5U1RqANAtWaid1sdBkDJHF+hZZIIQN7SG8tvBwtA8YjY9Hl8DUAGP5UehPEPQI36KCRHMxFAl1UHOcxtEkChsOVNUagTQKsLxGLW4hRAtWaid1sdFkC\u002fwYCM4FcXQMkcX6FlkhhA03c9turMGUDe0hvLbwcbQOgt+t\u002f0QRxA8YjY9Hl8HUD747YJ\u002f7YeQAY\u002flR6E8R9AB825mQSWIECN+igkRzMhQBIomK6J0CFAl1UHOcxtIkAcg3bDDgsjQKGw5U1RqCNAJt5U2JNFJECrC8Ri1uIkQDA5M+0YgCVAtWaid1sdJkA6lBECnromQL\u002fBgIzgVydARO\u002fvFiP1J0DJHF+hZZIoQE5KziuoLylA03c9turMKUBYpaxALWoqQN7SG8tvBytAYwCLVbKkK0DoLfrf9EEsQGxbaWo33yxA8YjY9Hl8LUB2tkd\u002fvBkuQPvjtgn\u002fti5AgREmlEFUL0AGP5UehPEvQEY2glRjRzBAB825mQSWMEDKY\u002fHepeQwQI36KCRHMzFAT5FgaeiBMUASKJiuidAxQNW+z\u002fMqHzJAl1UHOcxtMkBZ7D5+bbwyQByDdsMOCzNA3hmuCLBZM0ChsOVNUagzQGRHHZPy9jNAJt5U2JNFNEDpdIwdNZQ0QKsLxGLW4jRAbaL7p3cxNUAwOTPtGIA1QPLPajK6zjVAtWaid1sdNkB4\u002fdm8\u002fGs2QDqUEQKeujZA\u002fCpJRz8JN0C\u002fwYCM4Fc3QIFYuNGBpjdARO\u002fvFiP1N0AHhidcxEM4QMkcX6FlkjhAjLOW5gbhOEBOSs4rqC85QBHhBXFJfjlA03c9turMOUCWDnX7ixs6QFilrEAtajpAGjzkhc64OkDe0hvLbwc7QJ9pUxARVjtAYwCLVbKkO0All8KaU\u002fM7QOgt+t\u002f0QTxAqsQxJZaQPEBsW2lqN988QC\u002fyoK\u002fYLT1A8YjY9Hl8PUC0HxA6G8s9QHa2R3+8GT5AOk1\u002fxF1oPkD747YJ\u002f7Y+QL167k6gBT9AgREmlEFUP0BDqF3Z4qI\u002fQAY\u002flR6E8T9A5GrmsRIgQEBGNoJUY0dAQKcBHvezbkBAB825mQSWQEBpmFU8Vb1AQMpj8d6l5EBALC+NgfYLQUCN+igkRzNBQO7FxMaXWkFAT5FgaeiBQUCwXPwLOalBQBIomK6J0EFAc\u002fMzUdr3QUDVvs\u002fzKh9CQDWKa5Z7RkJAl1UHOcxtQkD4IKPbHJVCQFnsPn5tvEJAu7faIL7jQkAcg3bDDgtDQH1OEmZfMkNA3hmuCLBZQ0BA5UmrAIFDQKGw5U1RqENAAnyB8KHPQ0BkRx2T8vZDQMQSuTVDHkRAJt5U2JNFRECHqfB65GxEQOl0jB01lERASkAowIW7RECrC8Ri1uJEQAzXXwUnCkVAbaL7p3cxRUDPbZdKyFhFQDA5M+0YgEVAkgTPj2mnRUDyz2oyus5FQFObBtUK9kVAtWaid1sdRkAWMj4arERGQHj92bz8a0ZA2ch1X02TRkA6lBECnrpGQJtfraTu4UZA\u002fCpJRz8JR0Be9uTpjzBHQL\u002fBgIzgV0dAIY0cLzF\u002fR0CBWLjRgaZHQOMjVHTSzUdARO\u002fvFiP1R0Cluou5cxxIQAeGJ1zEQ0hAaFHD\u002fhRrSEDJHF+hZZJIQCvo+kO2uUhAjLOW5gbhSEDtfjKJVwhJQE5KziuoL0lArxVqzvhWSUAR4QVxSX5JQHKsoROapUlA03c9turMSUA0Q9lYO\u002fRJQJYOdfuLG0pA99kQntxCSkBYpaxALWpKQLlwSON9kUpAGjzkhc64SkB9B4AoH+BKQN7SG8tvB0tAPp63bcAuS0CfaVMQEVZLQAA177JhfUtAYwCLVbKkS0DEyyb4AsxLQCWXwppT80tAhmJePaQaTEDoLfrf9EFMQEn5lYJFaUxAqsQxJZaQTEALkM3H5rdMQGxbaWo330xAziYFDYgGTUAv8qCv2C1NQJC9PFIpVU1A8YjY9Hl8TUBSVHSXyqNNQLQfEDoby01AFeur3GvyTUB2tkd\u002fvBlOQNeB4yENQU5AOk1\u002fxF1oTkCaGBtnro9OQPvjtgn\u002ftk5AXK9SrE\u002feTkC9eu5OoAVPQCBGivHwLE9AgREmlEFUT0Di3ME2kntPQEOoXdniok9Ao3P5ezPKT0AGP5UehPFPQDOFmGBqDFBA5GrmsRIgUECUUDQDuzNQQEY2glRjR1BA9hvQpQtbUECnAR73s25QQFfna0hcglBAB825mQSWUEC5sgfrrKlQQGmYVTxVvVBAGn6jjf3QUEDKY\u002fHepeRQQHtJPzBO+FBALC+NgfYLUUDcFNvSnh9RQI36KCRHM1FAPeB2de9GUUDuxcTGl1pRQJ+rEhhAblFAT5FgaeiBUUAAd666kJVRQLBc\u002fAs5qVFAYUJKXeG8UUASKJiuidBRQMIN5v8x5FFAc\u002fMzUdr3UUAj2YGiggtSQNW+z\u002fMqH1JAhaQdRdMyUkA1imuWe0ZSQOZvuecjWlJAl1UHOcxtUkBIO1WKdIFSQPggo9sclVJAqQbxLMWoUkBZ7D5+bbxSQArSjM8V0FJAu7faIL7jUkBrnShyZvdSQByDdsMOC1NAzGjEFLceU0B9ThJmXzJTQC40YLcHRlNA3hmuCLBZU0CP\u002f\u002ftZWG1TQEDlSasAgVNA8MqX\u002fKiUU0ChsOVNUahTQFGWM5\u002f5u1NAAnyB8KHPU0CzYc9BSuNTQGRHHZPy9lNAFC1r5JoKVEDEErk1Qx5UQHb4BofrMVRAJt5U2JNFVEDXw6IpPFlUQIep8HrkbFRAOI8+zIyAVEDpdIwdNZRUQJla2m7dp1RASkAowIW7VED6JXYRLs9UQKsLxGLW4lRAXPERtH72VEAM118FJwpVQL28rVbPHVVAbaL7p3cxVUAeiEn5H0VVQM9tl0rIWFVAf1Plm3BsVUAwOTPtGIBVQOAegT7Bk1VAkgTPj2mnVUBC6hzhEbtVQPLPajK6zlVAo7W4g2LiVUBTmwbVCvZVQAWBVCazCVZAtWaid1sdVkBmTPDIAzFWQBYyPhqsRFZAxxeMa1RYVkB4\u002fdm8\u002fGtWQCjjJw6lf1ZA2ch1X02TVkCJrsOw9aZWQDqUEQKeulZA63lfU0bOVkCbX62k7uFWQExF+\u002fWW9VZA\u002fCpJRz8JV0CtEJeY5xxXQF725OmPMFdADtwyOzhEV0C\u002fwYCM4FdXQHCnzt2Ia1dAIY0cLzF\u002fV0DRcmqA2ZJXQIFYuNGBpldAMj4GIyq6V0DjI1R00s1XQJQJosV64VdARO\u002fvFiP1V0D11D1oywhYQKW6i7lzHFhAVqDZChwwWEAHhidcxENYQLdrda1sV1hAaFHD\u002fhRrWEAYNxFQvX5YQMkcX6FlklhAeQKt8g2mWEAr6PpDtrlYQNvNSJVezVhAjLOW5gbhWEA8meQ3r\u002fRYQO1+MolXCFlAnWSA2v8bWUBOSs4rqC9ZQP4vHH1QQ1lArxVqzvhWWUBh+7cfoWpZQBHhBXFJfllAwsZTwvGRWUByrKETmqVZQCOS72RCuVlA03c9turMWUCDXYsHk+BZQDRD2Vg79FlA5CgnquMHWkCWDnX7ixtaQEf0wkw0L1pA99kQntxCWkCov17vhFZaQFilrEAtalpACYv6kdV9WkC5cEjjfZFaQGpWljQmpVpAGjzkhc64WkDLITLXdsxaQH0HgCgf4FpALe3NecfzWkDe0hvLbwdbQI64aRwYG1tAPp63bcAuW0DvgwW\u002faEJbQJ9pUxARVltAUE+hYblpW0AANe+yYX1bQLIaPQQKkVtAYwCLVbKkW0AT5timWrhbQMTLJvgCzFtAdLF0SavfW0All8KaU\u002fNbQNV8EOz7BlxAhmJePaQaXEA2SKyOTC5cQOgt+t\u002f0QVxAmBNIMZ1VXEBJ+ZWCRWlcQPne49PtfFxAqsQxJZaQXEBaqn92PqRcQAuQzcfmt1xAu3UbGY\u002fLXEBsW2lqN99cQBxBt7vf8lxAziYFDYgGXUB\u002fDFNeMBpdQC\u002fyoK\u002fYLV1A4NfuAIFBXUCQvTxSKVVdQECjiqPRaF1A8YjY9Hl8XUChbiZGIpBdQFJUdJfKo11ABDrC6HK3XUC0HxA6G8tdQGUFXovD3l1AFeur3GvyXUDG0PktFAZeQHa2R3+8GV5AJ5yV0GQtXkDXgeMhDUFeQIhnMXO1VF5AOk1\u002fxF1oXkDqMs0VBnxeQJoYG2euj15AS\u002f5ouFajXkD747YJ\u002f7ZeQKzJBFunyl5AXK9SrE\u002feXkANlaD99\u002fFeQL167k6gBV9Ab2A8oEgZX0AgRorx8CxfQNAr2EKZQF9AgREmlEFUX0Ax93Pl6WdfQOLcwTaSe19AksIPiDqPX0BDqF3Z4qJfQPONqyqLtl9Ao3P5ezPKX0BVWUfN291fQAY\u002flR6E8V9AW5LxN5YCYEAzhZhgagxgQAx4P4k+FmBA5GrmsRIgYEC8XY3a5ilgQJRQNAO7M2BAbUPbK489YEBGNoJUY0dgQB4pKX03UWBA9hvQpQtbYEDODnfO32RgQKcBHvezbmBAf\u002fTEH4h4YEBX52tIXIJgQC\u002faEnEwjGBAB825mQSWYEDgv2DC2J9gQLmyB+usqWBAkaWuE4GzYEBpmFU8Vb1gQEGL\u002fGQpx2BAGn6jjf3QYEDycEq20dpgQMpj8d6l5GBAolaYB3ruYEB7ST8wTvhgQFQ85lgiAmFALC+NgfYLYUAEIjSqyhVhQNwU29KeH2FAtAeC+3IpYUCN+igkRzNhQGXtz0wbPWFAPeB2de9GYUAV0x2ew1BhQO7FxMaXWmFAx7hr72tkYUCfqxIYQG5hQHeeuUAUeGFAT5FgaeiBYUAohAeSvIthQAB3rrqQlWFA2GlV42SfYUCwXPwLOalhQIlPozQNs2FAYUJKXeG8YUA6NfGFtcZhQBIomK6J0GFA6ho\u002f113aYUDCDeb\u002fMeRhQJsAjSgG7mFAc\u002fMzUdr3YUBL5tp5rgFiQCPZgaKCC2JA\u002fMsoy1YVYkDVvs\u002fzKh9iQK2xdhz\u002fKGJAhaQdRdMyYkBdl8RtpzxiQDWKa5Z7RmJADn0Sv09QYkDmb7nnI1piQL5iYBD4Y2JAl1UHOcxtYkBvSK5hoHdiQEg7VYp0gWJAIC78skiLYkD4IKPbHJViQNATSgTxnmJAqQbxLMWoYkCB+ZdVmbJiQFnsPn5tvGJAMt\u002flpkHGYkAK0ozPFdBiQOLEM\u002fjp2WJAu7faIL7jYkCTqoFJku1iQGudKHJm92JAQ5DPmjoBY0Acg3bDDgtjQPR1HeziFGNAzGjEFLceY0ClW2s9iyhjQH1OEmZfMmNA"},"y":{"dtype":"f8","bdata":"AAAAAABAX0DlsiI3uTNfQMJx6EB3J19APzZsGzobX0CVuMnEAQ9fQDZvHTvOAl9Ajo6EfJ\u002f2XkCwCB2HdepeQBKNBVlQ3l5APIhd8C\u002fSXkCDI0VLFMZeQL5E3Wf9uV5A941HROutXkApXabe3aFeQPDLHDXVlV5AQq\u002fORdGJXkAll+AO0n1eQGXOd47XcV5AS1q6wuFlXkBT+s6p8FleQOUn3UEETl5ACRYNiRxCXkAhsYd9OTZeQJ2edh1bKl5AtzwEZ4EeXkAkoltYrBJeQNCdqO\u002fbBl5Al7YXKxD7XUD2KtYISe9dQM3wEYeG411AC7X5o8jXXUBx27xdD8xdQEN+i7JawF1AA26WoKq0XUAqMQ8m\u002f6hdQOADKEFYnV1AstcT8LWRXUBPUwYxGIZdQD\u002fSMwJ\u002fel1Am2TRYepuXUDHzhROWmNdQCyJNMXOV11A7b9nxUdMXUCpUuZMxUBdQC3U6FlHNV1ALIqo6s0pXUADbV\u002f9WB5dQGknSJDoEl1ALBaeoXwHXUDsR50vFfxcQNN8gjiy8FxAVSaLulPlXEDhZvWz+dlcQKURACOkzlxAQarqBVPDXECFZPVaBrhcQC0kYSC+rFxAm3xvVHqhXECPsGL1OpZcQOexfQEAi1xAVyEEd8l\u002fXEAjTjpUl3RcQOI1ZZdpaVxALoTKPkBeXEBokrBIG1NcQHNnXrP6R1xAbLcbfd48XEBq4zCkxjFcQDj55iazJlxAELOHA6QbXEBYd104mRBcQGRYs8OSBVxAKBTVo5D6W0D8Ew\u002fXku9bQFhsrluZ5FtAjtwAMKTZW0CIzlRSs85bQIlW+cDGw1tA3zI+et64W0Cxy3N8+q1bQKwy68Uao1tAyiL2VD+YW0AMAOcnaI1bQDrXED2VgltAnl3HksZ3W0DC8F4n\u002fGxbQDCWLPk1YltAL\u002fuFBnRXW0CBdMFNtkxbQB\u002f+Nc38QVtA\u002fjo7g0c3W0DDdClulixbQIybWYzpIVtAqEUl3EAXW0BYr+ZbnAxbQI66+An8AVtAqu625F\u002f3WkA9eH3qx+xaQMIoqRk04lpAZHaXcKTXWkC4e6btGM1aQH\u002f3NI+RwlpAZUyiUw64WkDBgE45j61aQFI+mj4Uo1pAB9LmYZ2YWkCxK5ahKo5aQNHdCvy7g1pATh2ob1F5WkA9wdH66m5aQJpC7JuIZFpAD7xcUSpaWkCx6YgZ0E9aQL0o1\u002fJ5RVpAY3eu2yc7WkB6dHbS2TBaQE1fl9WPJlpAVBd640kcWkD2G4j6BxJaQE6MKxnKB1pA6CbPPZD9WUCHSd5mWvNZQN\u002fwxJIo6VlAXrjvv\u002freWUDt2cvs0NRZQKstxxeryllAtylQP4nAWUDu4dVha7ZZQKoHyH1RrFlAjOmWkTuiWUA3c7ObKZhZQBctj5objllAHzycjBGEWUCSYU1wC3pZQLr6FUQJcFlAvABqBgtmWUBLCL61EFxZQHFBh1AaUllAVXc71SdIWUD3D1FCOT5ZQPsLP5ZONFlAZwZ9z2cqWUBmNIPshCBZQBFlyuulFllAKgHMy8oMWUDoCgKL8wJZQLUd5ycg+VhA9m32oFDvWEDMyKv0hOVYQNeTgyG921hA\u002fsz6JfnRWEAvCo8AOchYQCl5vq98vlhAOd8HMsS0WEAEmeqFD6tYQEia5qleoVhApm18nLGXWEBfNC1cCI5YQB+meudihFhAvxDnPMF6WEANWPVaI3FYQIv1KECJZ1hAO\u002fgF6\u002fJdWEBiBBFaYFRYQEhTz4vRSlhACbPGfkZBWEBPhn0xvzdYQBzEeqI7LlhAlPdF0LskWEC8P2e5PxtYQENPZ1zHEVhASWzPt1IIWEAhcCnK4f5XQB\u002fH\u002f5F09VdAVHDdDQvsV0Bc\u002fU08peJXQCWS3RtD2VdArOQYq+TPV0DRPI3oicZXQBF0yNIyvVdAV\u002fVYaN+zV0C9vM2nj6pXQFVXto9DoVdA7+KiHvuXV0DgDSRTto5XQMwWyyt1hVdAaswppzd8V0BLjdLD\u002fXJXQKdHWIDHaVdAHnlO25RgV0CDLknTZVdXQKMD3WY6TldADSOflBJFV0DZRSVb7jtXQHSzBbnNMldAYkHXrLApV0AIUzE1lyBXQHnZq1CBF1dAOVPf\u002fW4OV0AIzGQ7YAVXQKfc1QdV\u002fFZAparMYU3zVkAo6ONHSepWQLLTtrhI4VZA6jfhskvYVkBqa\u002f80Us9WQIBQrj1cxlZAAVWLy2m9VkAJcjTderRWQMsrSHGPq1ZAU5FlhqeiVkBZPCwbw5lWQARRPC7ikFZAs302vgSIVkDN+rvJKn9WQIGKbk9UdlZAmXjwTYFtVkBBmuTDsWRWQNBN7q\u002flW1ZAkXqxEB1TVkCPkNLkV0pWQGCI9iqWQVZA7+LC4dc4VkBFqd0HHTBWQFRs7ZtlJ1ZAwESZnLEeVkCx0ogIARZWQJQ9ZN5TDVZA7TPUHKoEVkAc64HCA\u002fxVQC4fF85g81VApBI+PsHqVUBAjqERJeJVQNDg7EaM2VVA+d7L3PbQVUAD4+rRZMhVQKHM9iTWv1VAwwCd1Eq3VUBeaYvfwq5VQDh1cEQ+plVAsBf7Ab2dVUCVyNoWP5VVQOSDv4HEjFVAnMlZQU2EVUCOnVpU2XtVQB6Hc7loc1VAGZFWb\u002ftqVUB8SbZ0kWJVQETBRcgqWlVAN4y4aMdRVUCzwMJUZ0lVQHz3GIsKQVVAhEtwCrE4VUC+WX7RWjBVQORA+d4HKFVAS6GXMbgfVUCsnBDIaxdVQPDVG6EiD1VAAXFxu9wGVUCWEsoVmv5UQP\u002ff3q5a9lRA835phR7uVEBhFSSY5eVUQDZJyeWv3VRAMkAUbX3VVEC0n8AsTs1UQIaMiiMixVRAqaouUPm8VEArHWqx07RUQO2F+kWxrFRAdgWeDJKkVEC9OhMEdpxUQP1CGStdlFRAfLlvgEeMVEBjt9YCNYRUQILTDrElfFRAKCLZiRl0VEDqNPeLEGxUQHkaK7YKZFRAal43BwhcVEALCd99CFRUQCyf5RgMTFRA9CEP1xJEVECrDiC3HDxUQI9e3bcpNFRAnIYM2DksVEBid3MWTSRUQNCc2HFjHFRACN4C6XwUVEAonbl6mQxUQCG3xCW5BFRAgYPs6Nv8U0BI1PnCAfVTQLL1tbIq7VNAC67qtlblU0B\u002fPWLOhd1TQOdd5\u002fe31VNAoEJFMu3NU0BRmEd8JcZTQMWEutRgvlNAt6ZqOp+2U0CgFSWs4K5TQI1htyglp1NA7pLvrmyfU0BkKpw9t5dTQJQgjNMEkFNA9+WOb1WIU0CtYnQQqYBTQEz2DLX\u002feFNArXcpXFlxU0DLNJsEtmlTQILyM60VYlNAbOzFVHhaU0Cy1CP63VJTQNfTIJxGS1NAkIiQObJDU0CRB0fRIDxTQGLbGGKSNFNALwTb6gYtU0Cc92JqfiVTQJGght\u002f4HVNAEV8cSXYWU0ANCPul9g5TQDPl+fR5B1NAwbTwNAAAU0BWqbdkifhSQMdpJ4MV8VJA8BAZj6TpUkCGLWaHNuJSQOnB6GrL2lJA+EN7OGPTUkDlnPju\u002fctSQAApPI2bxFJAmLchEjy9UkC8ioV837VSQCBXRMuFrlJA4UM7\u002fS6nUkBf6kcR259SQBNWSAaKmFJAXAQb2zuRUkBT5J6O8IlSQKRWsx+oglJAWy04jWJ7UkC5qw3WH3RSQAyGFPnfbFJAfeEt9aJlUkDmUzvJaF5SQKLjHnQxV1JAbAe79PxPUkAkpvJJy0hSQK4WqXKcQVJAwB\u002fCbXA6UkC59yE6RzNSQHVErdYgLFJAHhtJQv0kUkAHANt73B1SQHbmSIK+FlJAhTB5VKMPUkDrrlLxighSQNmgvFd1AVJAybOehmL6UUBVA+F8UvNRQAsZbDlF7FFAROwouzrlUUD24QABM95RQIvM3Qku11FAtOup1CvQUUBA7E9gLMlRQO\u002fnuqsvwlFATGXWtTW7UUB4V459PrRRQA8ezwFKrVFA7oSFQVimUUARxJ47aZ9RQGd\u002fCO98mFFApcawWpORUUAiFYZ9rIpRQKRRd1bIg1FAPM5z5OZ8UUAbSGsmCHZRQGbnTRssb1FADj8MwlJoUUCjTJcZfGFRQC944CCoWlFAB5TZ1tZTUUCl3HQ6CE1RQHv4pEo8RlFAz\u002fdcBnM\u002fUUCKVJBsrDhRQBTyMnzoMVFAKB05NCcrUUCsi5eTaCRRQIdcQ5msHVFAdhcyRPMWUUDqrFmTPBBRQNF1sIWICVFAfjMtGtcCUUBxD8dPKPxQQDmbdSV89VBAQ9AwmtLuUEC4D\u002fGsK+hQQFAir1yH4VBAKDhkqOXaUECf6AmPRtRQQCkymg+qzVBAKHoPKRDHUEDDjGTaeMBQQL6clCLkuVBAUUObAFKzUEABgHRzwqxQQHe4HHo1plBAWLiQE6ufUEAdsc0+I5lQQOs50fqdklBAbE+ZRhuMUECjUyQhm4VQQMsNcYkdf1BAK6p+fqJ4UEDsuUz\u002fKXJQQPYy2wq0a1BAyW8qoEBlUEBPLzu+z15QQLuUDmRhWFBAXyemkPVRUECE0gNDjEtQQEflKXolRVBAahIbNcE+UEA1cNpyXzhQQEZ4azIAMlBAdwfScqMrUECpXRIzSSVQQKYdMXLxHlBA9kwzL5wYUEC8Ux5pSRJQQIr89x75C1BAPnTGT6sFUEC9kyD1v\u002f5PQNPcuDwu8k9AdGlkdKHlT0CyojKaGdlPQLm0M6yWzE9AfI54qBjAT0Bp4RKNn7NPQB4hFVgrp09AIIOSB7yaT0CM\u002fp6ZUY5PQMVLTwzsgU9ALuS4XYt1T0DnAfKLL2lPQGufEZXYXE9AW3cvd4ZQT0AmBGQwOURPQMB\u002fyL7wN09AV+N2IK0rT0AL54lTbh9PQJwBHVY0E09AKWhMJv8GT0DZDTXCzvpOQJuj9Cej7k5A2JepVXziTkAlFnNJWtZOQP4GcQE9yk5AeA\u002fEeyS+TkD6kI22ELJOQO+o768Bpk5AgjANZveZTkBLvAnX8Y1OQBGcCQHxgU5Ad9ox4vR1TkC4PKh4\u002fWlOQFpCk8IKXk5A5yQavhxSTkCo12RpM0ZOQFAHnMJOOk5AwRnpx24uTkC7LXZ3kyJOQJQabs+8Fk5A8W\u002f8zeoKTkCAdU1xHf9NQKwqjrdU801AUkbsnpDnTUCHNpYl0dtNQDsgu0kW0E1AAt+KCWDETUDGBDZjrrhNQH3Z7VQBrU1A51rk3FihTUBCPEz5tJVNQAfmWKgVik1AnHU+6Hp+TUAYvTG35HJNQO1CaBNTZ01AsUEY+8VbTUDKp3hsPVBNQDEXwWW5RE1AJOUp5Tk5TUDlGezovi1NQHFwQW9IIk1APFZkdtYWTUDo6o\u002f8aAtNQAAAAAAAAE1A"},"type":"scatter"},{"mode":"markers","name":"Specified diameters","x":[0,153.57414535117633],"y":[125,58],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Model time (s)"}},"yaxis":{"title":{"text":"Diameter (\u00b5m)"}}},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.631 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-fabrication-plot-published-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/f1a7b97289a744581347d80c849f6b47/plot_published.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_published.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/a5dfbee496c29cb0819d5f84b4efd713/plot_published.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_published.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/40835ff6ba02b1c11752917f876f27d9/plot_published.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_published.zip</span></code></a></p>
+</div>
+</div>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

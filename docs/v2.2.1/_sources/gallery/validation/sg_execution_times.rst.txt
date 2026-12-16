@@ -1,0 +1,67 @@
+
+:orphan:
+
+.. _sphx_glr_gallery_validation_sg_execution_times:
+
+
+Computation times
+=================
+**00:22.985** total execution time for 11 files **from gallery/validation**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_gallery_validation_plot_aliasing.py` (``plot_aliasing.py``)
+     - 00:02.536
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_unit_equivalence.py` (``plot_unit_equivalence.py``)
+     - 00:02.484
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_area.py` (``plot_area.py``)
+     - 00:02.265
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_conservation.py` (``plot_conservation.py``)
+     - 00:02.181
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_tiles.py` (``plot_tiles.py``)
+     - 00:01.995
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_interfaces.py` (``plot_interfaces.py``)
+     - 00:01.993
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_rotation.py` (``plot_rotation.py``)
+     - 00:01.943
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_pitch.py` (``plot_pitch.py``)
+     - 00:01.937
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_dispersion.py` (``plot_dispersion.py``)
+     - 00:01.898
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_gradient.py` (``plot_gradient.py``)
+     - 00:01.877
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_waist_mesh.py` (``plot_waist_mesh.py``)
+     - 00:01.876
+     - 0.0

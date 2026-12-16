@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Design, fabrication and exchange &#8212; FiberFusing 2.2.0 documentation</title>
+    <title>Design, fabrication and exchange &#8212; FiberFusing 2.2.1 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=b06a6580"></script>
+    <script src="../_static/documentation_options.js?v=192a11e6"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -70,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.2.0" />
+  <meta name="docsearch:version" content="2.2.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -618,10 +618,10 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>heating_length</strong> (<a class="reference internal" href="#FiberFusing.taper.TaperSequence.length" title="FiberFusing.taper.TaperSequence.length"><em>length</em></a>)</p></td>
+<tr class="row-even"><td><p><strong>heating_length</strong> (<em>float</em><em> or </em><em>quantity</em>)</p></td>
 <td><p>Initial hot zone and total stage separation increase, in metres.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>stretching_length</strong> (<a class="reference internal" href="#FiberFusing.taper.TaperSequence.length" title="FiberFusing.taper.TaperSequence.length"><em>length</em></a>)</p></td>
+<tr class="row-odd"><td><p><strong>stretching_length</strong> (<em>float</em><em> or </em><em>quantity</em>)</p></td>
 <td><p>Initial hot zone and total stage separation increase, in metres.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>alpha</strong> (<em>float</em>)</p></td>
@@ -1052,7 +1052,7 @@ quarter of their thickness at the attachments. This is geometry only.</p>
 <tr class="row-even"><td><p><strong>bounds</strong> (<em>pair</em>)</p></td>
 <td><p>Dimensionless scan limits.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>target_length</strong> (<a class="reference internal" href="#FiberFusing.taper.TaperSequence.length" title="FiberFusing.taper.TaperSequence.length"><em>length</em></a>)</p></td>
+<tr class="row-odd"><td><p><strong>target_length</strong> (<em>float</em><em> or </em><em>quantity</em>)</p></td>
 <td><p>Desired half-beat length in metres.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>samples</strong> (<em>int</em>)</p></td>
@@ -1100,7 +1100,7 @@ Invalid geometries are recorded as NaN rather than silently resampled.</p>
 <tr class="row-even"><td><p><strong>image</strong> (<em>ndarray</em>)</p></td>
 <td><p>Finite grayscale array (rows, columns), row zero at the top.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>pixel_size</strong> (<a class="reference internal" href="#FiberFusing.taper.TaperSequence.length" title="FiberFusing.taper.TaperSequence.length"><em>length</em></a>)</p></td>
+<tr class="row-odd"><td><p><strong>pixel_size</strong> (<em>float</em><em> or </em><em>quantity</em>)</p></td>
 <td><p>Square pixel pitch in metres.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>glass_threshold</strong> (<em>float</em>)</p></td>
@@ -1156,13 +1156,13 @@ RMS distance (m), and relative error of the equivalent exterior diameter.</p>
 <td><p>SVG and DXF outlines in mm, STEP and STL extrusions in mm,
 or a triangular Gmsh MSH file with physical groups in mm.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>length</strong> (<a class="reference internal" href="#FiberFusing.taper.TaperSequence.length" title="FiberFusing.taper.TaperSequence.length"><em>length</em></a><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>length</strong> (<em>float</em><em> or </em><em>quantity</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Extrusion length for STEP and STL, in metres.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>tolerance</strong> (<a class="reference internal" href="#FiberFusing.taper.TaperSequence.length" title="FiberFusing.taper.TaperSequence.length"><em>length</em></a>)</p></td>
+<tr class="row-odd"><td><p><strong>tolerance</strong> (<em>float</em><em> or </em><em>quantity</em>)</p></td>
 <td><p>Maximum polygon simplification deviation in metres for Gmsh.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>mesh_size</strong> (<a class="reference internal" href="#FiberFusing.taper.TaperSequence.length" title="FiberFusing.taper.TaperSequence.length"><em>length</em></a>)</p></td>
+<tr class="row-even"><td><p><strong>mesh_size</strong> (<em>float</em><em> or </em><em>quantity</em>)</p></td>
 <td><p>Nominal Gmsh surface element size in metres.</p></td>
 </tr>
 </tbody>

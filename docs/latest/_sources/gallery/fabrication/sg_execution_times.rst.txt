@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:19.268** total execution time for 10 files **from gallery/fabrication**:
+**00:16.268** total execution time for 10 files **from gallery/fabrication**:
 
 .. container::
 
@@ -32,33 +32,33 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_fabrication_plot_stages.py` (``plot_stages.py``)
-     - 00:01.990
-     - 0.0
    * - :ref:`sphx_glr_gallery_fabrication_plot_volume.py` (``plot_volume.py``)
-     - 00:01.964
+     - 00:01.685
      - 0.0
    * - :ref:`sphx_glr_gallery_fabrication_plot_brush.py` (``plot_brush.py``)
-     - 00:01.952
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_constant.py` (``plot_constant.py``)
-     - 00:01.945
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_asymmetric.py` (``plot_asymmetric.py``)
-     - 00:01.934
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_sequence.py` (``plot_sequence.py``)
-     - 00:01.919
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_alpha.py` (``plot_alpha.py``)
-     - 00:01.914
-     - 0.0
-   * - :ref:`sphx_glr_gallery_fabrication_plot_target.py` (``plot_target.py``)
-     - 00:01.902
+     - 00:01.649
      - 0.0
    * - :ref:`sphx_glr_gallery_fabrication_plot_viscosity.py` (``plot_viscosity.py``)
-     - 00:01.893
+     - 00:01.645
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_constant.py` (``plot_constant.py``)
+     - 00:01.642
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_sequence.py` (``plot_sequence.py``)
+     - 00:01.638
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_target.py` (``plot_target.py``)
+     - 00:01.635
      - 0.0
    * - :ref:`sphx_glr_gallery_fabrication_plot_published.py` (``plot_published.py``)
-     - 00:01.855
+     - 00:01.631
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_asymmetric.py` (``plot_asymmetric.py``)
+     - 00:01.608
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_stages.py` (``plot_stages.py``)
+     - 00:01.584
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fabrication_plot_alpha.py` (``plot_alpha.py``)
+     - 00:01.552
      - 0.0
