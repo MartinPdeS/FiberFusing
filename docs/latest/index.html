@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>FiberFusing &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>FiberFusing &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="_static/documentation_options.js?v=1d3a154c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Build your first fused-fiber mesh" href="getting_started.html" />
+    <link rel="next" title="Build your first mesh" href="getting_started.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -319,6 +319,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -486,17 +490,25 @@
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html">Theoretical background</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plotting.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting.html">Interactive plots and export</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="gallery/index.html">Example gallery</a></li>
 
 
 <li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="code/bundles.html">Fibers and bundles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/sections.html">Cross-section arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/tapers.html">Tapers and relaxation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/profile.html">Profiles and catalog fibers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/geometry.html">Geometry Module</a></li>
-
+<li class="toctree-l2"><a class="reference internal" href="code/geometry.html">Geometry and sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/coordinate_system.html">Coordinate System Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/shapes.html">Shape Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/components.html">Geometries Module</a></li>
@@ -548,61 +560,81 @@
 </a>
 <a class="fiberfusing-home-logo only-dark reference internal image-reference" href="_images/logo-dark.svg"><img alt="FiberFusing — Optical fiber geometry" class="align-center fiberfusing-home-logo only-dark" src="_images/logo-dark.svg" style="width: 520px;" />
 </a>
-<p>Build fused-fiber cross-sections and sample their refractive index on a
-two-dimensional Cartesian grid. A <a class="reference internal" href="code/profile.html#FiberFusing.profile.Profile" title="FiberFusing.profile.Profile"><code class="xref py py-class docutils literal notranslate"><span class="pre">Profile</span></code></a>
-defines the cladding boundary and core positions. A
-<a class="reference internal" href="code/geometry.html#FiberFusing.geometry.Geometry" title="FiberFusing.geometry.Geometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">Geometry</span></code></a> combines that profile with catalog
-layers and the surrounding medium.</p>
+<section id="from-fibers-to-a-mesh">
+<h1>From fibers to a mesh<a class="headerlink" href="#from-fibers-to-a-mesh" title="Link to this heading">#</a></h1>
+<p>Start with a catalog fiber, arrange the cores, and calculate the refractive
+index across the glass. Follow a single core from its physical radius to
+the fraction of each grid cell it occupies.</p>
 <figure class="align-default" id="id1">
-<img alt="Three cross-sections on identical axes show the cores moving closer and the cladding becoming more compact as fusion increases." src="_images/sphx_glr_plot_compare_fusion_001.png" />
+<img alt="Three estimates of the same circular core on a square grid. Fractional coverage captures the curved boundary." src="_images/sphx_glr_plot_sampling_001.png" />
 <figcaption>
-<p><span class="caption-text">Three SMF28 fibers at the same physical scale. Core spacing is the shortest
-distance between modeled core centers. The colored regions identify materials.
-<a class="reference internal" href="gallery/geometry/plot_compare_fusion.html#sphx-glr-gallery-geometry-plot-compare-fusion-py"><span class="std std-ref">Reproduce the comparison</span></a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-text">An 8.2 µm core spans fewer than seven cells here. The orange circle shows
+the target boundary. <a class="reference internal" href="gallery/geometry/plot_sampling.html#sphx-glr-gallery-geometry-plot-sampling-py"><span class="std std-ref">Compare the methods</span></a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Get started</div>
-<p class="sd-card-text">Install the package and build a three-fiber ring.</p>
+Build your first mesh</div>
+<p class="sd-card-text">Place six HI1060 fibers around an SMF28 core and verify its area.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="getting_started.html"><span class="doc">Build your first fused-fiber mesh</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Follow the guide</div>
-<p class="sd-card-text">Read a mesh, check core resolution, and plot the results.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide.html"><span class="doc">Working with the mesh</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="getting_started.html"><span class="doc">Build your first mesh</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Explore examples</div>
-<p class="sd-card-text">Run scripts for rings, linear arrays, and catalog fibers.</p>
+Choose a sampling method</div>
+<p class="sd-card-text">Compare binary masks, subcells, and overlap fractions on a fixed grid.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/index.html"><span class="doc">Example gallery</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="sampling.html"><span class="doc">Choose a sampling method</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Look up the API</div>
-<p class="sd-card-text">Find constructors, parameters, and return values.</p>
+Design a taper</div>
+<p class="sd-card-text">Change pitch, twist, and bore radius along a 30 mm transition.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="code.html"><span class="doc">API reference</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="tapers.html"><span class="doc">Follow a taper from input to waist</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Connect an optical solver</div>
+<p class="sd-card-text">Match axes, units, and material conventions across three solvers.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="solvers.html"><span class="doc">Connect an optical solver</span></a></div>
 </div>
 </div>
 </div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="gallery/geometry/plot_interactive.html#sphx-glr-gallery-geometry-plot-interactive-py"><span class="std std-ref">Rotate a 3D taper and explore a fusion slider</span></a>
+or <a class="reference internal" href="plotting.html"><span class="doc">export interactive figures</span></a>.</p>
+</div>
+<section id="which-geometry-should-i-use">
+<h2>Which geometry should I use?<a class="headerlink" href="#which-geometry-should-i-use" title="Link to this heading">#</a></h2>
+<p>Use <a class="reference internal" href="code/bundles.html#FiberFusing.bundle.FiberBundle" title="FiberFusing.bundle.FiberBundle"><code class="xref py py-class docutils literal notranslate"><span class="pre">FiberBundle</span></code></a> for catalog-based step-index
+bundles and wavelength sweeps. For control over individual layers, a fixed
+cladding index, or the optimizer residual, follow the
+<a class="reference internal" href="profiles.html"><span class="doc">profile workflow</span></a>. Both paths can return a
+<a class="reference internal" href="code/sections.html#FiberFusing.sampling.CrossSection" title="FiberFusing.sampling.CrossSection"><code class="xref py py-class docutils literal notranslate"><span class="pre">CrossSection</span></code></a> for piecewise constant indices.</p>
+<figure class="align-default" id="id2">
+<img alt="Three SMF28 rings on identical axes show decreasing core spacing as fusion increases." src="_images/sphx_glr_plot_compare_fusion_001.png" />
+<figcaption>
+<p><span class="caption-text">The same three fibers at different fusion degrees.
+<a class="reference internal" href="gallery/geometry/plot_compare_fusion.html#sphx-glr-gallery-geometry-plot-compare-fusion-py"><span class="std std-ref">Reproduce this sweep</span></a>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <div class="toctree-wrapper compound">
 </div>
+</section>
+</section>
 
 
   
@@ -616,6 +648,24 @@ Look up the API</div>
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-geometry-should-i-use">Which geometry should I use?</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

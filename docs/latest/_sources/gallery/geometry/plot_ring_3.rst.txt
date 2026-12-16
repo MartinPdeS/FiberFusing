@@ -50,14 +50,14 @@ Place SMF28 cores in a fused silica cladding surrounded by air.
 
 .. code-block:: Python
 
-    geometry.plot(gamma=1, figure_size=(9, 4), style={"axes.formatter.limits": (-3, 3)})
+    geometry.plot(gamma=1, figure_size=(9, 4))
 
 
 
-.. image-sg:: /gallery/geometry/images/sphx_glr_plot_ring_3_001.png
-   :alt: Fiber structure, Fiber structure
-   :srcset: /gallery/geometry/images/sphx_glr_plot_ring_3_001.png
-   :class: sphx-glr-single-img
+.. raw:: html
+
+   <iframe src="../../_static/interactive/gallery/geometry/sphx_glr_plot_ring_3_001.html" title="plot ring 3" width="100%" height="424" loading="lazy" style="border:0" allowfullscreen></iframe>
+
 
 
 
@@ -66,7 +66,7 @@ Place SMF28 cores in a fused silica cladding surrounded by air.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.906 seconds)
+   **Total running time of the script:** (0 minutes 3.218 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_ring_3.py:

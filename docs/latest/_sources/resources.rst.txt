@@ -14,15 +14,23 @@ mesh is loaded in a different process.
     import FiberFusing
 
     np.savez_compressed(
-        "smf28_ring.npz",
+        "seven_fibers.npz",
         x_m=grid.x_vector,
         y_m=grid.y_vector,
-        refractive_index=geometry.mesh,
+        refractive_index=section.refractive_index,
+        wavelength_m=1.55e-6,
+        region_names=section.names,
+        region_indices=section.indices,
+        fractions=section.material_fractions,
         fiberfusing_version=FiberFusing.__version__,
     )
 
-    with np.load("smf28_ring.npz") as data:
+    with np.load("seven_fibers.npz") as data:
         assert data["refractive_index"].shape == (data["y_m"].size, data["x_m"].size)
+
+The archive stores relative optical data. Multiply relative permittivity
+by the vacuum permittivity only if the receiving solver expects absolute
+permittivity. Use :doc:`solvers` to check axis order before transposing.
 
 To regenerate the geometry, keep the construction script with the archive.
 Include the catalog name, cladding and background indices, fusion degree,

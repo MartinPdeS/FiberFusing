@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Geometry Module &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>Geometry and sampling &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="../_static/documentation_options.js?v=1d3a154c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -495,14 +495,22 @@
   </p>
   <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Classes and Modules</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bundles.html">Fibers and bundles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sections.html">Cross-section arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tapers.html">Tapers and relaxation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="profile.html">Profiles and catalog fibers</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Geometry Module</a></li>
-
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Geometry and sampling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="coordinate_system.html">Coordinate System Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shapes.html">Shape Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Geometries Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities Module</a></li>
 </ul></div>
+  
+  <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#material-indices-and-sampled-values">Material indices and sampled values</a></li>
+    
+  </ul>
   
 </nav></div>
     </div>
@@ -545,7 +553,7 @@
     
     <li class="breadcrumb-item"><a href="../code.html" class="nav-link">API reference</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Geometry Module</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Geometry and sampling</span></li>
   </ul>
 </nav>
 </div>
@@ -565,8 +573,8 @@
   
   
   
-  <section class="reference-page" id="geometry-module">
-<span id="code-geometry"></span><h1>Geometry Module<a class="headerlink" href="#geometry-module" title="Link to this heading">#</a></h1>
+  <section class="reference-page" id="geometry-and-sampling">
+<span id="code-geometry"></span><h1>Geometry and sampling<a class="headerlink" href="#geometry-and-sampling" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="FiberFusing.geometry.Geometry">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DomainAlignment.CENTERING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DomainAlignment.CENTERING</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index_scrambling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gaussian_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_pad_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_system</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry" title="Link to this definition">#</a></dt>
@@ -586,7 +594,10 @@
 </ul>
 </dd>
 </dl>
-<p>The <cite>Geometry</cite> class defines the geometric profiles, including background and fiber structures, used in the package. This class provides methods for configuring and visualizing these structures.</p>
+<p>For a piecewise constant profile with a uniform background, use
+<code class="docutils literal notranslate"><span class="pre">geometry.rasterize(method=&quot;conservative&quot;)</span></code> to obtain a separate
+<a class="reference internal" href="sections.html#FiberFusing.sampling.CrossSection" title="FiberFusing.sampling.CrossSection"><code class="xref py py-class docutils literal notranslate"><span class="pre">CrossSection</span></code></a>. This samples the layers
+before Gaussian filtering. For graded layers use <code class="docutils literal notranslate"><span class="pre">geometry.mesh</span></code>.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="FiberFusing.geometry.Geometry.x_bounds">
 <span class="sig-name descname"><span class="pre">x_bounds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">DomainAlignment</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'centering'</span></span><a class="headerlink" href="#FiberFusing.geometry.Geometry.x_bounds" title="Link to this definition">#</a></dt>
@@ -858,14 +869,65 @@ of each graded layer. Repeated values are retained.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.geometry.Geometry.randomize_fiber_structures_index">
-<span class="sig-name descname"><span class="pre">randomize_fiber_structures_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">random_factor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.randomize_fiber_structures_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.randomize_fiber_structures_index" title="Link to this definition">#</a></dt>
-<dd><p>Randomize the refractive index of fiber structures by a specified factor.</p>
-<dl class="field-list simple">
+<span class="sig-name descname"><span class="pre">randomize_fiber_structures_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">random_factor</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.randomize_fiber_structures_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.randomize_fiber_structures_index" title="Link to this definition">#</a></dt>
+<dd><p>Apply independent uniform relative index offsets and refresh the mesh.</p>
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>random_factor</strong> (<em>float</em>) – Factor to randomize the refractive index.</p>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>random_factor</strong> (<em>float</em>)</p></td>
+<td><p>Maximum absolute fractional offset in [0, 1). A nonzero
+index_scrambling setting scales this bound.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Seed for a local generator. Repeated calls compound offsets.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="FiberFusing.geometry.Geometry.rasterize">
+<span class="sig-name descname"><span class="pre">rasterize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'binary'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.rasterize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.rasterize" title="Link to this definition">#</a></dt>
+<dd><p>Return material fractions for piecewise constant layers before Gaussian filtering.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>resolution</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Points per axis, using the current domain bounds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>method</strong> (<em>str</em>)</p></td>
+<td><p>Select binary, supersampling or conservative sampling.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>samples</strong> (<em>int</em>)</p></td>
+<td><p>Subcells per axis for supersampling.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Scalar dielectric mesh. Requires a uniform background covering the domain.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="sections.html#FiberFusing.sampling.CrossSection" title="FiberFusing.sampling.CrossSection">CrossSection</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -906,78 +968,36 @@ of each graded layer. Repeated values are retained.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.geometry.Geometry.plot_patch">
-<span class="sig-name descname"><span class="pre">plot_patch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.plot_patch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.plot_patch" title="Link to this definition">#</a></dt>
-<dd><p>Render the patch representation of the geometry onto a given matplotlib axis.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>ax</strong> (<em>plt.Axes</em><em>, </em><em>optional</em>) – The matplotlib axis on which the patch representation will be plotted. If not provided, a new axis is created.</p></li>
-<li><p><strong>show</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to display the plot immediately. Default is True.</p></li>
-<li><p><strong>axes</strong> (<em>Axes</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
+<span class="sig-name descname"><span class="pre">plot_patch</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.plot_patch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.plot_patch" title="Link to this definition">#</a></dt>
+<dd><p>Return the continuous structures and core positions in micrometers.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.geometry.Geometry.plot_raster">
-<span class="sig-name descname"><span class="pre">plot_raster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.plot_raster"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.plot_raster" title="Link to this definition">#</a></dt>
-<dd><p>Render the rasterized representation of the geometry onto a given matplotlib axis.</p>
+<span class="sig-name descname"><span class="pre">plot_raster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.plot_raster"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.plot_raster" title="Link to this definition">#</a></dt>
+<dd><p>Return the index heatmap with a positive color exponent and unmodified hover values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>ax</strong> (<em>plt.Axes</em><em>, </em><em>optional</em>) – The matplotlib axis on which the rasterized representation will be plotted. If not provided, a new axis is created.</p></li>
-<li><p><strong>show</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to display the plot immediately. Default is True.</p></li>
-<li><p><strong>gamma</strong> (<em>float</em><em>, </em><em>optional</em>) – The gamma correction value for the color normalization. Default is 5.</p></li>
-<li><p><strong>axes</strong> (<em>Axes</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-odd"><p><strong>gamma</strong> (<em>float</em>)</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.geometry.Geometry.plot">
-<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.plot" title="Link to this definition">#</a></dt>
-<dd><p>Plot the different representations (patch and mesh) of the geometry.</p>
-<dl class="field-list">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/geometry.html#Geometry.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.geometry.Geometry.plot" title="Link to this definition">#</a></dt>
+<dd><p>Return structure and sampled index on matching transverse domains.</p>
+<dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>show</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Whether to immediately show the plot. Default is True.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>gamma</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
-<td><p>The gamma correction value for the color normalization used in the mesh plot. Default is 5.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The matplotlib figure encompassing all the axes used in the plot.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>plt.Figure</p>
+<dd class="field-odd"><p><strong>gamma</strong> (<em>float</em>) – Positive exponent controlling only the heatmap color scale.</p>
 </dd>
 </dl>
 </dd></dl>
 
 </dd></dl>
 
-</section>
-<section class="reference-page" id="material-indices-and-sampled-values">
-<h1>Material indices and sampled values<a class="headerlink" href="#material-indices-and-sampled-values" title="Link to this heading">#</a></h1>
+<section id="material-indices-and-sampled-values">
+<h2>Material indices and sampled values<a class="headerlink" href="#material-indices-and-sampled-values" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">geometry.get_index_range()</span></code> lists assigned material indices in assembly
 order. Use <code class="docutils literal notranslate"><span class="pre">include_background=False</span></code> to select the fiber materials.
 A graded layer contributes its center and edge values. The maximum property
@@ -987,6 +1007,7 @@ give the extrema sampled on the current grid. Cropping the domain can exclude
 a material entirely, and a coarse grid can miss a small core.
 See <a class="reference internal" href="../gallery/extra/plot_index_cross_section.html#sphx-glr-gallery-extra-plot-index-cross-section-py"><span class="std std-ref">Extract a horizontal refractive-index cross-section</span></a> for a cropped
 example.</p>
+</section>
 </section>
 
 
@@ -1014,7 +1035,6 @@ example.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Geometry Module</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.x_bounds"><code class="docutils literal notranslate"><span class="pre">Geometry.x_bounds</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.y_bounds"><code class="docutils literal notranslate"><span class="pre">Geometry.y_bounds</span></code></a></li>
@@ -1040,6 +1060,7 @@ example.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.get_index_range"><code class="docutils literal notranslate"><span class="pre">Geometry.get_index_range()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.rotate"><code class="docutils literal notranslate"><span class="pre">Geometry.rotate()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.randomize_fiber_structures_index"><code class="docutils literal notranslate"><span class="pre">Geometry.randomize_fiber_structures_index()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.rasterize"><code class="docutils literal notranslate"><span class="pre">Geometry.rasterize()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.rasterize_polygons"><code class="docutils literal notranslate"><span class="pre">Geometry.rasterize_polygons()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.generate_mesh"><code class="docutils literal notranslate"><span class="pre">Geometry.generate_mesh()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.plot_patch"><code class="docutils literal notranslate"><span class="pre">Geometry.plot_patch()</span></code></a></li>
@@ -1047,11 +1068,8 @@ example.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FiberFusing.geometry.Geometry.plot"><code class="docutils literal notranslate"><span class="pre">Geometry.plot()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#material-indices-and-sampled-values">Material indices and sampled values</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#material-indices-and-sampled-values">Material indices and sampled values</a></li>
-</ul>
-
   </nav></div>
 
 </div></div>

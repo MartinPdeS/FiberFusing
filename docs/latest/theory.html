@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Theoretical background &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>Theoretical background &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="_static/documentation_options.js?v=1d3a154c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,12 +64,12 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Plotting" href="plotting.html" />
-    <link rel="prev" title="Working with the mesh" href="guide.html" />
+    <link rel="next" title="Interactive plots and export" href="plotting.html" />
+    <link rel="prev" title="Inspect a line cut and refine the mesh" href="cuts.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -491,12 +491,18 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="guide.html">Working with the mesh</a>
+    <a href="guide.html">Modeling guide</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Theoretical background</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Interactive plots and export</a></li>
 </ul></div>
   
 </nav></div>
@@ -538,7 +544,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">Working with the mesh</a></li>
+    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">Modeling guide</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Theoretical background</span></li>
   </ul>
@@ -564,7 +570,7 @@
 <span id="theory"></span><h1>Theoretical background<a class="headerlink" href="#theoretical-background" title="Link to this heading">#</a></h1>
 <section id="from-fusion-degree-to-core-spacing">
 <h2>From fusion degree to core spacing<a class="headerlink" href="#from-fusion-degree-to-core-spacing" title="Link to this heading">#</a></h2>
-<p>In the initial arrangement, two adjacent fibers of radius <span class="math notranslate nohighlight">\(R\)</span> touch at
+<p>For a regular ring or row in the initial arrangement, two adjacent fibers of radius <span class="math notranslate nohighlight">\(R\)</span> touch at
 a center separation of <span class="math notranslate nohighlight">\(2R\)</span>. For a dimensionless fusion degree
 <span class="math notranslate nohighlight">\(f\)</span> between zero and one, the model scales the center positions by</p>
 <div class="math notranslate nohighlight">
@@ -578,16 +584,15 @@ three-fiber ring ends with about 97.3 µm between shifted cores. Use
 <h2>Cladding area conservation<a class="headerlink" href="#cladding-area-conservation" title="Link to this heading">#</a></h2>
 <p>Fusion moves equal-radius fiber centers closer together, then optimizes the
 virtual connections to restore the summed area of the original fiber polygons.
-This is a geometric model, rather than a general physical simulation of glass
-flow. Circle boundaries are polygonal approximations; <code class="docutils literal notranslate"><span class="pre">resolution</span></code> is the
+Circle boundaries are polygonal approximations. On a circle, <code class="docutils literal notranslate"><span class="pre">resolution</span></code> is the
 number of segments per quadrant (passed to Shapely as <code class="docutils literal notranslate"><span class="pre">quad_segs</span></code>).</p>
 <p>After adding fused structures, inspect <code class="docutils literal notranslate"><span class="pre">profile.fusion_diagnostics</span></code>. Each entry
 contains <code class="docutils literal notranslate"><span class="pre">area_residual</span></code> (absolute area error in squared geometry units) and
 <code class="docutils literal notranslate"><span class="pre">relative_area_residual</span></code> (absolute error divided by the original polygon-area
 sum). <code class="docutils literal notranslate"><span class="pre">FiberLine</span></code> and <code class="docutils literal notranslate"><span class="pre">FiberRing</span></code> expose these same attributes after
-<code class="docutils literal notranslate"><span class="pre">compute_optimal_structure()</span></code>. These diagnostics measure area conservation,
-not agreement with experimental fibers or exact analytical circle areas.
-Optimizer failure or nonfinite results raise <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>; a failed assembly
+<code class="docutils literal notranslate"><span class="pre">compute_optimal_structure()</span></code>. These diagnostics measure conservation of polygon area. Experimental
+agreement and error against analytical circles require separate checks.
+Optimizer failure or nonfinite results raise <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>. A failed assembly
 is not appended to a profile. Solver success alone does not impose a universal
 residual threshold, so applications should check the reported relative error
 against their required accuracy.</p>
@@ -597,21 +602,21 @@ against their required accuracy.</p>
 <p>Profile rotation uses degrees about the origin. Translation and rotation move
 both nominal and shifted cores exactly once and preserve areas. Position scaling
 moves fiber centers about the origin while retaining fiber radii. It recomputes
-fused connections and optimized cores; previously randomized offsets are reset
+fused connections and optimized cores. Previously randomized offsets are reset
 for fused assemblies. Failed recomputation leaves the original profile intact.
 Cached unions are invalidated after profile edits. Modify profiles through their
-methods rather than mutating the public geometry lists directly.</p>
+methods to keep cached geometry consistent.</p>
 <p><code class="docutils literal notranslate"><span class="pre">randomize_core_positions(factor,</span> <span class="pre">seed=42)</span></code> draws independent uniform shifts
 per coordinate in <code class="docutils literal notranslate"><span class="pre">[-factor,</span> <span class="pre">factor]</span></code> around the nominal core. Alternatively,
 pass a NumPy <code class="docutils literal notranslate"><span class="pre">Generator</span></code> using <code class="docutils literal notranslate"><span class="pre">rng=</span></code>. Nominal cores remain unchanged, repeated
-calls replace rather than accumulate offsets, and zero leaves existing shifted
+calls replace the previous offsets, and zero leaves existing shifted
 cores unchanged. This replaces the former positive-only, global-RNG behavior.
 Use the same coordinate units for the factor and geometry.</p>
 </section>
 <section id="sampling-the-optical-layers">
 <h2>Sampling the optical layers<a class="headerlink" href="#sampling-the-optical-layers" title="Link to this heading">#</a></h2>
 <p>Raster masks approximate the polygon on the supplied sampling grid. Refine the
-grid to assess discretization error; individual refinements need not improve
+grid to assess discretization error. Individual refinements need not improve
 monotonically because boundary pixels change discretely.</p>
 <p>The <a class="reference internal" href="gallery/geometry/plot_fusion_sweep.html#sphx-glr-gallery-geometry-plot-fusion-sweep-py"><span class="std std-ref">Core spacing and mesh accuracy across a fusion sweep</span></a> example tracks
 nearest-neighbor spacing and cladding area conservation independently. Its
@@ -622,6 +627,42 @@ interest when selecting a grid resolution.</p>
 and places the remaining catalog layers at the shifted core positions.
 Set the profile refractive index before construction. Catalog radii are
 in meters and refractive indices are dimensionless.</p>
+</section>
+<section id="experimental-interface-relaxation">
+<h2>Experimental interface relaxation<a class="headerlink" href="#experimental-interface-relaxation" title="Link to this heading">#</a></h2>
+<p>The default <code class="docutils literal notranslate"><span class="pre">model=&quot;geometric&quot;</span></code> ends after layout construction. Two
+optional models evolve the boundary of one connected polygon while
+holding the core positions fixed. Both discretize the outer boundary
+with 256 points and each cavity with 48 points. Each step rescales the
+polygon to correct area drift. Small features can be lost when resampling.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">surface_energy</span></code> moves vertices in the direction of decreasing
+perimeter. With constant surface tension this reduces the interfacial
+energy per unit length. The iteration count has no physical time unit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">viscous</span></code> evaluates a planar Stokes single-layer approximation for
+equal viscosities on either side of the interface. Specify surface
+tension in N/m, viscosity in Pa s, duration in seconds and a positive
+integer step count. The nominal time increment is duration divided by steps.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fiber</span><span class="p">,</span> <span class="n">FiberBundle</span>
+
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">Fiber</span><span class="o">.</span><span class="n">from_catalog</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">)</span>
+<span class="n">pair</span> <span class="o">=</span> <span class="n">FiberBundle</span><span class="p">(</span>
+    <span class="n">fibers</span><span class="o">=</span><span class="p">(</span><span class="n">fiber</span><span class="p">,</span> <span class="n">fiber</span><span class="p">),</span> <span class="n">positions</span><span class="o">=</span><span class="p">((</span><span class="o">-</span><span class="mf">60e-6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mf">60e-6</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"geometric"</span><span class="p">,</span> <span class="s2">"surface_energy"</span><span class="p">,</span> <span class="s2">"viscous"</span><span class="p">):</span>
+    <span class="n">trial</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">pair</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">tension</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">viscosity</span><span class="o">=</span><span class="mf">1e6</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">shape</span><span class="p">,</span> <span class="n">centers</span> <span class="o">=</span> <span class="n">trial</span><span class="o">.</span><span class="n">geometry</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">shape</span><span class="o">.</span><span class="n">area</span> <span class="o">*</span> <span class="mf">1e12</span><span class="p">,</span> <span class="s2">"µm²"</span><span class="p">,</span> <span class="n">shape</span><span class="o">.</span><span class="n">length</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">,</span> <span class="s2">"µm"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Compare the area and perimeter independently. Repeat the viscous calculation
+with more steps at the same duration to test time discretization. A smaller
+time step cannot recover missing spatial detail. Neither model includes axial
+flow, a temperature field, gas pressure, or topology changes. Use <a class="reference internal" href="tapers.html"><span class="doc">Follow a taper from input to waist</span></a>
+for prescribed bore closure. The example parameters illustrate numerical
+behavior and have no experimental calibration.</p>
 </section>
 </section>
 
@@ -654,6 +695,7 @@ in meters and refractive indices are dimensionless.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cladding-area-conservation">Cladding area conservation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-a-finished-profile">Moving a finished profile</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling-the-optical-layers">Sampling the optical layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experimental-interface-relaxation">Experimental interface relaxation</a></li>
 </ul>
   </nav></div>
 

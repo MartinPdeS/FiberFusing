@@ -25,7 +25,7 @@ geometric variation before placing catalog layers.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Loading and plotting a graded-index fiber structure">
+    <div class="sphx-glr-thumbcontainer" tooltip="Inspect a graded-index fiber">
 
 .. only:: html
 
@@ -36,7 +36,7 @@ geometric variation before placing catalog layers.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Loading and plotting a graded-index fiber structure</div>
+      <div class="sphx-glr-thumbnail-title">Inspect a graded-index fiber</div>
     </div>
 
 

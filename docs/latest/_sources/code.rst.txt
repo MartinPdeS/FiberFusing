@@ -3,10 +3,29 @@
 API reference
 =============
 
-Start with a profile to define core positions and a geometry to build the mesh.
+The first three entries cover the catalog-to-mesh workflow. For explicit layer
+placement, start with profiles and geometry.
 
 .. grid:: 1 2 3 3
    :gutter: 2
+
+   .. grid-item-card:: Fibers and bundles
+      :link: code/bundles
+      :link-type: doc
+
+      Define materials, lay out fibers, and select a solver adapter.
+
+   .. grid-item-card:: Cross-sections
+      :link: code/sections
+      :link-type: doc
+
+      Read region fractions, indices, and coordinate arrays.
+
+   .. grid-item-card:: Tapers and relaxation
+      :link: code/tapers
+      :link-type: doc
+
+      Sample axial positions and inspect model assumptions.
 
    .. grid-item-card:: Profiles and catalog fibers
       :link: code/profile
@@ -49,6 +68,9 @@ Start with a profile to define core positions and a geometry to build the mesh.
    :maxdepth: 2
    :caption: Classes and Modules
 
+   code/bundles
+   code/sections
+   code/tapers
    code/profile.rst
    code/geometry.rst
    code/coordinate_system.rst

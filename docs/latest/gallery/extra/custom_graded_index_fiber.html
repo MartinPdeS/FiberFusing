@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Loading and plotting a graded-index fiber structure &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>Inspect a graded-index fiber &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="../../_static/documentation_options.js?v=1d3a154c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -491,7 +491,7 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Materials and mesh analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Loading and plotting a graded-index fiber structure</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Inspect a graded-index fiber</a></li>
 <li class="toctree-l2"><a class="reference internal" href="custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="loading_fiber.html">Loading and plotting a single fiber structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a></li>
@@ -501,17 +501,21 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../geometry/index.html">Fiber arrangements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_bundle.html">Sample a heterogeneous taper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_interactive.html">Explore fusion and twist in three dimensions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_3.html">3x3 Line - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_4.html">4x4 Line - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_5.html">5x5 Line - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_10.html">Model a 10-fiber ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_2.html">2x2 Ring - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_3.html">Model a 3-fiber ring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_5.html">5x5 Ring - Geometry Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_sampling.html">How much glass fits in one cell?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../geometry/plot_single.html">1x1 Geometry Visualization</a></li>
 </ul>
 </details></li>
@@ -561,7 +565,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Materials and mesh analysis</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Loading and plotting a graded-index fiber structure</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Inspect a graded-index fiber</span></li>
   </ul>
 </nav>
 </div>
@@ -586,10 +590,9 @@
 <p><a class="reference internal" href="#sphx-glr-download-gallery-extra-custom-graded-index-fiber-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="loading-and-plotting-a-graded-index-fiber-structure">
-<span id="sphx-glr-gallery-extra-custom-graded-index-fiber-py"></span><h1>Loading and plotting a graded-index fiber structure<a class="headerlink" href="#loading-and-plotting-a-graded-index-fiber-structure" title="Link to this heading">#</a></h1>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="nn">.</span><span class="nn">fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericFiber</span><span class="w">
+<section class="sphx-glr-example-title" id="inspect-a-graded-index-fiber">
+<span id="sphx-glr-gallery-extra-custom-graded-index-fiber-py"></span><h1>Inspect a graded-index fiber<a class="headerlink" href="#inspect-a-graded-index-fiber" title="Link to this heading">#</a></h1>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="nn">.</span><span class="nn">fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericFiber</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="nn">.</span><a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="nn">coordinate_system</span></a><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="n">CoordinateSystem</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradedIndex</span><span class="w">
 </span><span class="w">
@@ -620,16 +623,11 @@ to download the full example code.</p>
 </span>    <span class="n">y_min</span><span class="o">=</span><span class="o">-</span><span class="mf">20e-6</span><span class="p">,</span><span class="w">
 </span>    <span class="n">y_max</span><span class="o">=</span><span class="mf">20e-6</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">mesh</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">get_raster_mesh</span><span class="p">(</span><a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="n">coordinate_system</span></a><span class="o">=</span><a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="n">coordinate_system</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">image</span> <span class="o">=</span> <span class="n">axis</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-property reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.x_vector" title="FiberFusing.coordinate_system.CoordinateSystem.x_vector"><span class="n">coordinate_system</span><span class="o">.</span><span class="n">x_vector</span></a> <span class="o">*</span> <span class="mf">1e6</span><span class="p">,</span> <a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-property reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.y_vector" title="FiberFusing.coordinate_system.CoordinateSystem.y_vector"><span class="n">coordinate_system</span><span class="o">.</span><span class="n">y_vector</span></a> <span class="o">*</span> <span class="mf">1e6</span><span class="p">,</span> <span class="n">mesh</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">auto</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Refractive index</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x (µm)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y (µm)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Graded-index core</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">fiber</span><span class="o">.</span><span class="n">plot_raster</span><span class="p">(</span><a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="n">coordinate_system</span></a><span class="o">=</span><a class="sphx-glr-backref-module-FiberFusing-coordinate_system sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem" title="FiberFusing.coordinate_system.CoordinateSystem"><span class="n">coordinate_system</span></a><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_custom_graded_index_fiber_001.png" srcset="../../_images/sphx_glr_custom_graded_index_fiber_001.png" alt="Graded-index core" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.218 seconds)</p>
+<iframe src="../../_static/interactive/gallery/extra/sphx_glr_custom_graded_index_fiber_001.html" title="custom graded index fiber" width="100%" height="524" loading="lazy" style="border:0" allowfullscreen></iframe><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 10.908 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-extra-custom-graded-index-fiber-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/6fb63fd279d6dd4dcf591b8e690d4d1a/custom_graded_index_fiber.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">custom_graded_index_fiber.ipynb</span></code></a></p>

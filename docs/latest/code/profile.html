@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Profiles and catalog fibers &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>Profiles and catalog fibers &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="../_static/documentation_options.js?v=1d3a154c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +63,12 @@
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Geometry Module" href="geometry.html" />
-    <link rel="prev" title="API reference" href="../code.html" />
+    <link rel="next" title="Geometry and sampling" href="geometry.html" />
+    <link rel="prev" title="Tapers and relaxation" href="tapers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -495,9 +495,11 @@
   </p>
   <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Classes and Modules</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bundles.html">Fibers and bundles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sections.html">Cross-section arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tapers.html">Tapers and relaxation</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Profiles and catalog fibers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="geometry.html">Geometry Module</a></li>
-
+<li class="toctree-l1"><a class="reference internal" href="geometry.html">Geometry and sampling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="coordinate_system.html">Coordinate System Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shapes.html">Shape Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="components.html">Geometries Module</a></li>
@@ -855,24 +857,38 @@ successful optimization, not analytical-circle discretization error.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="FiberFusing.profile.Profile.plot">
-<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_structure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_cores</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_added</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_fibers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_removed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/profile.html#Profile.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.profile.Profile.plot" title="Link to this definition">#</a></dt>
-<dd><p>Plot the structure using matplotlib.</p>
-<dl class="field-list simple">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_structure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_cores</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_added</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_fibers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_removed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/FiberFusing/profile.html#Profile.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#FiberFusing.profile.Profile.plot" title="Link to this definition">#</a></dt>
+<dd><p>Return a Plotly view of the profile in micrometers.</p>
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em>) – The axis to render on.</p></li>
-<li><p><strong>show_structure</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to show the fused structure. Default is True.</p></li>
-<li><p><strong>show_centers</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to show the unfused fibers. Default is False.</p></li>
-<li><p><strong>show_shifted_cores</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to show the shifted cores. Default is True.</p></li>
-<li><p><strong>show_added</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to show added sections. Default is True.</p></li>
-<li><p><strong>show_removed</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to show removed sections. Default is True.</p></li>
-<li><p><strong>axes</strong> (<em>plt.Axis</em>)</p></li>
-<li><p><strong>show_cores</strong> (<em>bool</em>)</p></li>
-<li><p><strong>show_fibers</strong> (<em>bool</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>show_structure</strong> (<em>bool</em>)</p></td>
+<td><p>Display the fused cladding and original fiber outlines.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>show_fibers</strong> (<em>bool</em>)</p></td>
+<td><p>Display the fused cladding and original fiber outlines.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>show_cores</strong> (<em>bool</em>)</p></td>
+<td><p>Mark shifted core positions and disk centers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>show_centers</strong> (<em>bool</em>)</p></td>
+<td><p>Mark shifted core positions and disk centers.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>show_added</strong> (<em>bool</em>)</p></td>
+<td><p>Show the sections added and removed during fusion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>show_removed</strong> (<em>bool</em>)</p></td>
+<td><p>Show the sections added and removed during fusion.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 </dl>
 </dd></dl>

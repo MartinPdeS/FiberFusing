@@ -29,14 +29,5 @@ coordinate_system = CoordinateSystem(
     y_max=20e-6,
 )
 
-mesh = fiber.get_raster_mesh(coordinate_system=coordinate_system)
-
-import matplotlib.pyplot as plt
-
 # %%
-plt.imshow(mesh, origin='lower', cmap='viridis')
-plt.colorbar(label='Refractive Index')
-plt.title('Refractive Index Distribution in the Fiber')
-plt.xlabel('X Position (m)')
-plt.ylabel('Y Position (m)')
-plt.show()
+fiber.plot_raster(coordinate_system=coordinate_system)

@@ -7,10 +7,8 @@ distance measures the core spacing. The area residual compares the fused
 polygon to the summed areas of the original fiber polygons.
 """
 
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
-from matplotlib.colors import ListedColormap
-from matplotlib.patches import Circle
 from scipy.spatial.distance import pdist
 from FiberFusing import Geometry
 from FiberFusing.profile import Profile, StructureType
@@ -31,12 +29,14 @@ for degree in fusion_degrees:
     area_residuals.append(profile.fusion_diagnostics[0]["relative_area_residual"])
 
 # %%
-figure, axes = plt.subplots(2, 1, sharex=True, layout="constrained")
-axes[0].plot(fusion_degrees, spacing_um, "o-")
-axes[0].set_ylabel("Nearest core spacing (µm)")
-axes[1].plot(fusion_degrees, area_residuals, "o-")
-axes[1].set(xlabel="Fusion degree", ylabel="Relative cladding area error")
-plt.show()
+figure = make_subplots(rows=2, shared_xaxes=True)
+figure.add_scatter(x=fusion_degrees, y=spacing_um, name="Core spacing", row=1, col=1)
+figure.add_scatter(x=fusion_degrees, y=area_residuals, name="Area residual", row=2, col=1)
+figure.update_yaxes(title_text="Core spacing (µm)", row=1, col=1)
+figure.update_yaxes(title_text="Relative area error", row=2, col=1)
+figure.update_xaxes(title_text="Fusion degree", row=2, col=1)
+figure.update_layout(template="plotly_white", showlegend=False, height=550)
+figure.show()
 
 # %%
 # At fusion degree 0.4, compare the sampled area of each isolated core to its
@@ -49,8 +49,8 @@ print("Grid   dx, dy (µm)    Samples/diameter (x, y)   Max area error   Max cen
 upper_core = max(profile.cores, key=lambda core: core.y)
 
 # %%
-figure, axes = plt.subplots(1, 3, figsize=(9, 3.5), sharex=True, sharey=True, layout="constrained")
-for axis, resolution in zip(axes, (101, 251, 501)):
+figure = make_subplots(cols=3, subplot_titles=["101 × 101", "251 × 251", "501 × 501"], horizontal_spacing=0.07)
+for column, resolution in enumerate((101, 251, 501), 1):
     geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=resolution)
     grid = geometry.coordinate_system
     rows, columns = np.nonzero(geometry.mesh > profile.refractive_index)
@@ -72,10 +72,12 @@ for axis, resolution in zip(axes, (101, 251, 501)):
     columns = abs(x_um) <= 9
     rows = abs(y_um) <= 9
     sampled_core = geometry.mesh[np.ix_(rows, columns)] > profile.refractive_index
-    axis.pcolormesh(x_um[columns], y_um[rows], sampled_core, shading="nearest",
-                    cmap=ListedColormap(["#fafafa", "#77b4cb"]), vmin=0, vmax=1)
-    axis.add_patch(Circle((0, 0), core_radius * 1e6, fill=False, edgecolor="#833810", linewidth=1.6))
-    axis.set(aspect="equal", xlim=(-7, 7), ylim=(-7, 7), xlabel="x from center (µm)",
-             title=f"{resolution} × {resolution} grid")
-axes[0].set_ylabel("y from center (µm)")
-plt.show()
+    figure.add_heatmap(x=x_um[columns], y=y_um[rows], z=sampled_core.astype(int), showscale=False,
+                       colorscale=["#fafafa", "#77b4cb"], row=1, col=column)
+    figure.add_shape(type="circle", x0=-4.1, x1=4.1, y0=-4.1, y1=4.1, line_color="#833810", row=1, col=column)
+    figure.update_yaxes(scaleanchor="x" if column == 1 else f"x{column}", row=1, col=column)
+figure.update_xaxes(title="x from center (µm)", range=[-7, 7], constrain="domain")
+figure.update_yaxes(range=[-7, 7], constrain="domain")
+figure.update_yaxes(title="y from center (µm)", row=1, col=1)
+figure.update_layout(template="plotly_white", height=395)
+figure.show()

@@ -24,6 +24,23 @@ core spacing across geometries and estimate the sampling error in a small core.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The central SMF28 core and six HI1060 cores share a silica cladding. Lengths below are in metres. The bundle API also accepts quantities with a metre conversion method. Numerical apertures remain fixed as the silica index changes with vacuum wavelength.">
+
+.. only:: html
+
+  .. image:: /gallery/geometry/images/thumb/sphx_glr_plot_bundle_thumb.png
+    :alt:
+
+  :doc:`/gallery/geometry/plot_bundle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sample a heterogeneous taper</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Compare the same three SMF28 fibers at three fusion degrees. Keep the field of view, cladding index, and grid spacing fixed across all panels.">
 
 .. only:: html
@@ -53,6 +70,23 @@ core spacing across geometries and estimate the sampling error in a small core.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Core spacing and mesh accuracy across a fusion sweep</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Move the slider to compare calculated glass boundaries. The two core paths are distinguishable by catalog name and legend color.">
+
+.. only:: html
+
+  .. image:: /gallery/geometry/images/thumb/sphx_glr_plot_interactive_thumb.png
+    :alt:
+
+  :doc:`/gallery/geometry/plot_interactive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Explore fusion and twist in three dimensions</div>
     </div>
 
 
@@ -104,6 +138,23 @@ core spacing across geometries and estimate the sampling error in a small core.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">5x5 Line - Geometry Visualization</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Lengths are in meters. The SMF28 core has a radius of 4.1 µm.">
+
+.. only:: html
+
+  .. image:: /gallery/geometry/images/thumb/sphx_glr_plot_quickstart_thumb.png
+    :alt:
+
+  :doc:`/gallery/geometry/plot_quickstart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure the center core of a seven-fiber bundle</div>
     </div>
 
 
@@ -211,6 +262,23 @@ core spacing across geometries and estimate the sampling error in a small core.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The same 8.2 µm core can occupy very different numbers of cells as its center moves across a grid. Hold the geometry and sampling points fixed to compare three estimates of its area. The grid spacing is 1.25 µm.">
+
+.. only:: html
+
+  .. image:: /gallery/geometry/images/thumb/sphx_glr_plot_sampling_thumb.png
+    :alt:
+
+  :doc:`/gallery/geometry/plot_sampling`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much glass fits in one cell?</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="1x1 Geometry Visualization">
 
 .. only:: html
@@ -236,16 +304,20 @@ core spacing across geometries and estimate the sampling error in a small core.
 .. toctree::
    :hidden:
 
+   /gallery/geometry/plot_bundle
    /gallery/geometry/plot_compare_fusion
    /gallery/geometry/plot_fusion_sweep
+   /gallery/geometry/plot_interactive
    /gallery/geometry/plot_line_3
    /gallery/geometry/plot_line_4
    /gallery/geometry/plot_line_5
+   /gallery/geometry/plot_quickstart
    /gallery/geometry/plot_ring_10
    /gallery/geometry/plot_ring_2
    /gallery/geometry/plot_ring_3
    /gallery/geometry/plot_ring_4
    /gallery/geometry/plot_ring_5
    /gallery/geometry/plot_ring_7
+   /gallery/geometry/plot_sampling
    /gallery/geometry/plot_single
 

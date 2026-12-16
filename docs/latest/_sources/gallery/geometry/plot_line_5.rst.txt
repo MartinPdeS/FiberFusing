@@ -57,10 +57,10 @@ This script demonstrates how to create and visualize a 5x5 line geometry using t
 
 
 
-.. image-sg:: /gallery/geometry/images/sphx_glr_plot_line_5_001.png
-   :alt: Fiber structure, Fiber structure
-   :srcset: /gallery/geometry/images/sphx_glr_plot_line_5_001.png
-   :class: sphx-glr-single-img
+.. raw:: html
+
+   <iframe src="../../_static/interactive/gallery/geometry/sphx_glr_plot_line_5_001.html" title="plot line 5" width="100%" height="454" loading="lazy" style="border:0" allowfullscreen></iframe>
+
 
 
 
@@ -69,7 +69,7 @@ This script demonstrates how to create and visualize a 5x5 line geometry using t
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.791 seconds)
+   **Total running time of the script:** (0 minutes 3.319 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_line_5.py:

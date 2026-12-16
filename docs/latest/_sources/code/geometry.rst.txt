@@ -1,14 +1,17 @@
 .. _code_geometry:
 
-Geometry Module
----------------
+Geometry and sampling
+=====================
 
 .. autoclass:: FiberFusing.geometry.Geometry
     :members:
     :inherited-members:
     :member-order: bysource
 
-    The `Geometry` class defines the geometric profiles, including background and fiber structures, used in the package. This class provides methods for configuring and visualizing these structures.
+    For a piecewise constant profile with a uniform background, use
+    ``geometry.rasterize(method="conservative")`` to obtain a separate
+    :class:`~FiberFusing.sampling.CrossSection`. This samples the layers
+    before Gaussian filtering. For graded layers use ``geometry.mesh``.
 
 
 Material indices and sampled values

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Build your first fused-fiber mesh &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>Build your first mesh &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="_static/documentation_options.js?v=1d3a154c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,12 +64,12 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Working with the mesh" href="guide.html" />
-    <link rel="prev" title="FiberFusing" href="index.html" />
+    <link rel="next" title="Modeling guide" href="guide.html" />
+    <link rel="prev" title="From fibers to a mesh" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -498,17 +499,25 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Start</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory.html">Theoretical background</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plotting.html">Plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting.html">Interactive plots and export</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="gallery/index.html">Example gallery</a></li>
 
 
 <li class="toctree-l1 has-children"><a class="reference internal" href="code.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="code/bundles.html">Fibers and bundles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/sections.html">Cross-section arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code/tapers.html">Tapers and relaxation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/profile.html">Profiles and catalog fibers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code/geometry.html">Geometry Module</a></li>
-
+<li class="toctree-l2"><a class="reference internal" href="code/geometry.html">Geometry and sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/coordinate_system.html">Coordinate System Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/shapes.html">Shape Module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code/components.html">Geometries Module</a></li>
@@ -560,7 +569,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Build your first fused-fiber mesh</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Build your first mesh</span></li>
   </ul>
 </nav>
 </div>
@@ -580,63 +589,78 @@
   
   
   
-  <section id="build-your-first-fused-fiber-mesh">
-<h1>Build your first fused-fiber mesh<a class="headerlink" href="#build-your-first-fused-fiber-mesh" title="Link to this heading">#</a></h1>
-<p>Start with three SMF28 fibers in air. The goal is to obtain a two-dimensional
-array of refractive indices and locate its samples in physical space. Install
-FiberFusing with Python 3.10 or later:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">FiberFusing</span>
+  <section id="build-your-first-mesh">
+<h1>Build your first mesh<a class="headerlink" href="#build-your-first-mesh" title="Link to this heading">#</a></h1>
+<p>How much of a seven-fiber bundle belongs to its central core? Build the
+cross-section, measure the core from the sampled grid, and check the result
+against its catalog radius. This example needs only FiberFusing and its
+standard dependencies.</p>
+<section id="install-and-check-the-import">
+<h2>Install and check the import<a class="headerlink" href="#install-and-check-the-import" title="Link to this heading">#</a></h2>
+<p>Use Python 3.10 or later. To install a published release, run</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>FiberFusing
+<span class="gp">$ </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from FiberFusing import FiberBundle"</span>
 </pre></div>
 </div>
-<p>You can also open the <a class="reference external" href="https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb">Colab notebook</a>
-to explore in a browser.</p>
-<section id="set-the-glass-geometry">
-<h2>Set the glass geometry<a class="headerlink" href="#set-the-glass-geometry" title="Link to this heading">#</a></h2>
-<p>SMF28 has a 125 µm cladding diameter in the bundled catalog. The profile
-takes a <strong>radius in meters</strong>, so pass <code class="docutils literal notranslate"><span class="pre">62.5e-6</span></code>. A circular arrangement
-of three fibers puts their centers at the vertices of an equilateral triangle.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Geometry</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span><span class="p">,</span> <span class="n">StructureType</span>
+<p>If the installed release predates <code class="docutils literal notranslate"><span class="pre">FiberBundle</span></code>, run
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> from the checkout containing these examples.
+For a release with the profile API, see <a class="reference internal" href="profiles.html"><span class="doc">Set the cladding index explicitly</span></a>.</p>
+</section>
+<section id="build-and-measure">
+<h2>Build and measure<a class="headerlink" href="#build-and-measure" title="Link to this heading">#</a></h2>
+<p>The central SMF28 fiber has a 4.1 µm core radius. Six HI1060 fibers
+surround it. They share the default fused-silica cladding. Specify lengths
+in meters and use the vacuum wavelength, here 1550 nm.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fiber</span><span class="p">,</span> <span class="n">FiberBundle</span>
 
-<span class="n">profile</span> <span class="o">=</span> <span class="n">Profile</span><span class="p">()</span><span class="o">.</span><span class="n">add_structure</span><span class="p">(</span>
-    <span class="n">structure_type</span><span class="o">=</span><span class="n">StructureType</span><span class="o">.</span><span class="n">CIRCULAR</span><span class="p">,</span>
-    <span class="n">number_of_fibers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-    <span class="n">fiber_radius</span><span class="o">=</span><span class="mf">62.5e-6</span><span class="p">,</span>
+<span class="n">bundle</span> <span class="o">=</span> <span class="n">FiberBundle</span><span class="o">.</span><span class="n">hexagonal</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="n">Fiber</span><span class="o">.</span><span class="n">from_catalog</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">),</span>
+    <span class="n">surrounding</span><span class="o">=</span><span class="n">Fiber</span><span class="o">.</span><span class="n">from_catalog</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"HI1060"</span><span class="p">),</span>
+    <span class="n">rings</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">profile</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="mf">1.4444</span>
-<span class="k">for</span> <span class="n">core</span> <span class="ow">in</span> <span class="n">profile</span><span class="o">.</span><span class="n">cores</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">core</span><span class="o">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">core</span><span class="o">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">) µm"</span><span class="p">)</span>
+<span class="n">section</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span><span class="p">,</span>
+    <span class="n">padding</span><span class="o">=</span><span class="mf">20e-6</span><span class="p">,</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="mi">350</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"conservative"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">coordinate_system</span>
+<span class="n">core</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">material_fractions</span><span class="p">[</span><span class="n">section</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"0:core"</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">refractive_index</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Center core area = </span><span class="si">{</span><span class="n">core</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grid</span><span class="o">.</span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grid</span><span class="o">.</span><span class="n">dy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e12</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> µm²"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The three coordinates locate the cores after fusion. At this degree their
-nearest-neighbor spacing is about 97.3 µm. To build a row of fibers, change
-the arrangement to <code class="docutils literal notranslate"><span class="pre">StructureType.LINEAR</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(350, 350)
+Center core area = 52.810 µm²
+</pre></div>
+</div>
+<p>The first dimension counts rows along y, the second columns along x.
+<code class="docutils literal notranslate"><span class="pre">0:core</span></code> identifies the center fiber’s core. The outer six cores have
+the same numerical aperture, so selecting pixels by refractive index alone
+would count more than one core. The region name isolates the one we want.</p>
+<p>As a check, <span class="math notranslate nohighlight">\(\pi(4.1\,\mu\mathrm{m})^2\)</span> gives 52.810 µm² to three
+decimal places. The conversion from square meters to square micrometers
+requires a factor of <span class="math notranslate nohighlight">\(10^{12}\)</span>.</p>
 </section>
-<section id="place-the-materials-and-sample-them">
-<h2>Place the materials and sample them<a class="headerlink" href="#place-the-materials-and-sample-them" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">geometry</span> <span class="o">=</span> <span class="n">Geometry</span><span class="o">.</span><span class="n">from_profile</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">fiber_name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mi">350</span><span class="p">)</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">coordinate_system</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">get_index_range</span><span class="p">())</span>
+<section id="inspect-the-result">
+<h2>Inspect the result<a class="headerlink" href="#inspect-the-result" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">indices</span><span class="p">)</span>
+<span class="n">section</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">write_html</span><span class="p">(</span><span class="s2">"bundle.html"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The mesh has 350 rows along y and 350 columns along x. The material list
-starts with air (1.0) and fused cladding (1.4444), followed by an index of
-about 1.45117 for each core. The loader uses the catalog numerical aperture
-of 0.14 and the supplied cladding index to calculate the core index.</p>
 <figure class="align-default" id="id1">
-<img alt="Geometric outlines and core centers alongside the rasterized index mesh for the three-fiber ring." src="_images/sphx_glr_plot_ring_3_001.png" />
+<img alt="Index map of seven fused fibers in air, with a central SMF28 fiber and six HI1060 neighbors." src="_images/sphx_glr_plot_bundle_001.png" />
 <figcaption>
-<p><span class="caption-text">The left panel shows the constituent fiber outlines inside the fused boundary.
-The right panel shows the refractive index assigned to each sample. The cores
-occupy only a few pixels at this scale.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-text">The left panel shows the whole bundle. The right panel zooms into
+the outlined window and narrows the color scale to show the core.
+<a class="reference internal" href="gallery/geometry/plot_bundle.html#sphx-glr-gallery-geometry-plot-bundle-py"><span class="std std-ref">Reproduce both panels</span></a>.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Save the two panels from a script with <code class="docutils literal notranslate"><span class="pre">geometry.plot(show=False).savefig(&quot;ring.png&quot;)</span></code>.
-To extract numbers from the same mesh, continue to <a class="reference internal" href="guide.html"><span class="doc">Working with the mesh</span></a>. The
-<a class="reference internal" href="gallery/geometry/plot_ring_3.html#sphx-glr-gallery-geometry-plot-ring-3-py"><span class="std std-ref">complete ring example</span></a> includes
-a downloadable script.</p>
+<p><a class="reference internal" href="gallery/geometry/plot_quickstart.html#sphx-glr-gallery-geometry-plot-quickstart-py"><span class="std std-ref">Download the calculation</span></a>
+or continue to <a class="reference internal" href="sampling.html"><span class="doc">Choose a sampling method</span></a> to see how grid alignment changes the estimate.</p>
 </section>
 </section>
 
@@ -665,8 +689,9 @@ a downloadable script.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-the-glass-geometry">Set the glass geometry</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#place-the-materials-and-sample-them">Place the materials and sample them</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-and-check-the-import">Install and check the import</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-measure">Build and measure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-result">Inspect the result</a></li>
 </ul>
   </nav></div>
 

@@ -1,9 +1,8 @@
 """
-Loading and plotting a graded-index fiber structure
-===================================================
+Inspect a graded-index fiber
+============================
 """
 
-import matplotlib.pyplot as plt
 from FiberFusing.fiber import GenericFiber
 from FiberFusing.coordinate_system import CoordinateSystem
 from FiberFusing import GradedIndex
@@ -36,11 +35,6 @@ coordinate_system = CoordinateSystem(
     y_max=20e-6,
 )
 
-mesh = fiber.get_raster_mesh(coordinate_system=coordinate_system)
-
 # %%
-figure, axis = plt.subplots(layout="constrained")
-image = axis.pcolormesh(coordinate_system.x_vector * 1e6, coordinate_system.y_vector * 1e6, mesh, shading="auto")
-figure.colorbar(image, ax=axis, label="Refractive index")
-axis.set(xlabel="x (µm)", ylabel="y (µm)", aspect="equal", title="Graded-index core")
-plt.show()
+figure = fiber.plot_raster(coordinate_system=coordinate_system, show=False)
+figure.show()

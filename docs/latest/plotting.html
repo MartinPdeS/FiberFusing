@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Plotting &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>Interactive plots and export &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="_static/documentation_options.js?v=1d3a154c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -320,6 +320,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -486,12 +490,18 @@
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="guide.html">Working with the mesh</a>
+    <a href="guide.html">Modeling guide</a>
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="layouts.html">Choose a layout and material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sampling.html">Choose a sampling method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tapers.html">Follow a taper from input to waist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Connect an optical solver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiles.html">Set the cladding index explicitly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cuts.html">Inspect a line cut and refine the mesh</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical background</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Plotting</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Interactive plots and export</a></li>
 </ul></div>
   
 </nav></div>
@@ -533,9 +543,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">Working with the mesh</a></li>
+    <li class="breadcrumb-item"><a href="guide.html" class="nav-link">Modeling guide</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Plotting</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Interactive plots and export</span></li>
   </ul>
 </nav>
 </div>
@@ -555,25 +565,114 @@
   
   
   
-  <section id="plotting">
-<h1>Plotting<a class="headerlink" href="#plotting" title="Link to this heading">#</a></h1>
-<p>FiberFusing uses Matplotlib directly. Plot methods return a Matplotlib Figure
-and accept <code class="docutils literal notranslate"><span class="pre">show=False</span></code> for scripts, notebooks, and headless use:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+  <section id="interactive-plots-and-export">
+<h1>Interactive plots and export<a class="headerlink" href="#interactive-plots-and-export" title="Link to this heading">#</a></h1>
+<p>Plot methods return a Plotly <code class="docutils literal notranslate"><span class="pre">Figure</span></code>. Drag to zoom on a transverse
+section, double-click to reset the view, and click a legend item to hide
+or restore a layer. In a notebook, use <code class="docutils literal notranslate"><span class="pre">show=False</span></code> and display the
+returned figure once.</p>
+<section id="inspect-a-boundary">
+<h2>Inspect a boundary<a class="headerlink" href="#inspect-a-boundary" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fiber</span><span class="p">,</span> <span class="n">FiberBundle</span>
 
-<span class="n">figure</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"point.png"</span><span class="p">)</span>
+<span class="n">bundle</span> <span class="o">=</span> <span class="n">FiberBundle</span><span class="o">.</span><span class="n">hexagonal</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="n">Fiber</span><span class="o">.</span><span class="n">from_catalog</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">),</span>
+    <span class="n">surrounding</span><span class="o">=</span><span class="n">Fiber</span><span class="o">.</span><span class="n">from_catalog</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"HI1060"</span><span class="p">),</span>
+    <span class="n">rings</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">section</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mf">1.55e-6</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mi">350</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mf">20e-6</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"conservative"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="s2">"0:core"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>Supply <code class="docutils literal notranslate"><span class="pre">axes=</span></code> to draw into an existing figure. <code class="docutils literal notranslate"><span class="pre">Geometry.plot</span></code> requires
-two axes, while single-panel methods require one. All supplied axes must belong
-to the same figure. Plot methods also accept <code class="docutils literal notranslate"><span class="pre">save_as</span></code>, <code class="docutils literal notranslate"><span class="pre">figure_size</span></code>,
-<code class="docutils literal notranslate"><span class="pre">tight_layout</span></code>, <code class="docutils literal notranslate"><span class="pre">xscale</span></code>, <code class="docutils literal notranslate"><span class="pre">yscale</span></code>, <code class="docutils literal notranslate"><span class="pre">xlim</span></code>, and <code class="docutils literal notranslate"><span class="pre">ylim</span></code>.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">style</span></code> argument accepts a Matplotlib style name or dictionary and applies
-only during that call. With no style argument, the caller’s Matplotlib settings
-are preserved. No external plotting-style package is required. Existing
-interactive behavior is retained: plots display by default, so set
-<code class="docutils literal notranslate"><span class="pre">show=False</span></code> when automatic display is unwanted.</p>
+<p>Hover over a boundary cell to read its refractive index and the fraction
+occupied by the selected core. With no <code class="docutils literal notranslate"><span class="pre">region</span></code>, the heatmap shows the
+index and reports the dominant region and its coverage. <code class="docutils literal notranslate"><span class="pre">gamma</span></code> changes
+the color scale only. All transverse Plotly axes use micrometers. The
+arrays in <code class="docutils literal notranslate"><span class="pre">section.coordinate_system</span></code> still use meters.</p>
+</section>
+<section id="use-a-slider-or-rotate-a-device">
+<h2>Use a slider or rotate a device<a class="headerlink" href="#use-a-slider-or-rotate-a-device" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">bundle</span><span class="o">.</span><span class="n">plot_fusion</span><span class="p">(</span><span class="n">degrees</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span>
+<span class="n">device</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mf">30e-3</span><span class="p">,</span> <span class="n">waist_ratio</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">twist</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">plot_3d</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">31</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">figure</span><span class="o">.</span><span class="n">write_html</span><span class="p">(</span><span class="s2">"device.html"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The slider displays precomputed geometries. It leaves the original bundle
+unchanged. For expensive layouts, start with a short list of fusion degrees.
+The 3D surface uses sampled boundaries and lines through core centers.
+Its axial coordinate is in millimeters and its transverse dimensions are
+exaggerated. Use enough sections to resolve the twist. For disconnected
+glass or changing hole counts use <code class="docutils literal notranslate"><span class="pre">device.plot_cross_sections(count=3)</span></code>.
+<a class="reference internal" href="gallery/geometry/plot_interactive.html#sphx-glr-gallery-geometry-plot-interactive-py"><span class="std std-ref">Try both interactive views</span></a>.</p>
+</section>
+<section id="combine-views">
+<h2>Combine views<a class="headerlink" href="#combine-views" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
+
+<span class="n">comparison</span> <span class="o">=</span> <span class="n">make_subplots</span><span class="p">(</span><span class="n">cols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">subplot_titles</span><span class="o">=</span><span class="p">[</span><span class="s2">"Layout"</span><span class="p">,</span> <span class="s2">"Index"</span><span class="p">])</span>
+<span class="n">bundle</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">comparison</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">section</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">comparison</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">comparison</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">480</span><span class="p">,</span> <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">comparison</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Single transverse views can share a Plotly figure. For a profile and
+index side by side, <code class="docutils literal notranslate"><span class="pre">geometry.plot()</span></code> already creates both panels.
+Use <code class="docutils literal notranslate"><span class="pre">theme=&quot;light&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">theme=&quot;dark&quot;</span></code> for a standalone figure. A
+<code class="docutils literal notranslate"><span class="pre">style</span></code> dictionary accepts Plotly layout properties.</p>
+</section>
+<section id="save-and-share">
+<h2>Save and share<a class="headerlink" href="#save-and-share" title="Link to this heading">#</a></h2>
+<p>Standalone HTML includes Plotly.js and works offline. Use
+<code class="docutils literal notranslate"><span class="pre">save_as=&quot;bundle.html&quot;</span></code> to save directly from a plot call. To export a
+slider without advancing the frames on load, use
+<code class="docutils literal notranslate"><span class="pre">figure.write_html(&quot;fusion.html&quot;,</span> <span class="pre">auto_play=False)</span></code>.</p>
+<p>For PNG, PDF, or SVG output, install the optional export dependencies
+and make Chrome or Chromium available to Kaleido.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"FiberFusing[export]"</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">figure</span><span class="o">.</span><span class="n">write_image</span><span class="p">(</span><span class="s2">"bundle.svg"</span><span class="p">)</span>
+<span class="n">figure</span><span class="o">.</span><span class="n">write_image</span><span class="p">(</span><span class="s2">"bundle.png"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">1200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="migrating-existing-scripts">
+<h2>Migrating existing scripts<a class="headerlink" href="#migrating-existing-scripts" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Previous code</p></th>
+<th class="head"><p>Plotly equivalent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">axes=ax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">figure=fig,</span> <span class="pre">row=1,</span> <span class="pre">col=1</span></code> with <code class="docutils literal notranslate"><span class="pre">make_subplots</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fig.savefig(&quot;mesh.png&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig.write_image(&quot;mesh.png&quot;)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ax.set_xlim(-5e-6,</span> <span class="pre">5e-6)</span></code> for meter coordinates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig.update_xaxes(range=[-5,</span> <span class="pre">5])</span></code> in micrometers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fig.tight_layout()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fig.update_layout(margin=dict(l=60,</span> <span class="pre">r=40,</span> <span class="pre">t=80,</span> <span class="pre">b=60))</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">show=False</span></code> still suppresses display. <code class="docutils literal notranslate"><span class="pre">figure_size=(9,</span> <span class="pre">4)</span></code> maps to
+900 × 400 pixels. Prefer <code class="docutils literal notranslate"><span class="pre">style={&quot;width&quot;:</span> <span class="pre">900,</span> <span class="pre">&quot;height&quot;:</span> <span class="pre">400}</span></code> for
+explicit pixel sizes.</p>
+</section>
 </section>
 
 
@@ -588,6 +687,28 @@ interactive behavior is retained: plots display by default, so set
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-a-boundary">Inspect a boundary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-a-slider-or-rotate-a-device">Use a slider or rotate a device</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combine-views">Combine views</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-and-share">Save and share</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrating-existing-scripts">Migrating existing scripts</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

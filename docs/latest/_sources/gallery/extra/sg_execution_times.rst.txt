@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:04.170** total execution time for 7 files **from gallery/extra**:
+**00:29.840** total execution time for 7 files **from gallery/extra**:
 
 .. container::
 
@@ -32,24 +32,24 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
+   * - :ref:`sphx_glr_gallery_extra_custom_graded_index_fiber.py` (``custom_graded_index_fiber.py``)
+     - 00:10.908
+     - 0.0
    * - :ref:`sphx_glr_gallery_extra_structure_shift.py` (``structure_shift.py``)
-     - 00:01.605
+     - 00:05.775
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_randomize_core.py` (``randomize_core.py``)
-     - 00:01.048
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extra_plot_catalog_comparison.py` (``plot_catalog_comparison.py``)
-     - 00:00.792
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extra_custom_graded_index_fiber.py` (``custom_graded_index_fiber.py``)
-     - 00:00.218
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extra_plot_index_cross_section.py` (``plot_index_cross_section.py``)
-     - 00:00.212
+     - 00:05.268
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_loading_fiber.py` (``loading_fiber.py``)
-     - 00:00.186
+     - 00:03.243
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_custom_step_index_fiber.py` (``custom_step_index_fiber.py``)
-     - 00:00.110
+     - 00:01.596
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extra_plot_catalog_comparison.py` (``plot_catalog_comparison.py``)
+     - 00:01.532
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extra_plot_index_cross_section.py` (``plot_index_cross_section.py``)
+     - 00:01.519
      - 0.0

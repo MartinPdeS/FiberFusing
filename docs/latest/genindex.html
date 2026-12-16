@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; FiberFusing 1.10.11 documentation</title>
+    <title>Index &#8212; FiberFusing 2.1.0 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=4340df76" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8ffafe55"></script>
+    <script src="_static/documentation_options.js?v=1d3a154c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '1.10.11';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.1.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.11" />
+  <meta name="docsearch:version" content="2.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -506,6 +506,7 @@
  | <a href="#E"><strong>E</strong></a>
  | <a href="#F"><strong>F</strong></a>
  | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
  | <a href="#I"><strong>I</strong></a>
  | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
@@ -535,15 +536,19 @@
 </li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.add_single_fiber">add_single_fiber() (Profile method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.add_structure">add_structure() (Geometry method)</a>
 
       <ul>
         <li><a href="code/profile.html#FiberFusing.profile.Profile.add_structure">(Profile method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.added_section">added_section (Profile property)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.materials.Material.air">air (Material attribute)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.angle">angle (FiberBundle attribute)</a>
 </li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.apply_boundary_settings">apply_boundary_settings() (Geometry method)</a>
 </li>
@@ -551,13 +556,23 @@
 </li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.aspect_ratio">aspect_ratio (CoordinateSystem property)</a>
 </li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.at">at() (Taper method)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.background">background (FiberBundle attribute)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.bores">bores (FiberBundle attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.boundary_pad_factor">boundary_pad_factor (Geometry attribute)</a>
+</li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.bundle">bundle (Taper attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -571,17 +586,37 @@
 </li>
       <li><a href="code/profile.html#FiberFusing.profile.StructureType.CIRCULAR">CIRCULAR (StructureType attribute)</a>
 </li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.circular">circular() (FiberBundle class method)</a>
+</li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.clad_structure">clad_structure (Profile property)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.materials.Fiber.cladding">cladding() (Fiber method)</a>
+</li>
       <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.cleanup_layers">cleanup_layers() (FiberLoader method)</a>
 </li>
-      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.coordinate_system">coordinate_system (Geometry attribute)</a>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.collapse">collapse (FiberBundle attribute)</a>
+
+      <ul>
+        <li><a href="code/tapers.html#FiberFusing.taper.Taper.collapse">(Taper attribute)</a>
 </li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.coordinate_system">coordinate_system (CrossSection attribute)</a>
+
+      <ul>
+        <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.coordinate_system">(Geometry attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem">CoordinateSystem (class in FiberFusing.coordinate_system)</a>
 </li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.core_ratio">core_ratio (Taper attribute)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.core_scale">core_scale (FiberBundle attribute)</a>
+</li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.cores">cores (Profile property)</a>
+</li>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection">CrossSection (class in FiberFusing.sampling)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -589,10 +624,18 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.dx">dx (CoordinateSystem property)</a>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.diffusion">diffusion (FiberBundle attribute)</a>
+
+      <ul>
+        <li><a href="code/tapers.html#FiberFusing.taper.Taper.diffusion">(Taper attribute)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.duration">duration (FiberBundle attribute)</a>
+</li>
+      <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.dx">dx (CoordinateSystem property)</a>
+</li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.dy">dy (CoordinateSystem property)</a>
 </li>
   </ul></td>
@@ -601,10 +644,16 @@
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.endpoint">endpoint (CoordinateSystem attribute)</a>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.ellipticity">ellipticity (FiberBundle attribute)</a>
+
+      <ul>
+        <li><a href="code/tapers.html#FiberFusing.taper.Taper.ellipticity">(Taper attribute)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.endpoint">endpoint (CoordinateSystem attribute)</a>
+</li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.ensure_odd">ensure_odd() (CoordinateSystem method)</a>
 </li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.ensure_odd_resolution">ensure_odd_resolution() (CoordinateSystem method)</a>
@@ -615,6 +664,10 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.materials.Fiber">Fiber (class in FiberFusing.materials)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle">FiberBundle (class in FiberFusing.bundle)</a>
+</li>
       <li>
     FiberFusing.geometries
 
@@ -631,16 +684,28 @@
       </ul></li>
       <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader">FiberLoader (class in FiberFusing.fiber.loader)</a>
 </li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.fibers">fibers (FiberBundle attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.find_nearest_indices">find_nearest_indices() (CoordinateSystem method)</a>
 </li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.from_bounds_and_resolution">from_bounds_and_resolution() (CoordinateSystem class method)</a>
 </li>
+      <li><a href="code/bundles.html#FiberFusing.materials.Fiber.from_catalog">from_catalog() (Fiber class method)</a>
+</li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.from_profile">from_profile() (Geometry class method)</a>
 </li>
-      <li><a href="code/profile.html#FiberFusing.profile.Profile.fusion_degree">fusion_degree (Profile property)</a>
+      <li><a href="code/bundles.html#FiberFusing.materials.Material.fused_silica">fused_silica() (Material static method)</a>
 </li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.fusion_degree">fusion_degree (FiberBundle attribute)</a>
+
+      <ul>
+        <li><a href="code/profile.html#FiberFusing.profile.Profile.fusion_degree">(Profile property)</a>
+</li>
+        <li><a href="code/tapers.html#FiberFusing.taper.Taper.fusion_degree">(Taper attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.fusion_diagnostics">fusion_diagnostics (Profile property)</a>
 </li>
   </ul></td>
@@ -655,14 +720,16 @@
 </li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry">Geometry (class in FiberFusing.geometry)</a>
 </li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.geometry">geometry (FiberBundle property)</a>
+</li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.get_boundaries">get_boundaries() (Geometry method)</a>
 </li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.get_coordinates_flattened">get_coordinates_flattened() (CoordinateSystem method)</a>
 </li>
-      <li><a href="code/profile.html#FiberFusing.profile.Profile.get_core_positions">get_core_positions() (Profile method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/profile.html#FiberFusing.profile.Profile.get_core_positions">get_core_positions() (Profile method)</a>
+</li>
       <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.get_fiber_file_path">get_fiber_file_path() (FiberLoader method)</a>
 </li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.get_index_range">get_index_range() (Geometry method)</a>
@@ -678,15 +745,27 @@
   </ul></td>
 </tr></table>
 
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.hexagonal">hexagonal() (FiberBundle class method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.index_scrambling">index_scrambling (Geometry attribute)</a>
 </li>
-      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.initialize">initialize() (Geometry method)</a>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.indices">indices (CrossSection attribute)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.materials.Fiber.indices">indices() (Fiber method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.initialize">initialize() (Geometry method)</a>
+</li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.interpolate_at_point">interpolate_at_point() (CoordinateSystem method)</a>
 </li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.is_uniform">is_uniform() (CoordinateSystem method)</a>
@@ -697,12 +776,20 @@
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code/profile.html#FiberFusing.profile.StructureType.LINEAR">LINEAR (StructureType attribute)</a>
+      <li><a href="code/bundles.html#FiberFusing.materials.Fiber.layers">layers (Fiber attribute)</a>
 </li>
-      <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.load_fiber">load_fiber() (FiberLoader method)</a>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.layout">layout (FiberBundle attribute)</a>
+</li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.length">length (Taper attribute)</a>
+</li>
+      <li><a href="code/profile.html#FiberFusing.profile.StructureType.LINEAR">LINEAR (StructureType attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.linear">linear() (FiberBundle class method)</a>
+</li>
+      <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.load_fiber">load_fiber() (FiberLoader method)</a>
+</li>
       <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.load_fiber_as_dict">load_fiber_as_dict() (FiberLoader method)</a>
 </li>
       <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.load_yaml_configuration">load_yaml_configuration() (FiberLoader method)</a>
@@ -715,10 +802,22 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.make_fiber">make_fiber() (FiberLoader method)</a>
 </li>
-      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.mesh">mesh (Geometry attribute)</a>
+      <li><a href="code/bundles.html#FiberFusing.materials.Material">Material (class in FiberFusing.materials)</a>
 </li>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.material_fractions">material_fractions (CrossSection attribute)</a>
+</li>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.material_ids">material_ids (CrossSection property)</a>
+</li>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.mesh">mesh (CrossSection property)</a>
+
+      <ul>
+        <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.mesh">(Geometry attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.model">model (FiberBundle attribute)</a>
+</li>
       <li>
     module
 
@@ -734,10 +833,14 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.nx">nx (CoordinateSystem attribute)</a>
+      <li><a href="code/bundles.html#FiberFusing.materials.Fiber.name">name (Fiber attribute)</a>
+</li>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.names">names (CrossSection attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.nx">nx (CoordinateSystem attribute)</a>
+</li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.ny">ny (CoordinateSystem attribute)</a>
 </li>
   </ul></td>
@@ -754,21 +857,43 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.plot">plot() (Geometry method)</a>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.permittivity">permittivity (CrossSection property)</a>
+</li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.pitch_ratio">pitch_ratio (Taper attribute)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.pitch_scale">pitch_scale (FiberBundle attribute)</a>
+</li>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.plot">plot() (CrossSection method)</a>
 
       <ul>
+        <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.plot">(FiberBundle method)</a>
+</li>
+        <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.plot">(Geometry method)</a>
+</li>
         <li><a href="code/profile.html#FiberFusing.profile.Profile.plot">(Profile method)</a>
 </li>
       </ul></li>
-      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.plot_patch">plot_patch() (Geometry method)</a>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.plot_3d">plot_3d() (Taper method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.plot_cross_sections">plot_cross_sections() (Taper method)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.plot_fusion">plot_fusion() (FiberBundle method)</a>
+</li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.plot_longitudinal">plot_longitudinal() (Taper method)</a>
+</li>
+      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.plot_patch">plot_patch() (Geometry method)</a>
+</li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.plot_raster">plot_raster() (Geometry method)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.positions">positions (FiberBundle attribute)</a>
 </li>
       <li><a href="code/profile.html#FiberFusing.fiber.loader.FiberLoader.process_layers">process_layers() (FiberLoader method)</a>
 </li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile">Profile (class in FiberFusing.profile)</a>
+</li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.profile">profile (Taper attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -780,17 +905,29 @@
 </li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.randomize_fiber_structures_index">randomize_fiber_structures_index() (Geometry method)</a>
 </li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.rasterize">rasterize() (FiberBundle method)</a>
+
+      <ul>
+        <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.rasterize">(Geometry method)</a>
+</li>
+      </ul></li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.rasterize_polygons">rasterize_polygons() (Geometry method)</a>
 </li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.refine">refine() (CoordinateSystem method)</a>
 </li>
-      <li><a href="code/profile.html#FiberFusing.profile.Profile.refractive_index_list">refractive_index_list (Profile property)</a>
+      <li><a href="code/sections.html#FiberFusing.sampling.CrossSection.refractive_index">refractive_index (CrossSection property)</a>
 </li>
-      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.refractive_index_maximum">refractive_index_maximum (Geometry property)</a>
+      <li><a href="code/profile.html#FiberFusing.profile.Profile.refractive_index_list">refractive_index_list (Profile property)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.refractive_index_maximum">refractive_index_maximum (Geometry property)</a>
+</li>
       <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.refractive_index_minimum">refractive_index_minimum (Geometry property)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.regions">regions (FiberBundle property)</a>
+</li>
+      <li><a href="code/tapers.html#FiberFusing.relaxation.relax">relax() (in module FiberFusing.relaxation)</a>
 </li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.removed_section">removed_section (Profile property)</a>
 </li>
@@ -810,6 +947,8 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.scale">scale (FiberBundle attribute)</a>
+</li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.scale">scale() (CoordinateSystem method)</a>
 </li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.scale_position">scale_position() (Profile method)</a>
@@ -828,6 +967,8 @@
 </li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.square_domain">square_domain() (CoordinateSystem class method)</a>
 </li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.steps">steps (FiberBundle attribute)</a>
+</li>
       <li><a href="code/profile.html#FiberFusing.profile.Profile.structure_dictionary">structure_dictionary (Profile property)</a>
 </li>
       <li><a href="code/profile.html#FiberFusing.profile.StructureType">StructureType (class in FiberFusing.profile)</a>
@@ -840,12 +981,28 @@
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper">Taper (class in FiberFusing.taper)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.taper">taper() (FiberBundle method)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.tension">tension (FiberBundle attribute)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.to_lightwave2d">to_lightwave2d() (FiberBundle method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/bundles.html#FiberFusing.materials.Fiber.to_pyfibermodes">to_pyfibermodes() (Fiber method)</a>
+</li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.to_supymode">to_supymode() (FiberBundle method)</a>
+</li>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.translate">translate() (CoordinateSystem method)</a>
 
       <ul>
         <li><a href="code/profile.html#FiberFusing.profile.Profile.translate">(Profile method)</a>
 </li>
       </ul></li>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.twist">twist (Taper attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -886,11 +1043,17 @@
         <li><a href="code/geometry.html#FiberFusing.geometry.Geometry.validate_y_bounds">(Geometry class method)</a>
 </li>
       </ul></li>
+      <li><a href="code/bundles.html#FiberFusing.bundle.FiberBundle.viscosity">viscosity (FiberBundle attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="W">W</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/tapers.html#FiberFusing.taper.Taper.waist_ratio">waist_ratio (Taper attribute)</a>
+</li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/coordinate_system.html#FiberFusing.coordinate_system.CoordinateSystem.with_padding">with_padding() (CoordinateSystem method)</a>
 </li>

@@ -1,64 +1,65 @@
-Build your first fused-fiber mesh
-=================================
+Build your first mesh
+=====================
 
-Start with three SMF28 fibers in air. The goal is to obtain a two-dimensional
-array of refractive indices and locate its samples in physical space. Install
-FiberFusing with Python 3.10 or later::
+How much of a seven-fiber bundle belongs to its central core? Build the
+cross-section, measure the core from the sampled grid, and check the result
+against its catalog radius. This example needs only FiberFusing and its
+standard dependencies.
 
-    python -m pip install FiberFusing
+Install and check the import
+----------------------------
 
-You can also open the `Colab notebook <https://colab.research.google.com/github/MartinPdeS/FiberFusing/blob/master/notebook.ipynb>`_
-to explore in a browser.
+Use Python 3.10 or later. To install a published release, run
 
-Set the glass geometry
-----------------------
+.. code-block:: console
 
-SMF28 has a 125 µm cladding diameter in the bundled catalog. The profile
-takes a **radius in meters**, so pass ``62.5e-6``. A circular arrangement
-of three fibers puts their centers at the vertices of an equilateral triangle.
+   $ python -m pip install FiberFusing
+   $ python -c "from FiberFusing import FiberBundle"
+
+If the installed release predates ``FiberBundle``, run
+``python -m pip install -e .`` from the checkout containing these examples.
+For a release with the profile API, see :doc:`profiles`.
+
+Build and measure
+-----------------
+
+The central SMF28 fiber has a 4.1 µm core radius. Six HI1060 fibers
+surround it. They share the default fused-silica cladding. Specify lengths
+in meters and use the vacuum wavelength, here 1550 nm.
+
+.. literalinclude:: ../examples/geometry/plot_quickstart.py
+   :language: python
+   :start-at: from FiberFusing
+
+.. code-block:: text
+
+   (350, 350)
+   Center core area = 52.810 µm²
+
+The first dimension counts rows along y, the second columns along x.
+``0:core`` identifies the center fiber's core. The outer six cores have
+the same numerical aperture, so selecting pixels by refractive index alone
+would count more than one core. The region name isolates the one we want.
+
+As a check, :math:`\pi(4.1\,\mu\mathrm{m})^2` gives 52.810 µm² to three
+decimal places. The conversion from square meters to square micrometers
+requires a factor of :math:`10^{12}`.
+
+Inspect the result
+------------------
 
 .. code-block:: python
 
-    from FiberFusing import Geometry
-    from FiberFusing.profile import Profile, StructureType
+   print(section.names)
+   print(section.indices)
+   section.plot(show=False).write_html("bundle.html")
 
-    profile = Profile().add_structure(
-        structure_type=StructureType.CIRCULAR,
-        number_of_fibers=3,
-        fiber_radius=62.5e-6,
-        fusion_degree=0.4,
-    )
-    profile.refractive_index = 1.4444
-    for core in profile.cores:
-        print(f"({core.x * 1e6:.1f}, {core.y * 1e6:.1f}) µm")
+.. figure:: /gallery/geometry/images/sphx_glr_plot_bundle_001.png
+   :alt: Index map of seven fused fibers in air, with a central SMF28 fiber and six HI1060 neighbors.
 
-The three coordinates locate the cores after fusion. At this degree their
-nearest-neighbor spacing is about 97.3 µm. To build a row of fibers, change
-the arrangement to ``StructureType.LINEAR``.
+   The left panel shows the whole bundle. The right panel zooms into
+   the outlined window and narrows the color scale to show the core.
+   :ref:`Reproduce both panels <sphx_glr_gallery_geometry_plot_bundle.py>`.
 
-Place the materials and sample them
------------------------------------
-
-.. code-block:: python
-
-    geometry = Geometry.from_profile(profile=profile, fiber_name="SMF28", resolution=350)
-    grid = geometry.coordinate_system
-    print(geometry.mesh.shape)
-    print(geometry.get_index_range())
-
-The mesh has 350 rows along y and 350 columns along x. The material list
-starts with air (1.0) and fused cladding (1.4444), followed by an index of
-about 1.45117 for each core. The loader uses the catalog numerical aperture
-of 0.14 and the supplied cladding index to calculate the core index.
-
-.. figure:: /gallery/geometry/images/sphx_glr_plot_ring_3_001.png
-   :alt: Geometric outlines and core centers alongside the rasterized index mesh for the three-fiber ring.
-
-   The left panel shows the constituent fiber outlines inside the fused boundary.
-   The right panel shows the refractive index assigned to each sample. The cores
-   occupy only a few pixels at this scale.
-
-Save the two panels from a script with ``geometry.plot(show=False).savefig("ring.png")``.
-To extract numbers from the same mesh, continue to :doc:`guide`. The
-:ref:`complete ring example <sphx_glr_gallery_geometry_plot_ring_3.py>` includes
-a downloadable script.
+:ref:`Download the calculation <sphx_glr_gallery_geometry_plot_quickstart.py>`
+or continue to :doc:`sampling` to see how grid alignment changes the estimate.

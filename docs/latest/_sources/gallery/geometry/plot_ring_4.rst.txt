@@ -58,10 +58,10 @@ This script demonstrates how to create and visualize a 4x4 ring geometry using t
 
 
 
-.. image-sg:: /gallery/geometry/images/sphx_glr_plot_ring_4_001.png
-   :alt: plot ring 4
-   :srcset: /gallery/geometry/images/sphx_glr_plot_ring_4_001.png
-   :class: sphx-glr-single-img
+.. raw:: html
+
+   <iframe src="../../_static/interactive/gallery/geometry/sphx_glr_plot_ring_4_001.html" title="plot ring 4" width="100%" height="524" loading="lazy" style="border:0" allowfullscreen></iframe>
+
 
 
 
@@ -88,10 +88,10 @@ This script demonstrates how to create and visualize a 4x4 ring geometry using t
 
 
 
-.. image-sg:: /gallery/geometry/images/sphx_glr_plot_ring_4_002.png
-   :alt: Fiber structure, Fiber structure
-   :srcset: /gallery/geometry/images/sphx_glr_plot_ring_4_002.png
-   :class: sphx-glr-single-img
+.. raw:: html
+
+   <iframe src="../../_static/interactive/gallery/geometry/sphx_glr_plot_ring_4_002.html" title="plot ring 4" width="100%" height="454" loading="lazy" style="border:0" allowfullscreen></iframe>
+
 
 
 
@@ -100,7 +100,7 @@ This script demonstrates how to create and visualize a 4x4 ring geometry using t
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.295 seconds)
+   **Total running time of the script:** (0 minutes 5.067 seconds)
 
 
 .. _sphx_glr_download_gallery_geometry_plot_ring_4.py:
