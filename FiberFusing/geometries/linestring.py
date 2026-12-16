@@ -8,6 +8,8 @@ from pydantic.dataclasses import dataclass
 from dataclasses import field
 from shapely.affinity import scale
 import shapely.geometry as geo
+import plotly.graph_objects as go
+from FiberFusing.plottings import plotting, POSITION
 
 from FiberFusing.geometries.base_class import Alteration
 from FiberFusing.utils import config_dict
@@ -94,19 +96,17 @@ class LineString(Alteration):
         y = p0.y * (1 - t) + p1.y * t
         return geometries.Point(position=(x, y))
 
-    def render_on_axis(self, ax, **kwargs) -> None:
-        """
-        Renders the line string on a given matplotlib axis.
+    @plotting()
+    def plot(self, **kwargs):
+        """Return a line in micrometers with optional Plotly Scatter settings."""
+        figure = go.Figure()
+        self.render_on_axis(figure, **kwargs)
+        return figure
 
-        Parameters
-        ----------
-        ax : matplotlib.axes.Axes
-            The axes to render the line string on.
-        **kwargs : keyword arguments
-            Additional keyword arguments to pass to the plot function.
-        """
+    def render_on_axis(self, ax, **kwargs) -> None:
+        """Append this line in micrometers to the supplied Plotly figure."""
         x, y = self._shapely_object.xy
-        ax.plot(x, y, **kwargs)
+        ax.add_scatter(x=np.asarray(x) * 1e6, y=np.asarray(y) * 1e6, mode="lines", hovertemplate=POSITION, **kwargs)
 
     def make_length(self, length: float) -> Self:
         """ Returns a new LineString scaled to the specified length. """

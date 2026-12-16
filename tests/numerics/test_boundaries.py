@@ -4,7 +4,6 @@
 import pytest
 from unittest.mock import patch
 from itertools import product
-import matplotlib.pyplot as plt
 from FiberFusing import Geometry, DomainAlignment, BackGround
 from FiberFusing.profile import Profile, StructureType
 
@@ -16,7 +15,7 @@ boundary_combinations = list(product(x_boundaries, y_boundaries))
 
 
 @pytest.mark.parametrize('boundaries', boundary_combinations)
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_building_geometry(mock_show, boundaries):
     """
     Test the creation and plotting of a Geometry instance with different boundary arrangmentss.
@@ -24,7 +23,7 @@ def test_building_geometry(mock_show, boundaries):
     Parameters
     ----------
     mock_show : MagicMock
-        Mock object for `plt.show()` to prevent actual rendering during tests.
+        Mock object for `figure.show()` to prevent actual rendering during tests.
     boundaries : Tuple
         Tuple containing x and y boundaries to be tested.
     """
@@ -58,7 +57,6 @@ def test_building_geometry(mock_show, boundaries):
 
     # Plot the geometry (mocked)
     geometry.plot()
-    plt.close('all')
 
 
 # Run the tests if the file is executed directly

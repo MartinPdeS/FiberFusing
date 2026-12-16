@@ -64,7 +64,7 @@ def test_keep_largest_polygon(sample_multipolygon):
     assert isinstance(sample_multipolygon._shapely_object, geo.Polygon)
 
 
-@patch('matplotlib.pyplot.show')
+@patch('plotly.graph_objects.Figure.show')
 def test_plot(sample_polygon):
     sample_polygon.plot()
     # Check if the plot contains polygon elements; visual validation may be necessary.

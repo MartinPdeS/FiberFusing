@@ -3,14 +3,13 @@
 
 from unittest.mock import patch
 import pytest
-import matplotlib.pyplot as plt
 from FiberFusing.profile import Profile, StructureType
 
 
 @pytest.mark.parametrize("fusion_degree", [0.1, 0.5], ids=lambda x: f"FusionDegree_{x}")
 @pytest.mark.parametrize('number_of_fibers', [2, 3, 5], ids=lambda x: f"FusedProfile_{x}x{x}")
 @pytest.mark.parametrize('structure_type', [StructureType.CIRCULAR, StructureType.LINEAR], ids=lambda x: f"StructureType_{x}")
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_building_structure(mock_show, number_of_fibers, fusion_degree, structure_type):
     profile = Profile()
 
@@ -23,7 +22,6 @@ def test_building_structure(mock_show, number_of_fibers, fusion_degree, structur
 
     profile.plot()
     mock_show.assert_called_once()  # Verify that show was called exactly once
-    plt.close()
 
 
 def test_randomize_core_position():

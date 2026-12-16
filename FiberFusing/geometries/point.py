@@ -7,8 +7,8 @@ from typing_extensions import Self
 import numpy
 from pydantic.dataclasses import dataclass
 import shapely.geometry as geo
-import matplotlib.pyplot as plt
-from FiberFusing.plottings import plotting
+import plotly.graph_objects as go
+from FiberFusing.plottings import plotting, POSITION
 
 from FiberFusing import geometries
 from FiberFusing.utils import config_dict
@@ -108,20 +108,9 @@ class Point(geometries.base_class.Alteration):
         """
         return numpy.sqrt((self.x - other.x)**2 + (self.y - other.y)**2)
 
-    @plotting(nrows=1, ncols=1)
-    def plot(self, axes: plt.Axes, marker: str = 'x', size: int = 20, label: str = None) -> None:
-        """
-        Renders this point on the given axis, optionally with text.
-
-        Parameters
-        ----------
-        ax : plt.Axes
-            The Matplotlib axis to render the point on.
-        marker : str
-            The marker style for the point.
-        size : int
-            The size of the point marker.
-        label : str
-            The label for the point, if any.
-        """
-        axes.scatter(self.x, self.y, label=label, marker=marker, s=size)
+    @plotting()
+    def plot(self, marker: str = "x", size: int = 20, label: str = None):
+        """Return a point in micrometers with the specified marker, size and legend label."""
+        return go.Figure(go.Scatter(x=[self.x * 1e6], y=[self.y * 1e6], mode="markers",
+                                    marker=dict(symbol="circle" if marker == "o" else marker, size=size),
+                                    name=label or "Point", hovertemplate=POSITION))

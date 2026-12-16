@@ -6,12 +6,10 @@ from enum import Enum
 import numpy
 from scipy.ndimage import gaussian_filter
 import FiberFusing
-import matplotlib.pyplot as plt
-import matplotlib.colors as colors
-from mpl_toolkits.axes_grid1 import make_axes_locatable
+import plotly.graph_objects as go
 from pydantic import field_validator
 from pydantic.dataclasses import dataclass
-from FiberFusing.plottings import plotting
+from FiberFusing.plottings import plotting, panels, index_map
 from FiberFusing.coordinate_system import CoordinateSystem
 from FiberFusing.utils import config_dict
 
@@ -464,103 +462,33 @@ class Geometry:
 
         return mesh
 
-    @plotting(nrows=1, ncols=1)
-    def plot_patch(self, axes: plt.Axes) -> None:
-        """
-        Render the patch representation of the geometry onto a given matplotlib axis.
-
-        Parameters
-        ----------
-        ax : plt.Axes, optional
-            The matplotlib axis on which the patch representation will be plotted. If not provided, a new axis is created.
-        show : bool, optional
-            Whether to display the plot immediately. Default is True.
-
-        Returns
-        -------
-        None
-        """
+    @plotting()
+    def plot_patch(self):
+        """Return the continuous structures and core positions in micrometers."""
+        figure = go.Figure()
         for structure in self.structure_list:
-            if isinstance(structure, FiberFusing.background.BackGround):
+            if isinstance(structure, FiberFusing.BackGround):
                 continue
-
             if isinstance(structure, FiberFusing.profile.Profile):
-                structure.plot(
-                    axes=axes,
-                    show=False,
-                    show_added=False,
-                    show_removed=False,
-                    show_centers=False,
-                    show_fibers=True,
-                )
-                continue
+                layer = structure.plot(show=False, show_added=False, show_removed=False, show_fibers=True)
+            else:
+                layer = structure.plot(show=False)
+            figure.add_traces(layer.data)
+        return figure
 
-            structure.plot(axes=axes, show=False)
+    @plotting()
+    def plot_raster(self, gamma: float = 5):
+        """Return the index heatmap with a positive color exponent and unmodified hover values."""
+        return index_map(grid=self.coordinate_system, values=self.mesh, gamma=gamma)
 
-        axes.set(
-            title="Fiber structure", xlabel=r"x-distance [m]", ylabel=r"y-distance [m]"
-        )
-
-    @plotting(nrows=1, ncols=1)
-    def plot_raster(self, axes: plt.Axes, gamma: float = 5) -> None:
-        """
-        Render the rasterized representation of the geometry onto a given matplotlib axis.
+    @plotting(spatial=False)
+    def plot(self, gamma: float = 5):
+        """Return structure and sampled index on matching transverse domains.
 
         Parameters
         ----------
-        ax : plt.Axes, optional
-            The matplotlib axis on which the rasterized representation will be plotted. If not provided, a new axis is created.
-        show : bool, optional
-            Whether to display the plot immediately. Default is True.
-        gamma : float, optional
-            The gamma correction value for the color normalization. Default is 5.
-
-        Returns
-        -------
-        None
+        gamma : float
+            Positive exponent controlling only the heatmap color scale.
         """
-        image = axes.pcolormesh(
-            self.coordinate_system.x_vector,
-            self.coordinate_system.y_vector,
-            self.mesh,
-            cmap="Blues",
-            norm=colors.PowerNorm(gamma=gamma),
-        )
-
-        divider = make_axes_locatable(axes)
-        cax = divider.append_axes("right", size="5%", pad=0.05)
-        axes.get_figure().colorbar(image, cax=cax, orientation="vertical")
-
-        axes.set(
-            title="Fiber structure", xlabel=r"x-distance [m]", ylabel=r"y-distance [m]"
-        )
-
-    @plotting(
-        nrows=1,
-        ncols=2,
-        subplot_kw=dict(
-            aspect="equal", xlabel="x-distance [m]", ylabel="y-distance [m]"
-        ),
-    )
-    def plot(self, axes, gamma: float = 5) -> plt.Figure:
-        """
-        Plot the different representations (patch and mesh) of the geometry.
-
-        Parameters
-        ----------
-        show : bool, optional
-            Whether to immediately show the plot. Default is True.
-        gamma : float, optional
-            The gamma correction value for the color normalization used in the mesh plot. Default is 5.
-
-        Returns
-        -------
-        plt.Figure
-            The matplotlib figure encompassing all the axes used in the plot.
-        """
-        axes[0].sharex(axes[1])
-        axes[0].sharey(axes[1])
-
-        self.plot_patch(axes=axes[0], show=False)
-
-        self.plot_raster(axes=axes[1], show=False, gamma=gamma)
+        return panels(figures=[self.plot_patch(show=False), self.plot_raster(show=False, gamma=gamma)],
+                      titles=["Fiber structure", "Refractive index"])

@@ -5,8 +5,8 @@ from typing import Tuple, Optional
 import numpy
 import pprint
 from copy import deepcopy
-import matplotlib.pyplot as plt
-from FiberFusing.plottings import plotting
+import plotly.graph_objects as go
+from FiberFusing.plottings import plotting, index_map, CORE, GLASS
 
 from FiberFusing import Circle, CircleOpticalStructure
 from FiberFusing.geometries.point import Point
@@ -518,18 +518,14 @@ class GenericFiber():
             coordinate_system=coordinate_system
         )
 
-    @plotting(nrows=1, ncols=1)
-    def plot(self, axes: plt.Axes = None) -> None:
-        """
-        Plot the fiber geometry representation including patch and raster-mesh.
-
-        Parameters
-        ----------
-        resolution : int, optional
-            Resolution for rasterizing structures. Default is 300.
-        """
-        for structure in self.fiber_structure:
-            plot_polygon(ax=axes, polygon=structure.polygon._shapely_object)
+    @plotting()
+    def plot(self):
+        """Return the fiber layers as separate Plotly traces in micrometers."""
+        figure = go.Figure()
+        for layer in self.fiber_structure:
+            plot_polygon(figure=figure, polygon=layer.polygon._shapely_object, label=layer.name,
+                         facecolor=CORE if "core" in layer.name.lower() else GLASS)
+        return figure
 
     def get_structures_boundaries(self) -> numpy.ndarray:
         """
@@ -575,33 +571,7 @@ class GenericFiber():
         """
         return self.get_structure_max_min_boundaries()
 
-    @plotting(nrows=1, ncols=1)
-    def plot_raster(self, axes: plt.Axes, coordinate_system) -> None:
-        """
-        Render the rasterized representation of the geometry onto a given matplotlib axis.
-
-        Parameters
-        ----------
-        ax : plt.Axes, optional
-            The matplotlib axis on which the rasterized representation will be plotted. If not provided, a new axis is created.
-        show : bool, optional
-            Whether to display the plot immediately. Default is True.
-
-        Returns
-        -------
-        None
-        """
-        mesh = self.get_raster_mesh(coordinate_system=coordinate_system)
-        axes.pcolormesh(
-            coordinate_system.x_vector,
-            coordinate_system.y_vector,
-            mesh,
-            cmap='Blues'
-        )
-
-        axes.set(
-            title='Fiber structure',
-            xlabel=r'x-distance',
-            ylabel=r'y-distance'
-        )
-
+    @plotting()
+    def plot_raster(self, coordinate_system):
+        """Return a Plotly heatmap on the supplied grid of sample positions in meters."""
+        return index_map(grid=coordinate_system, values=self.get_raster_mesh(coordinate_system=coordinate_system))

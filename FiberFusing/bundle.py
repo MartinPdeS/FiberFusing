@@ -1,14 +1,15 @@
 """Continuous fused layouts and wavelength-independent geometry sampling."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 from math import cos, sin, pi
 import numpy as np
 import shapely
+import plotly.graph_objects as go
 from shapely import affinity
 from scipy.ndimage import gaussian_filter
 from FiberFusing.coordinate_system import CoordinateSystem
 from FiberFusing.materials import Fiber, Material, metres, index_at
-from FiberFusing.plottings import plotting, plot_polygon
+from FiberFusing.plottings import plotting, plot_polygon, GLASS, CORE
 from FiberFusing.profile import Profile, StructureType
 from FiberFusing.relaxation import relax
 from FiberFusing.sampling import CrossSection, sample
@@ -214,12 +215,47 @@ class FiberBundle:
         return CrossSection(coordinate_system=grid, indices=np.array(indices), names=tuple(names), material_fractions=fractions)
 
     @plotting()
-    def plot(self, *, axes):
-        """Return a figure of continuous regions in metres."""
-        for number, (shape, _) in enumerate(self.regions):
-            plot_polygon(ax=axes, polygon=shape, facecolor="lightblue" if number == 0 else "darkorange")
-        axes.set(aspect="equal", xlabel="x (m)", ylabel="y (m)")
-        axes.autoscale_view()
+    def plot(self):
+        """Return the cladding and each optical layer as individually selectable traces."""
+        figure = go.Figure()
+        labels = ["Cladding"]
+        for number, fiber in enumerate(self.fibers):
+            labels.extend(f"{number} · {fiber.name} · {name}" for name, _, _ in fiber.layers[1:])
+        for index, ((shape, _), label) in enumerate(zip(self.regions, labels)):
+            plot_polygon(figure=figure, polygon=shape, label=label, facecolor=GLASS if index == 0 else CORE,
+                         alpha=0.65 if index == 0 else 1)
+        return figure
+
+    @plotting()
+    def plot_fusion(self, *, degrees=None):
+        """Return an interactive slider through independently computed cross-sections.
+
+        Parameters
+        ----------
+        degrees : iterable of float, optional
+            Fusion samples in [0, 1]. Defaults to six samples including both endpoints.
+            Each step solves a new layout. No interpolation is applied.
+        """
+        values = list(np.linspace(0, 1, 6) if degrees is None else degrees)
+        if not values:
+            raise ValueError("Provide at least one fusion degree")
+        frames = []
+        steps = []
+        bounds = []
+        for number, degree in enumerate(values):
+            section = replace(self, fusion_degree=degree)
+            traces = section.plot(show=False).data
+            bounds.append(section.geometry[0].bounds)
+            frames.append(go.Frame(name=str(number), data=traces))
+            steps.append(dict(method="animate", label=f"{degree:.4g}", args=[[str(number)], dict(
+                mode="immediate", frame=dict(duration=0, redraw=True), transition=dict(duration=0))]))
+        figure = go.Figure(data=frames[0].data, frames=frames)
+        left, bottom, right, top = np.asarray(bounds).T * 1e6
+        margin = max(right.max()-left.min(), top.max()-bottom.min()) * 0.06
+        figure.update_layout(xaxis_range=[left.min()-margin, right.max()+margin],
+                             yaxis_range=[bottom.min()-margin, top.max()+margin],
+                             sliders=[dict(active=0, steps=steps, currentvalue=dict(prefix="Fusion degree  "))])
+        return figure
 
     def taper(self, *, length, waist_ratio, **options):
         """Create a longitudinal device of given length in metres and final radius ratio."""

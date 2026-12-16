@@ -1,6 +1,6 @@
 """Cross-section regressions in SI units."""
 from dataclasses import replace
-from matplotlib import pyplot as plt
+import plotly.graph_objects as go
 from scipy import sparse
 from FiberFusing import Fiber, FiberBundle
 from FiberFusing.coordinate_system import CoordinateSystem
@@ -61,7 +61,7 @@ def test_taper_and_layout():
     mesh = waist.rasterize(wavelength=1.55e-6, resolution=150)
     np.testing.assert_allclose(mesh.material_fractions.sum(axis=0), 1)
     for figure in (mesh.plot(show=False), device.plot_cross_sections(count=2, show=False), device.plot_longitudinal(show=False)):
-        plt.close(figure)
+        assert isinstance(figure, go.Figure) and figure.data
     with pytest.raises(ValueError):
         device.at(z=-0.1)
 

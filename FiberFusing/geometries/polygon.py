@@ -7,7 +7,7 @@ import numpy as np
 from shapely import contains_xy, prepare
 from FiberFusing.sampling import mask
 import shapely.geometry as geo
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 from shapely.ops import split
 from shapely import affinity
 
@@ -103,19 +103,12 @@ class Polygon(geometries.base_class.Alteration):
         prepare(self._shapely_object)
         return contains_xy(self._shapely_object, coordinates[:, 0], coordinates[:, 1])
 
-    @plotting(nrows=1, ncols=1)
-    def plot(self, axes: plt.Axes, **kwargs) -> None:
-        """
-        Plots the polygon on the given Matplotlib axis.
-
-        Parameters
-        ----------
-        ax : plt.Axes
-            The Matplotlib axis where the polygon should be plotted.
-        **kwargs
-            Additional keyword arguments passed to the plotting function.
-        """
-        plot_polygon(ax=axes, polygon=self._shapely_object, **kwargs)
+    @plotting()
+    def plot(self, **kwargs):
+        """Return a Plotly figure of the boundary, with optional facecolor, alpha and label."""
+        figure = go.Figure()
+        plot_polygon(figure=figure, polygon=self._shapely_object, **kwargs)
+        return figure
 
     def rasterize(self, coordinate_system: CoordinateSystem) -> np.ndarray:
         """

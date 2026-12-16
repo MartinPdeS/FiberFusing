@@ -3,13 +3,13 @@
 
 from __future__ import annotations
 from typing import Union, Optional, List, Dict, Tuple
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 import logging
 import copy
 from numbers import Real
 from enum import Enum
-from FiberFusing.plottings import plotting
+from FiberFusing.plottings import plotting, plot_polygon, POSITION
 
 from FiberFusing.coordinate_system import CoordinateSystem
 from FiberFusing.shapes.circle import Circle
@@ -475,51 +475,37 @@ class Profile(OverlayStructureBaseClass):
     def added_section(self) -> object:
         return union_geometries(*self.added_section_list)
 
-    @plotting(nrows=1, ncols=1)
-    def plot(
-            self,
-            axes: plt.Axis,
-            show_structure: bool = True,
-            show_centers: bool = False,
-            show_cores: bool = True,
-            show_added: bool = True,
-            show_fibers: bool = False,
-            show_removed: bool = True) -> None:
-        """
-        Plot the structure using matplotlib.
+    @plotting()
+    def plot(self, show_structure=True, show_centers=False, show_cores=True, show_added=True,
+             show_fibers=False, show_removed=True):
+        """Return a Plotly view of the profile in micrometers.
 
         Parameters
         ----------
-        ax : matplotlib.axes.Axes
-            The axis to render on.
-        show_structure : bool, optional
-            Whether to show the fused structure. Default is True.
-        show_centers : bool, optional
-            Whether to show the unfused fibers. Default is False.
-        show_shifted_cores : bool, optional
-            Whether to show the shifted cores. Default is True.
-        show_added : bool, optional
-            Whether to show added sections. Default is True.
-        show_removed : bool, optional
-            Whether to show removed sections. Default is True.
+        show_structure, show_fibers : bool
+            Display the fused cladding and original fiber outlines.
+        show_cores, show_centers : bool
+            Mark shifted core positions and disk centers.
+        show_added, show_removed : bool
+            Show the sections added and removed during fusion.
         """
+        figure = go.Figure()
         if show_structure:
-            self.clad_structure.plot(axes=axes, show=False)
-
+            plot_polygon(figure=figure, polygon=self.clad_structure._shapely_object, label="Cladding")
         if show_fibers:
-            for fiber in self.fiber_list:
-                fiber.plot(axes=axes, show=False)
-
-        if show_added:
-            self.added_section.plot(axes=axes, facecolor='green', show=False)
-
-        if show_removed:
-            self.removed_section.plot(axes=axes, facecolor='red', show=False)
-
-        if show_cores:
-            for idx, fiber in enumerate(self.fiber_list):
-                fiber.shifted_core.plot(axes=axes, marker='x', size=40, label=f'Core$_{idx}$', show=False)
-
-        if show_centers:
-            for idx, fiber in enumerate(self.fiber_list):
-                fiber.center.plot(axes=axes, marker='o', size=40, label=f'Center$_{idx}$', show=False)
+            for number, fiber in enumerate(self.fiber_list):
+                plot_polygon(figure=figure, polygon=fiber._shapely_object, label="Input fibers",
+                             facecolor="rgba(0,0,0,0)", legendgroup="inputs", showlegend=number == 0)
+        if show_added and self.added_section_list:
+            plot_polygon(figure=figure, polygon=self.added_section._shapely_object, label="Added", facecolor="#0eac85")
+        if show_removed and self.removed_section_list:
+            plot_polygon(figure=figure, polygon=self.removed_section._shapely_object, label="Removed", facecolor="#d64155")
+        for enabled, points, name, symbol, color in (
+            (show_cores, self.cores, "Core", "x", "#e6751f"),
+            (show_centers, [fiber.center for fiber in self.fiber_list], "Center", "circle-open", "#136089"),
+        ):
+            if enabled:
+                figure.add_scatter(x=[point.x * 1e6 for point in points], y=[point.y * 1e6 for point in points],
+                                   mode="markers", marker=dict(symbol=symbol, size=10, color=color), name=name,
+                                   hovertemplate=name + " %{pointNumber}<br>" + POSITION + "<extra></extra>")
+        return figure

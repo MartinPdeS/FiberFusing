@@ -35,7 +35,7 @@ dependencies = [
     "typing_extensions>=4.4",
     "pydantic>=2,<3",
     "scipy",
-    "matplotlib>=3.8,<4",
+    "plotly>=6.1.1,<7",
     "numpy",
     "shapely >=2.0",
 ]
@@ -51,7 +51,8 @@ release = ["martinpdes-maintenance"]
 dev = ["martinpdes-maintenance[quality]", "twine>=6,<7"]
 testing = ["martinpdes-maintenance[testing]"]
 
-documentation = ["MartinPdeS-docs"]
+export = ["kaleido>=1,<2"]
+documentation = ["MartinPdeS-docs", "kaleido>=1,<2"]
 
 [tool.setuptools.packages.find]
 include = ["FiberFusing", "FiberFusing.*"]

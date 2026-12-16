@@ -3,12 +3,11 @@
 
 import pytest
 from unittest.mock import patch
-import matplotlib.pyplot as plt
 from FiberFusing.fiber import FiberLoader, GenericFiber
 from FiberFusing import GradedIndex
 
 
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_load_fiber(mock_show):
     """Test loading a standard fiber from the catalogue."""
 
@@ -17,11 +16,10 @@ def test_load_fiber(mock_show):
     assert fiber is not None, "Fiber should be loaded successfully."
 
     fiber.plot()
-    plt.close()
     mock_show.assert_called()
 
 
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_custom_fiber(mock_show):
     """Test creating and plotting a custom fiber."""
     fiber = GenericFiber()
@@ -31,11 +29,10 @@ def test_custom_fiber(mock_show):
     fiber.create_and_add_new_structure(name='core', radius=4.2 / 2, NA=0.115)
 
     fiber.plot()
-    plt.close()
     mock_show.assert_called()
 
 
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_cappilary_tube(mock_show):
     """Test creating and plotting a capillary tube."""
 
@@ -50,11 +47,10 @@ def test_cappilary_tube(mock_show):
     assert capillary_tube is not None, "Capillary tube should be created successfully."
 
     capillary_tube.plot()
-    plt.close()
     mock_show.assert_called()
 
 
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_graded_index_fiber(mock_show):
     """Test creating and plotting a graded index fiber."""
 
@@ -74,7 +70,6 @@ def test_graded_index_fiber(mock_show):
     assert fiber is not None, "Graded index fiber should be created successfully."
 
     fiber.plot()
-    plt.close()
     mock_show.assert_called()
 
 

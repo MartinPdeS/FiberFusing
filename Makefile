@@ -11,12 +11,12 @@ readme:
 editable:
 	$(PYTHON) -m pip install -e ".[testing,dev,documentation,release]"
 test:
-	MPLBACKEND=Agg $(PYTHON) -m pytest
+	$(PYTHON) -m pytest
 quality:
 	$(PYTHON) -m ruff check FiberFusing tests
 check: quality test release-check
 docs:
-	MPLBACKEND=Agg $(PYTHON) -m sphinx -W --keep-going -b html docs/source $(DOCS_BUILD_DIR)
+	$(PYTHON) -m sphinx -W --keep-going -b html docs/source $(DOCS_BUILD_DIR)
 build:
 	$(PYTHON) -m build
 package-check: build

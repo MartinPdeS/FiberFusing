@@ -3,7 +3,6 @@
 
 import pytest
 from unittest.mock import patch
-import matplotlib.pyplot as plt
 from FiberFusing import Geometry, DomainAlignment, BackGround
 from FiberFusing.fiber import FiberLoader, GenericFiber
 from FiberFusing.profile import Profile, StructureType
@@ -12,7 +11,7 @@ from FiberFusing.profile import Profile, StructureType
 @pytest.mark.parametrize("fusion_degree", [0.1, 0.5], ids=lambda x: f"FusionDegree_{x}")
 @pytest.mark.parametrize('number_of_fibers', [2, 3, 5], ids=lambda x: f"FusedProfile_{x}x{x}")
 @pytest.mark.parametrize('structure_type', [StructureType.CIRCULAR, StructureType.LINEAR], ids=lambda x: f"StructureType_{x}")
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_building_geometry(mock_show, fusion_degree, number_of_fibers, structure_type):
     """
     Test the creation and plotting of a Geometry instance with a single fused structure.
@@ -20,7 +19,7 @@ def test_building_geometry(mock_show, fusion_degree, number_of_fibers, structure
     Parameters
     ----------
     mock_show : MagicMock
-        Mock object for `plt.show()` to prevent actual rendering during tests.
+        Mock object for `figure.show()` to prevent actual rendering during tests.
     fused_structure : callable
         The structure arrangments callable to test.
     """
@@ -46,13 +45,12 @@ def test_building_geometry(mock_show, fusion_degree, number_of_fibers, structure
     geometry.add_structure(background, profile)
     geometry.initialize()
 
-    plt.close('all')
 
 
 @pytest.mark.parametrize("fusion_degree", [0.1, 0.5], ids=lambda x: f"FusionDegree_{x}")
 @pytest.mark.parametrize('number_of_fibers', [2, 3, 5], ids=lambda x: f"FusedProfile_{x}x{x}")
 @pytest.mark.parametrize('structure_type', [StructureType.CIRCULAR, StructureType.LINEAR], ids=lambda x: f"StructureType_{x}")
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_building_geometry_with_capillary(mock_show, fusion_degree, number_of_fibers, structure_type):
     """
     Test the creation and plotting of a Geometry instance with a capillary tube and a fused structure.
@@ -60,7 +58,7 @@ def test_building_geometry_with_capillary(mock_show, fusion_degree, number_of_fi
     Parameters
     ----------
     mock_show : MagicMock
-        Mock object for `plt.show()` to prevent actual rendecircular ducircular tests.
+        Mock object for `figure.show()` to prevent actual rendecircular ducircular tests.
     fused_structure : callable
         The structure arrangments callable to test.
     """
@@ -94,13 +92,12 @@ def test_building_geometry_with_capillary(mock_show, fusion_degree, number_of_fi
     geometry.add_structure(background, capillary_tube, profile)
     geometry.initialize()
     geometry.plot()
-    plt.close('all')
 
 
 @pytest.mark.parametrize("fusion_degree", [0.1, 0.5], ids=lambda x: f"FusionDegree_{x}")
 @pytest.mark.parametrize('number_of_fibers', [2, 3, 5], ids=lambda x: f"FusedProfile_{x}x{x}")
 @pytest.mark.parametrize('structure_type', [StructureType.CIRCULAR, StructureType.LINEAR], ids=lambda x: f"StructureType_{x}")
-@patch("matplotlib.pyplot.show")
+@patch("plotly.graph_objects.Figure.show")
 def test_building_geometry_with_capillary_and_fibers(mock_show, fusion_degree, number_of_fibers, structure_type):
     """
     Test the creation and plotting of a Geometry instance with a capillary tube and additional fibers.
@@ -108,7 +105,7 @@ def test_building_geometry_with_capillary_and_fibers(mock_show, fusion_degree, n
     Parameters
     ----------
     mock_show : MagicMock
-        Mock object for `plt.show()` to prevent actual rendecircular ducircular tests.
+        Mock object for `figure.show()` to prevent actual rendecircular ducircular tests.
     fused_structure : callable
         The structure arrangments callable to test.
     """
@@ -149,7 +146,6 @@ def test_building_geometry_with_capillary_and_fibers(mock_show, fusion_degree, n
 
     geometry.initialize()
     geometry.plot()
-    plt.close('all')
 
 
 def test_geometry_api():

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import numpy as np
 import shapely
-from FiberFusing.plottings import plotting
+from FiberFusing.plottings import plotting, index_map
 from FiberFusing.coordinate_system import CoordinateSystem
 
 
@@ -59,13 +59,19 @@ class CrossSection:
         return self.refractive_index
 
     @plotting()
-    def plot(self, *, axes):
-        """Plot refractive index on supplied or new axes and return the figure."""
-        grid = self.coordinate_system
-        image = axes.pcolormesh(grid.x_vector * 1e6, grid.y_vector * 1e6, self.mesh, shading="nearest")
-        axes.set(xlabel="x (µm)", ylabel="y (µm)", aspect="equal")
-        axes.figure.colorbar(image, ax=axes, label="Refractive index")
+    def plot(self, *, region=None, gamma=1):
+        """Return a heatmap with physical coordinates, index and coverage on hover.
 
+        Parameters
+        ----------
+        region : str or int, optional
+            Select coverage by region name or index. By default display the index
+            and report the dominant region and its coverage.
+        gamma : float
+            Positive color exponent. Values and hover text remain unscaled.
+        """
+        return index_map(grid=self.coordinate_system, values=self.mesh, gamma=gamma, region=region,
+                         fractions=self.material_fractions, names=self.names)
 
 def sample(*, regions, grid, method, samples):
     """Sample ordered polygons in metres and return fractions (background + regions, ny, nx).
