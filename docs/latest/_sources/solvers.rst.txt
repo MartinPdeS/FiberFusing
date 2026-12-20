@@ -15,7 +15,7 @@ the wavelength used to evaluate the refractive indices.
      - Concentric step-index layers
      - Isolated, radially symmetric fiber
    * - SuPyMode
-     - Sampled index and coordinate vectors
+     - Bundle with ordered material regions
      - Transverse mode calculation
    * - LightWave2D
      - Lossless relative-permittivity component
@@ -41,11 +41,41 @@ The default silica model gives an LP01 effective index near 1.44749
 for this example. Compare with a sufficiently padded isolated core and
 the same cladding convention. This reference does not include neighbor coupling.
 
+.. _material-regions:
+
+Read material boundaries without a grid
+---------------------------------------
+
+Use :meth:`~FiberFusing.bundle.FiberBundle.material_regions` to evaluate
+the lossless indices at a vacuum wavelength. Each
+:class:`~FiberFusing.bundle.MaterialRegion` combines a name, an index and
+a polygon in metres. The background covers the whole plane and has no
+polygon. Later entries take priority where regions overlap.
+
+.. code-block:: python
+
+   from FiberFusing import Fiber, FiberBundle
+
+   bundle = FiberBundle.circular(fiber=Fiber.from_catalog(name="SMF28"), count=1)
+   regions = bundle.material_regions(wavelength=1.55e-6)
+   for region in regions:
+       print(region.name, region.index)
+
+   core = next(region for region in regions if region.name == "0:core")
+   x, y, rx, ry = core.ellipse
+   print(f"Core semiaxes in µm = {rx * 1e6:.2f}, {ry * 1e6:.2f}")
+
+For this circular core both semiaxes are 4.10 µm. A polygon without an
+analytical ellipse has ``ellipse=None``. The cladding polygon includes
+the cores, so adding the raw polygon areas would count the cores twice.
+Use :doc:`sampling` for cell fractions or a diffused index profile.
+The continuous regions describe the materials before diffusion.
+
 SuPyMode
 --------
 
-SuPyMode 2.9 accepts a FiberFusing bundle and its longitudinal taper
-directly. The solver samples the bundle at its own wavelength. Solve
+SuPyMode 3 accepts a FiberFusing bundle and its longitudinal taper
+directly. The grid controls how the solver represents the materials. Solve
 the full range of inverse taper ratios first, then supply the physical
 distance law when propagating the launch.
 
@@ -53,6 +83,7 @@ distance law when propagating the launch.
 
    from FiberFusing import Fiber, FiberBundle
    from SuPyMode import Boundaries, ModeSolver, ureg
+   from SuPyMode.grid import FiniteDifference
 
    fiber = Fiber.from_catalog(name="SMF28")
    bundle = FiberBundle.circular(fiber=fiber, count=1)
@@ -60,7 +91,7 @@ distance law when propagating the launch.
    solver = ModeSolver(
        cross_section=bundle,
        wavelength=1550 * ureg.nanometer,
-       resolution=41,
+       grid=FiniteDifference(resolution=41),
        boundaries=[Boundaries()],
        n_modes=1,
        n_extra_candidates=2,
@@ -74,16 +105,29 @@ distance law when propagating the launch.
    print(result.total_power[-1])
 
 This single-mode example checks power conservation. A multimode calculation
-is needed for power transfer. SuPyMode 2.9.0 supports one linear or exponential
-transition. With the companion development version of SuPyMode, use
-compound devices and analytical gradients through uniform scaling.
+is needed for power transfer. SuPyMode 3 supports compound devices and analytical gradients through uniform scaling.
 For example, replace the taper above with
 ``bundle.pull(heating_length=1e-3, stretching_length=40e-6)``. Changing twist, core and pitch ratios
 independently, fusion, bore closure or diffusion requires a different
 modal basis. See :doc:`elongation` for the rate used in propagation.
 
-For a fixed wavelength and extra padding, pass
-``bundle.to_supymode(wavelength=1.55e-6, padding=10e-6)`` as the cross-section.
+The finite-difference grid averages relative permittivity over Cartesian
+cells. To inspect triangles fitted to the same boundaries, install the
+SuPyMode FEM extra and reuse the full-domain solver above.
+
+.. code-block:: python
+
+   from dataclasses import replace
+   from SuPyMode.grid import FiniteElement
+
+   grid = FiniteElement(resolution=81, padding=10 * ureg.micrometer, refinement_levels=1)
+   preview = replace(solver, grid=grid).build_grid()
+   print(preview.n_elements, preview.element_index.shape)
+   preview.plot(show_grid=True)
+
+The preview has one refractive index per triangle. Padding extends each
+side of the domain. The fitted solver requires zero field on its outer
+boundary. Diffused bundles require finite differences.
 
 This small run checks the interface. Refine both the transverse grid
 and the slice count before reporting mode values. If importing SuPyMode

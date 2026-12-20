@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:22.985** total execution time for 11 files **from gallery/validation**:
+**00:21.313** total execution time for 11 files **from gallery/validation**:
 
 .. container::
 
@@ -33,35 +33,35 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_validation_plot_aliasing.py` (``plot_aliasing.py``)
-     - 00:02.536
+     - 00:02.349
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_unit_equivalence.py` (``plot_unit_equivalence.py``)
-     - 00:02.484
-     - 0.0
-   * - :ref:`sphx_glr_gallery_validation_plot_area.py` (``plot_area.py``)
-     - 00:02.265
+     - 00:02.211
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_conservation.py` (``plot_conservation.py``)
-     - 00:02.181
+     - 00:02.112
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_area.py` (``plot_area.py``)
+     - 00:02.085
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_tiles.py` (``plot_tiles.py``)
-     - 00:01.995
-     - 0.0
-   * - :ref:`sphx_glr_gallery_validation_plot_interfaces.py` (``plot_interfaces.py``)
-     - 00:01.993
+     - 00:01.866
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_rotation.py` (``plot_rotation.py``)
-     - 00:01.943
-     - 0.0
-   * - :ref:`sphx_glr_gallery_validation_plot_pitch.py` (``plot_pitch.py``)
-     - 00:01.937
+     - 00:01.818
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_dispersion.py` (``plot_dispersion.py``)
-     - 00:01.898
+     - 00:01.797
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_interfaces.py` (``plot_interfaces.py``)
+     - 00:01.792
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_gradient.py` (``plot_gradient.py``)
-     - 00:01.877
+     - 00:01.777
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_waist_mesh.py` (``plot_waist_mesh.py``)
-     - 00:01.876
+     - 00:01.761
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_pitch.py` (``plot_pitch.py``)
+     - 00:01.746
      - 0.0

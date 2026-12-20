@@ -1,0 +1,210 @@
+:orphan:
+
+Fabrication and pulling
+=======================
+
+Separate the imposed stage motion from the evolving cross-section. Lengths are SI magnitudes throughout.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the radius at equal total pull. A growing heated region distributes deformation over more glass.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_alpha_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_alpha`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Change the hot-zone growth rate</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use a smooth contraction and a longer linear return. The return multiplies the reduced radius by its reciprocal.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_asymmetric_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_asymmetric`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Join dissimilar shoulders</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A triangular path scans between the ends of the evolving hot zone. The frequency is in cycles per second.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_brush_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_brush`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Trace an idealized brushing trajectory</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The radius is reduced by exp(−1) when the total extension equals twice the heated length.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_constant_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_constant`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pull with a constant hot zone</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Figure 9 of the experimental study linked below shows a reduction from 125 to 58 µm. Use the 2 mm effective hot zone from Figure 10 as a separate illustrative input. This reconstructs the endpoints and does not independently validate the pull distance.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_published_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_published`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reconstruct a published diameter change</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Follow two one-sided shoulders, each relative to its own input, and terminate with a straight section.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_sequence_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_sequence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Combine two heating stages</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Assign one quarter of the total travel to the left stage. The resulting midpoint drift is distinct from the waist ratio.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_stages_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_stages`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Split stage travel asymmetrically</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use the inverse draw formula for a 25 µm waist starting from a 125 µm fiber. Verify the resulting ratio.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_target_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_target`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Solve for a prescribed waist diameter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Here the coefficients are synthetic. Replace them with measured values for the same material and temperature range.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_viscosity_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_viscosity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Evaluate a calibrated Arrhenius relation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For a symmetric hot-zone draw, integrate the squared radius ratio over both shoulders and the final waist.">
+
+.. only:: html
+
+  .. image:: /gallery/fabrication/images/thumb/sphx_glr_plot_volume_thumb.png
+    :alt:
+
+  :doc:`/gallery/fabrication/plot_volume`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recover the initial heated length</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/fabrication/plot_alpha
+   /gallery/fabrication/plot_asymmetric
+   /gallery/fabrication/plot_brush
+   /gallery/fabrication/plot_constant
+   /gallery/fabrication/plot_published
+   /gallery/fabrication/plot_sequence
+   /gallery/fabrication/plot_stages
+   /gallery/fabrication/plot_target
+   /gallery/fabrication/plot_viscosity
+   /gallery/fabrication/plot_volume
+

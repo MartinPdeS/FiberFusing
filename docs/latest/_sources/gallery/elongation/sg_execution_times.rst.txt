@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:17.493** total execution time for 8 files **from gallery/elongation**:
+**00:15.452** total execution time for 8 files **from gallery/elongation**:
 
 .. container::
 
@@ -33,26 +33,26 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_elongation_plot_laws.py` (``plot_laws.py``)
-     - 00:03.893
+     - 00:03.476
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_material_stretch.py` (``plot_material_stretch.py``)
-     - 00:01.991
-     - 0.0
-   * - :ref:`sphx_glr_gallery_elongation_plot_waist.py` (``plot_waist.py``)
-     - 00:01.954
+     - 00:01.747
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_length.py` (``plot_length.py``)
-     - 00:01.948
+     - 00:01.718
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_waist.py` (``plot_waist.py``)
+     - 00:01.715
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_smooth_draw.py` (``plot_smooth_draw.py``)
-     - 00:01.935
-     - 0.0
-   * - :ref:`sphx_glr_gallery_elongation_plot_gaussian.py` (``plot_gaussian.py``)
-     - 00:01.935
-     - 0.0
-   * - :ref:`sphx_glr_gallery_elongation_plot_half_radius.py` (``plot_half_radius.py``)
-     - 00:01.932
+     - 00:01.710
      - 0.0
    * - :ref:`sphx_glr_gallery_elongation_plot_polynomial.py` (``plot_polynomial.py``)
-     - 00:01.905
+     - 00:01.710
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_gaussian.py` (``plot_gaussian.py``)
+     - 00:01.691
+     - 0.0
+   * - :ref:`sphx_glr_gallery_elongation_plot_half_radius.py` (``plot_half_radius.py``)
+     - 00:01.684
      - 0.0

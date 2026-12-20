@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Trace an idealized brushing trajectory &#8212; FiberFusing 3.0.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="../../_static/icon.png?v=adfc6807" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=ce2febc1" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=6b33f912"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/fabrication/plot_brush';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/FiberFusing/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="icon" href="../../_static/favicon-seven.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Pull with a constant hot zone" href="plot_constant.html" />
+    <link rel="prev" title="Join dissimilar shoulders" href="plot_asymmetric.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="FiberFusing"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="FiberFusing"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/FiberFusing" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/FiberFusing/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/FiberFusing" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/FiberFusing" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/FiberFusing/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/FiberFusing" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="../../examples.html">Examples</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../interactive/index.html">Interactive devices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_collapse.html">Animate closure of an air channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_compare.html">Compare two tapers at equal scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_dashboard.html">Move a plane through a twisted pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_pull.html">Watch a pull in physical time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_return.html">Trace a mirrored return in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive/plot_volumes.html">Color core surfaces by bulk index</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Fabrication and pulling</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_alpha.html">Change the hot-zone growth rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_asymmetric.html">Join dissimilar shoulders</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Trace an idealized brushing trajectory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_constant.html">Pull with a constant hot zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_published.html">Reconstruct a published diameter change</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_sequence.html">Combine two heating stages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_stages.html">Split stage travel asymmetrically</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_target.html">Solve for a prescribed waist diameter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_viscosity.html">Evaluate a calibrated Arrhenius relation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_volume.html">Recover the initial heated length</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structures/index.html">Microstructured fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_air_clad.html">Inspect bridges in an air-clad fiber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_antiresonant.html">Build a six-tube hollow guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_d_shape.html">Clip a jacket to a D shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_hollow.html">Map a hollow central defect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_lantern.html">Design a seven-port lantern transition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_lattice.html">Cut a triangular air-hole lattice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_multicore.html">Pack four cores into a common jacket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_nested.html">Nest capillaries inside the jacket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_panda.html">Place stress rods in a PANDA layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_polished.html">Set the residual glass above a core</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_polygon.html">Import an asymmetric polygon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structures/plot_step.html">Define a fiber using physical diameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../inverse/index.html">Inverse design and metrology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_bound.html">Recognize an infeasible target</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_fill.html">Tune the fraction of a bounding rectangle occupied by glass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_fusion.html">Recover a hidden fusion degree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_image.html">Recover cores from a transverse image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_precision.html">Propagate measurement uncertainty into ratios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_registration.html">Measure residuals against a nominal design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_targets.html">Fit three dimensions simultaneously</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inverse/plot_tolerance.html">Estimate yield for a pitch specification</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../exchange/index.html">Geometry and field exchange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_archive.html">Reconstruct index from saved fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_dxf.html">Check DXF layer separation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_hdf5.html">Read a window of an HDF5 mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_mat.html">Prepare an x-first optical index dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_svg.html">Inspect SVG paths and physical units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_table.html">Write a COMSOL interpolation table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exchange/plot_vtk.html">Check a rectilinear VTK grid</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../three_d/index.html">Interactive 3D tapers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_capillary.html">Look inside a narrowing capillary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_seven_cores.html">Follow seven cores through a full turn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../three_d/plot_twisted_pair.html">Rotate a twisted two-core taper in 3D</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../elongation/index.html">Longitudinal elongation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_gaussian.html">Locate peak contraction of a Gaussian shoulder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_half_radius.html">Find the half-radius station</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_laws.html">Compare linear and exponential elongation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_length.html">Stretch the transition over a longer distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_material_stretch.html">Estimate the original length of glass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_polynomial.html">Compare cubic and quintic slopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_smooth_draw.html">Round the ends of a transition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../elongation/plot_waist.html">Join a contraction, straight waist and return</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../transitions/index.html">Changing cross-sections</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_bore_closure.html">Close a bore at constant glass area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_ellipticity.html">Deform a core while preserving its area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../transitions/plot_scales.html">Control the core size and pitch separately</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Measurements and validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_aliasing.html">Detect an unresolved annular wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_area.html">Check glass area along the draw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_conservation.html">Track dopant coverage under smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_dispersion.html">Reuse material coverage across wavelengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_gradient.html">Measure convergence of a numerical derivative</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_interfaces.html">Check the scalar dielectric mixing rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_pitch.html">Measure actual separation as fusion changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_rotation.html">Check rigid rotation of center coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_tiles.html">Stream a rectangular field in parallel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_unit_equivalence.html">Check unit-bearing inputs against SI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation/plot_waist_mesh.html">Resolve the waist on a fixed grid</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../geometry/index.html">Fiber arrangements</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_bundle.html">Sample a heterogeneous taper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_compare_fusion.html">How fusion changes a three-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_fusion_sweep.html">Core spacing and mesh accuracy across a fusion sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_interactive.html">Explore fusion and twist in three dimensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_3.html">3x3 Line - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_4.html">4x4 Line - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_line_5.html">5x5 Line - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_quickstart.html">Measure the center core of a seven-fiber bundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_10.html">Model a 10-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_2.html">2x2 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_3.html">Model a 3-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_4.html">4x4 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_5.html">5x5 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_ring_7.html">7x7 Ring - Geometry Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_sampling.html">How much glass fits in one cell?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry/plot_single.html">1x1 Geometry Visualization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Materials and mesh analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extra/custom_graded_index_fiber.html">Inspect a graded-index fiber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/custom_step_index_fiber.html">Loading and plotting a step-index fiber structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/loading_fiber.html">Loading and plotting a single fiber structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/plot_catalog_comparison.html">Compare two catalog fibers on the same grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/plot_index_cross_section.html">Extract a horizontal refractive-index cross-section</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/randomize_core.html">Effect of core randomization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/structure_shift.html">Effect of translation</a></li>
+</ul>
+</details></li>
+</ul></div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Fabrication and pulling</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Trace an idealized brushing trajectory</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-gallery-fabrication-plot-brush-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="trace-an-idealized-brushing-trajectory">
+<span id="sphx-glr-gallery-fabrication-plot-brush-py"></span><h1>Trace an idealized brushing trajectory<a class="headerlink" href="#trace-an-idealized-brushing-trajectory" title="Link to this heading">#</a></h1>
+<p>A triangular path scans between the ends of the evolving hot zone. The frequency is in cycles per second.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly</span><span class="nn">.</span><span class="nn">graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-class reference internal" href="../../code/design.html#FiberFusing.draw.Pull" title="FiberFusing.Pull"><span class="n">Pull</span></a><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/design.html#FiberFusing.draw.Pull" title="FiberFusing.Pull"><span class="n">draw</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-class reference internal" href="../../code/design.html#FiberFusing.draw.Pull" title="FiberFusing.Pull"><span class="n">Pull</span></a><span class="p">(</span><span class="n">heating_length</span><span class="o">=</span><span class="mf">4e-3</span><span class="p">,</span> <span class="n">stretching_length</span><span class="o">=</span><span class="mf">10e-3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span><span class="w">
+</span><span class="n">path</span> <span class="o">=</span> <a class="sphx-glr-backref-module-FiberFusing sphx-glr-backref-type-py-method reference internal" href="../../code/design.html#FiberFusing.draw.Pull.trajectory" title="FiberFusing.Pull.trajectory"><span class="n">draw</span><span class="o">.</span><span class="n">trajectory</span></a><span class="p">(</span><span class="n">speed</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">501</span><span class="p">)</span><span class="w">
+</span><span class="n">limit</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">hot_zone</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">values</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span><span class="s2">&quot;</span><span class="s2">Right edge</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="p">(</span><span class="o">-</span><span class="n">limit</span><span class="p">,</span><span class="s2">&quot;</span><span class="s2">Left edge</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="p">(</span><span class="n">path</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">brush</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span><span class="s2">&quot;</span><span class="s2">Brush</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">path</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">time</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">values</span><span class="o">*</span><span class="mf">1e3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">label</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">plotly_white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Time (s)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Position (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div style="height:100%; width:100%;">                            <div id="e67ede04-6708-4421-a644-1c3654b56b24" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e67ede04-6708-4421-a644-1c3654b56b24")) {                    Plotly.newPlot(                        "e67ede04-6708-4421-a644-1c3654b56b24",                        [{"name":"Right edge","x":{"dtype":"f8","bdata":"AAAAAAAAAAB7FK5H4XqUP3sUrkfheqQ\u002fuR6F61G4rj97FK5H4Xq0P5qZmZmZmbk\u002fuR6F61G4vj\u002fsUbgehevBP3sUrkfhesQ\u002fC9ejcD0Kxz+amZmZmZnJPylcj8L1KMw\u002fuR6F61G4zj+kcD0K16PQP+xRuB6F69E\u002fNDMzMzMz0z97FK5H4XrUP8P1KFyPwtU\u002fC9ejcD0K1z9SuB6F61HYP5qZmZmZmdk\u002f4XoUrkfh2j8pXI\u002fC9SjcP3E9CtejcN0\u002fuR6F61G43j8AAAAAAADgP6RwPQrXo+A\u002fSOF6FK5H4T\u002fsUbgehevhP4\u002fC9Shcj+I\u002fNDMzMzMz4z\u002fXo3A9CtfjP3sUrkfheuQ\u002fIIXrUbge5T\u002fD9Shcj8LlP2dmZmZmZuY\u002fC9ejcD0K5z+vR+F6FK7nP1K4HoXrUeg\u002f9ihcj8L16D+amZmZmZnpPz4K16NwPeo\u002f4XoUrkfh6j+G61G4HoXrPylcj8L1KOw\u002fzczMzMzM7D9xPQrXo3DtPxWuR+F6FO4\u002fuR6F61G47j9ej8L1KFzvPwAAAAAAAPA\u002fUrgehetR8D+kcD0K16PwP\u002fYoXI\u002fC9fA\u002fSOF6FK5H8T+amZmZmZnxP+xRuB6F6\u002fE\u002fPgrXo3A98j+PwvUoXI\u002fyP+F6FK5H4fI\u002fNDMzMzMz8z+G61G4HoXzP9ejcD0K1\u002fM\u002fKVyPwvUo9D97FK5H4Xr0P83MzMzMzPQ\u002fIIXrUbge9T9xPQrXo3D1P8P1KFyPwvU\u002fFa5H4XoU9j9nZmZmZmb2P7gehetRuPY\u002fC9ejcD0K9z9dj8L1KFz3P69H4XoUrvc\u002fAAAAAAAA+D9SuB6F61H4P6RwPQrXo\u002fg\u002f9ihcj8L1+D9I4XoUrkf5P5qZmZmZmfk\u002f7FG4HoXr+T8+CtejcD36P5DC9Shcj\u002fo\u002f4XoUrkfh+j80MzMzMzP7P4brUbgehfs\u002f2KNwPQrX+z8pXI\u002fC9Sj8P3sUrkfhevw\u002fzczMzMzM\u002fD8ghetRuB79P3E9CtejcP0\u002fw\u002fUoXI\u002fC\u002fT8VrkfhehT+P2dmZmZmZv4\u002fuR6F61G4\u002fj8L16NwPQr\u002fP16PwvUoXP8\u002frkfhehSu\u002fz8AAAAAAAAAQClcj8L1KABAUrgehetRAEB7FK5H4XoAQKRwPQrXowBAzczMzMzMAED2KFyPwvUAQB+F61G4HgFASOF6FK5HAUBxPQrXo3ABQJqZmZmZmQFAw\u002fUoXI\u002fCAUDsUbgehesBQBWuR+F6FAJAPgrXo3A9AkBnZmZmZmYCQI\u002fC9ShcjwJAuB6F61G4AkDhehSuR+ECQAvXo3A9CgNANDMzMzMzA0Bdj8L1KFwDQIbrUbgehQNAr0fhehSuA0DXo3A9CtcDQAAAAAAAAARAKVyPwvUoBEBSuB6F61EEQHsUrkfhegRApHA9CtejBEDNzMzMzMwEQPYoXI\u002fC9QRAIIXrUbgeBUBI4XoUrkcFQHE9CtejcAVAmpmZmZmZBUDD9Shcj8IFQOxRuB6F6wVAFa5H4XoUBkA+CtejcD0GQGdmZmZmZgZAj8L1KFyPBkC4HoXrUbgGQOF6FK5H4QZAC9ejcD0KB0A0MzMzMzMHQF2PwvUoXAdAhutRuB6FB0CvR+F6FK4HQNijcD0K1wdAAAAAAAAACEApXI\u002fC9SgIQFK4HoXrUQhAexSuR+F6CECkcD0K16MIQM3MzMzMzAhA9ihcj8L1CEAghetRuB4JQEjhehSuRwlAcT0K16NwCUCamZmZmZkJQMP1KFyPwglA7FG4HoXrCUAVrkfhehQKQD4K16NwPQpAZ2ZmZmZmCkCQwvUoXI8KQLgehetRuApA4XoUrkfhCkAL16NwPQoLQDQzMzMzMwtAXY\u002fC9ShcC0CG61G4HoULQK9H4XoUrgtA2KNwPQrXC0AAAAAAAAAMQClcj8L1KAxAUrgehetRDEB7FK5H4XoMQKRwPQrXowxAzczMzMzMDED2KFyPwvUMQCCF61G4Hg1ASeF6FK5HDUBxPQrXo3ANQJqZmZmZmQ1Aw\u002fUoXI\u002fCDUDsUbgehesNQBWuR+F6FA5APgrXo3A9DkBnZmZmZmYOQJDC9Shcjw5AuR6F61G4DkDhehSuR+EOQAvXo3A9Cg9ANDMzMzMzD0Bej8L1KFwPQIXrUbgehQ9ArkfhehSuD0DXo3A9CtcPQAAAAAAAABBAFa5H4XoUEEApXI\u002fC9SgQQD4K16NwPRBAUrgehetREEBnZmZmZmYQQHsUrkfhehBAkML1KFyPEECkcD0K16MQQLkehetRuBBAzczMzMzMEEDiehSuR+EQQPYoXI\u002fC9RBAC9ejcD0KEUAfhetRuB4RQDMzMzMzMxFASOF6FK5HEUBcj8L1KFwRQHE9CtejcBFAhetRuB6FEUCamZmZmZkRQK5H4XoUrhFAw\u002fUoXI\u002fCEUDXo3A9CtcRQOxRuB6F6xFAAAAAAAAAEkAVrkfhehQSQCpcj8L1KBJAPgrXo3A9EkBTuB6F61ESQGdmZmZmZhJAexSuR+F6EkCPwvUoXI8SQKRwPQrXoxJAuB6F61G4EkDNzMzMzMwSQOF6FK5H4RJA9ihcj8L1EkAL16NwPQoTQB+F61G4HhNANDMzMzMzE0BI4XoUrkcTQF2PwvUoXBNAcT0K16NwE0CG61G4HoUTQJqZmZmZmRNAr0fhehSuE0DD9Shcj8ITQNejcD0K1xNA61G4HoXrE0AAAAAAAAAUQBWuR+F6FBRAKVyPwvUoFEA+CtejcD0UQFK4HoXrURRAZ2ZmZmZmFEB7FK5H4XoUQJDC9ShcjxRApHA9CtejFEC5HoXrUbgUQM3MzMzMzBRA4noUrkfhFED2KFyPwvUUQAvXo3A9ChVAIIXrUbgeFUAzMzMzMzMVQEjhehSuRxVAXI\u002fC9ShcFUBxPQrXo3AVQIXrUbgehRVAmpmZmZmZFUCuR+F6FK4VQMP1KFyPwhVA16NwPQrXFUDsUbgehesVQAAAAAAAABZAFa5H4XoUFkAqXI\u002fC9SgWQD4K16NwPRZAU7gehetRFkBnZmZmZmYWQHwUrkfhehZAj8L1KFyPFkCkcD0K16MWQLgehetRuBZAzczMzMzMFkDhehSuR+EWQPYoXI\u002fC9RZAC9ejcD0KF0AfhetRuB4XQDQzMzMzMxdASOF6FK5HF0Bdj8L1KFwXQHE9CtejcBdAhutRuB6FF0CamZmZmZkXQK9H4XoUrhdAw\u002fUoXI\u002fCF0DYo3A9CtcXQOtRuB6F6xdAAAAAAAAAGEAVrkfhehQYQClcj8L1KBhAPgrXo3A9GEBSuB6F61EYQGdmZmZmZhhAexSuR+F6GECQwvUoXI8YQKRwPQrXoxhAuR6F61G4GEDNzMzMzMwYQOJ6FK5H4RhA9ihcj8L1GEAL16NwPQoZQCCF61G4HhlANDMzMzMzGUBI4XoUrkcZQFyPwvUoXBlAcT0K16NwGUCF61G4HoUZQJqZmZmZmRlArkfhehSuGUDD9Shcj8IZQNejcD0K1xlA7FG4HoXrGUAAAAAAAAAaQBWuR+F6FBpAKlyPwvUoGkA+CtejcD0aQFO4HoXrURpAZ2ZmZmZmGkB8FK5H4XoaQJDC9ShcjxpApHA9CtejGkC4HoXrUbgaQM3MzMzMzBpA4XoUrkfhGkD2KFyPwvUaQAvXo3A9ChtAH4XrUbgeG0A0MzMzMzMbQEjhehSuRxtAXY\u002fC9ShcG0BxPQrXo3AbQIbrUbgehRtAmpmZmZmZG0CvR+F6FK4bQMP1KFyPwhtA2KNwPQrXG0DsUbgehesbQAAAAAAAABxAFa5H4XoUHEApXI\u002fC9SgcQD4K16NwPRxAUrgehetRHEBnZmZmZmYcQHsUrkfhehxAkML1KFyPHECkcD0K16McQLkehetRuBxAzczMzMzMHEDiehSuR+EcQPYoXI\u002fC9RxAC9ejcD0KHUAghetRuB4dQDQzMzMzMx1ASeF6FK5HHUBcj8L1KFwdQHE9CtejcB1AhetRuB6FHUCamZmZmZkdQK5H4XoUrh1Aw\u002fUoXI\u002fCHUDXo3A9CtcdQOxRuB6F6x1AAAAAAAAAHkAVrkfhehQeQCpcj8L1KB5APgrXo3A9HkBTuB6F61EeQGdmZmZmZh5AfBSuR+F6HkCQwvUoXI8eQKVwPQrXox5AuR6F61G4HkDNzMzMzMweQOF6FK5H4R5A9ihcj8L1HkAL16NwPQofQB+F61G4Hh9ANDMzMzMzH0BI4XoUrkcfQF6PwvUoXB9AcT0K16NwH0CF61G4HoUfQJqZmZmZmR9ArkfhehSuH0DD9Shcj8IfQNejcD0K1x9A7FG4HoXrH0AAAAAAAAAgQAvXo3A9CiBAFa5H4XoUIEAfhetRuB4gQClcj8L1KCBANDMzMzMzIEA+CtejcD0gQEjhehSuRyBAUrgehetRIEBdj8L1KFwgQGdmZmZmZiBAcD0K16NwIEB7FK5H4XogQIXrUbgehSBAkML1KFyPIECamZmZmZkgQKRwPQrXoyBArkfhehSuIEC5HoXrUbggQMP1KFyPwiBAzczMzMzMIEDXo3A9CtcgQOJ6FK5H4SBA7FG4HoXrIED2KFyPwvUgQAAAAAAAACFAC9ejcD0KIUAVrkfhehQhQB+F61G4HiFAKVyPwvUoIUAzMzMzMzMhQD4K16NwPSFASOF6FK5HIUBSuB6F61EhQFyPwvUoXCFAZ2ZmZmZmIUBxPQrXo3AhQHsUrkfheiFAhetRuB6FIUCQwvUoXI8hQJqZmZmZmSFApXA9CtejIUCuR+F6FK4hQLkehetRuCFAw\u002fUoXI\u002fCIUDNzMzMzMwhQNejcD0K1yFA4XoUrkfhIUDsUbgeheshQPYoXI\u002fC9SFAAAAAAAAAIkAK16NwPQoiQBWuR+F6FCJAH4XrUbgeIkAqXI\u002fC9SgiQDMzMzMzMyJAPgrXo3A9IkBI4XoUrkciQFO4HoXrUSJAXI\u002fC9ShcIkBnZmZmZmYiQHE9CtejcCJAexSuR+F6IkCG61G4HoUiQI\u002fC9ShcjyJAmpmZmZmZIkCkcD0K16MiQK9H4XoUriJAuB6F61G4IkDD9Shcj8IiQM3MzMzMzCJA2KNwPQrXIkDhehSuR+EiQOxRuB6F6yJA9ihcj8L1IkABAAAAAAAjQAvXo3A9CiNAFa5H4XoUI0AfhetRuB4jQClcj8L1KCNANDMzMzMzI0A9CtejcD0jQEjhehSuRyNAUrgehetRI0Bdj8L1KFwjQGZmZmZmZiNAcT0K16NwI0B7FK5H4XojQIbrUbgehSNAkML1KFyPI0CamZmZmZkjQKRwPQrXoyNAr0fhehSuI0C5HoXrUbgjQMP1KFyPwiNAzczMzMzMI0DXo3A9CtcjQOJ6FK5H4SNA61G4HoXrI0D2KFyPwvUjQAAAAAAAACRA"},"y":{"dtype":"f8","bdata":"AAAAAAAAAEA2XrpJDAIAQGq8dJMYBABAoBov3SQGAEDVeOkmMQgAQArXo3A9CgBAPzVeukkMAEB1kxgEVg4AQKvx0k1iEABA30+Nl24SAEAVrkfhehQAQEoMAiuHFgBAf2q8dJMYAEC0yHa+nxoAQOomMQisHABAHoXrUbgeAEBU46WbxCAAQIpBYOXQIgBAvp8aL90kAED0\u002fdR46SYAQClcj8L1KABAX7pJDAIrAECTGARWDi0AQMl2vp8aLwBA\u002ftR46SYxAEAzMzMzMzMAQGiR7Xw\u002fNQBAnu+nxks3AEDTTWIQWDkAQAisHFpkOwBAPgrXo3A9AEBzaJHtfD8AQKjGSzeJQQBA3SQGgZVDAEATg8DKoUUAQEfhehSuRwBAfT81XrpJAECzne+nxksAQOf7qfHSTQBAHVpkO99PAEBSuB6F61EAQIcW2c73UwBAvHSTGARWAEDy0k1iEFgAQCcxCKwcWgBAXI\u002fC9ShcAECS7Xw\u002fNV4AQMdLN4lBYABA\u002fKnx0k1iAEAxCKwcWmQAQGdmZmZmZgBAm8QgsHJoAEDRItv5fmoAQAaBlUOLbABAO99PjZduAEBxPQrXo3AAQKabxCCwcgBA3Pl+arx0AEAQWDm0yHYAQEa28\u002f3UeABAexSuR+F6AECwcmiR7XwAQOXQItv5fgBAGy\u002fdJAaBAEBQjZduEoMAQIXrUbgehQBAu0kMAiuHAEDwp8ZLN4kAQCUGgZVDiwBAWmQ730+NAECQwvUoXI8AQMQgsHJokQBA+n5qvHSTAEAw3SQGgZUAQGQ730+NlwBAmpmZmZmZAEDP91PjpZsAQARWDi2ynQBAObTIdr6fAEBvEoPAyqEAQKRwPQrXowBA2c73U+OlAEAPLbKd76cAQESLbOf7qQBAeekmMQisAECuR+F6FK4AQOSlm8QgsABAGARWDi2yAEBOYhBYObQAQIPAyqFFtgBAuB6F61G4AEDufD81XroAQCPb+X5qvABAWTm0yHa+AECNl24Sg8AAQMP1KFyPwgBA+FPjpZvEAEAtsp3vp8YAQGIQWDm0yABAmG4Sg8DKAEDNzMzMzMwAQAIrhxbZzgBAOIlBYOXQAEBs5\u002fup8dIAQKJFtvP91ABA16NwPQrXAEANAiuHFtkAQEFg5dAi2wBAd76fGi\u002fdAECsHFpkO98AQOF6FK5H4QBAF9nO91PjAEBMN4lBYOUAQIGVQ4ts5wBAtvP91HjpAEDsUbgehesAQCCwcmiR7QBAVg4tsp3vAECLbOf7qfEAQMHKoUW28wBA9ihcj8L1AEArhxbZzvcAQGHl0CLb+QBAlUOLbOf7AEDLoUW28\u002f0AQAAAAAAAAAFANV66SQwCAUBqvHSTGAQBQKAaL90kBgFA1njpJjEIAUAK16NwPQoBQEA1XrpJDAFAdZMYBFYOAUCq8dJNYhABQN9PjZduEgFAFa5H4XoUAUBJDAIrhxYBQH9qvHSTGAFAtch2vp8aAUDqJjEIrBwBQB+F61G4HgFAVOOlm8QgAUCKQWDl0CIBQL6fGi\u002fdJAFA9P3UeOkmAUApXI\u002fC9SgBQF66SQwCKwFAlBgEVg4tAUDJdr6fGi8BQP7UeOkmMQFAMzMzMzMzAUBpke18PzUBQJ7vp8ZLNwFA001iEFg5AUAIrBxaZDsBQD4K16NwPQFAc2iR7Xw\u002fAUCoxks3iUEBQN4kBoGVQwFAEoPAyqFFAUBI4XoUrkcBQH0\u002fNV66SQFAsp3vp8ZLAUDn+6nx0k0BQB1aZDvfTwFAUrgehetRAUCHFtnO91MBQL10kxgEVgFA8tJNYhBYAUAnMQisHFoBQFyPwvUoXAFAku18PzVeAUDGSzeJQWABQPyp8dJNYgFAMQisHFpkAUBmZmZmZmYBQJzEILByaAFA0SLb+X5qAUAHgZVDi2wBQDvfT42XbgFAcT0K16NwAUCmm8QgsHIBQNv5fmq8dAFAEFg5tMh2AUBGtvP91HgBQHsUrkfhegFAsHJoke18AUDm0CLb+X4BQBov3SQGgQFAUI2XbhKDAUCF61G4HoUBQLtJDAIrhwFA76fGSzeJAUAlBoGVQ4sBQFtkO99PjQFAj8L1KFyPAUDFILByaJEBQPp+arx0kwFAL90kBoGVAUBkO99PjZcBQJqZmZmZmQFAzvdT46WbAUAEVg4tsp0BQDq0yHa+nwFAbxKDwMqhAUCkcD0K16MBQNnO91PjpQFADy2yne+nAUBDi2zn+6kBQHnpJjEIrAFArkfhehSuAUDkpZvEILABQBkEVg4tsgFATmIQWDm0AUCDwMqhRbYBQLgehetRuAFA7nw\u002fNV66AUAj2\u002fl+arwBQFg5tMh2vgFAjZduEoPAAUDD9Shcj8IBQPhT46WbxAFALbKd76fGAUBjEFg5tMgBQJhuEoPAygFAzczMzMzMAUACK4cW2c4BQDiJQWDl0AFAbOf7qfHSAUCiRbbz\u002fdQBQNijcD0K1wFADAIrhxbZAUBCYOXQItsBQHe+nxov3QFArBxaZDvfAUDhehSuR+EBQBfZzvdT4wFATDeJQWDlAUCBlUOLbOcBQLfz\u002fdR46QFA7FG4HoXrAUAhsHJoke0BQFYOLbKd7wFAjGzn+6nxAUDAyqFFtvMBQPYoXI\u002fC9QFAK4cW2c73AUBg5dAi2\u002fkBQJZDi2zn+wFAy6FFtvP9AUABAAAAAAACQDVeukkMAgJAa7x0kxgEAkCgGi\u002fdJAYCQNV46SYxCAJACtejcD0KAkBANV66SQwCQHSTGARWDgJAqvHSTWIQAkDgT42XbhICQBSuR+F6FAJASgwCK4cWAkB\u002farx0kxgCQLXIdr6fGgJA6SYxCKwcAkAfhetRuB4CQFTjpZvEIAJAiUFg5dAiAkC\u002fnxov3SQCQPT91HjpJgJAKVyPwvUoAkBeukkMAisCQJQYBFYOLQJAyHa+nxovAkD+1HjpJjECQDMzMzMzMwJAaZHtfD81AkCe76fGSzcCQNNNYhBYOQJACawcWmQ7AkA9CtejcD0CQHNoke18PwJAqMZLN4lBAkDdJAaBlUMCQBKDwMqhRQJASOF6FK5HAkB9PzVeukkCQLKd76fGSwJA6Pup8dJNAkAdWmQ7308CQFK4HoXrUQJAhxbZzvdTAkC9dJMYBFYCQPHSTWIQWAJAJzEIrBxaAkBdj8L1KFwCQJLtfD81XgJAx0s3iUFgAkD8qfHSTWICQDEIrBxaZAJAZmZmZmZmAkCcxCCwcmgCQNEi2\u002fl+agJABoGVQ4tsAkA830+Nl24CQHE9CtejcAJAppvEILByAkDb+X5qvHQCQBFYObTIdgJARrbz\u002fdR4AkB7FK5H4XoCQLByaJHtfAJA5tAi2\u002fl+AkAbL90kBoECQFCNl24SgwJAhutRuB6FAkC6SQwCK4cCQPCnxks3iQJAJQaBlUOLAkBaZDvfT40CQI\u002fC9ShcjwJAxSCwcmiRAkD6fmq8dJMCQC\u002fdJAaBlQJAZTvfT42XAkCamZmZmZkCQM\u002f3U+OlmwJABFYOLbKdAkA6tMh2vp8CQG8Sg8DKoQJApHA9CtejAkDZzvdT46UCQA4tsp3vpwJARIts5\u002fupAkB56SYxCKwCQK9H4XoUrgJA46WbxCCwAkAZBFYOLbICQE5iEFg5tAJAg8DKoUW2AkC4HoXrUbgCQO58PzVeugJAJNv5fmq8AkBYObTIdr4CQI6XbhKDwAJAwvUoXI\u002fCAkD4U+Olm8QCQC2yne+nxgJAYxBYObTIAkCXbhKDwMoCQM3MzMzMzAJAAyuHFtnOAkA3iUFg5dACQG3n+6nx0gJAokW28\u002f3UAkDYo3A9CtcCQAwCK4cW2QJAQmDl0CLbAkB2vp8aL90CQKwcWmQ73wJA4noUrkfhAkAX2c73U+MCQEw3iUFg5QJAgZVDi2znAkC38\u002f3UeOkCQOtRuB6F6wJAIbByaJHtAkBWDi2yne8CQIxs5\u002fup8QJAwcqhRbbzAkD2KFyPwvUCQCuHFtnO9wJAYOXQItv5AkCWQ4ts5\u002fsCQMuhRbbz\u002fQJAAAAAAAAAA0A1XrpJDAIDQGu8dJMYBANAoBov3SQGA0DVeOkmMQgDQAvXo3A9CgNAQDVeukkMA0B1kxgEVg4DQKrx0k1iEANA4E+Nl24SA0AUrkfhehQDQEoMAiuHFgNAgGq8dJMYA0C0yHa+nxoDQOomMQisHANAH4XrUbgeA0BU46WbxCADQIlBYOXQIgNAv58aL90kA0D0\u002fdR46SYDQClcj8L1KANAXrpJDAIrA0CUGARWDi0DQMl2vp8aLwNA\u002ftR46SYxA0A0MzMzMzMDQGmR7Xw\u002fNQNAnu+nxks3A0DTTWIQWDkDQAisHFpkOwNAPQrXo3A9A0BzaJHtfD8DQKnGSzeJQQNA3SQGgZVDA0ATg8DKoUUDQEjhehSuRwNAfT81XrpJA0Cyne+nxksDQOj7qfHSTQNAHVpkO99PA0BSuB6F61EDQIgW2c73UwNAvHSTGARWA0Dy0k1iEFgDQCcxCKwcWgNAXY\u002fC9ShcA0CR7Xw\u002fNV4DQMdLN4lBYANA\u002fKnx0k1iA0AxCKwcWmQDQGdmZmZmZgNAnMQgsHJoA0DSItv5fmoDQAaBlUOLbANAPN9PjZduA0BwPQrXo3ADQKabxCCwcgNA2\u002fl+arx0A0ARWDm0yHYDQEa28\u002f3UeANAexSuR+F6A0CxcmiR7XwDQOXQItv5fgNAGy\u002fdJAaBA0BQjZduEoMDQIbrUbgehQNAukkMAiuHA0Dwp8ZLN4kDQCYGgZVDiwNAWmQ730+NA0CQwvUoXI8DQMUgsHJokQNA+n5qvHSTA0Av3SQGgZUDQGU730+NlwNAmZmZmZmZA0DP91PjpZsDQAVWDi2ynQNAOrTIdr6fA0BvEoPAyqEDQKRwPQrXowNA2s73U+OlA0AOLbKd76cDQESLbOf7qQNAeekmMQisA0CvR+F6FK4DQOSlm8QgsANAGQRWDi2yA0BOYhBYObQDQIPAyqFFtgNAuR6F61G4A0DufD81XroDQCPb+X5qvANAWDm0yHa+A0COl24Sg8ADQML1KFyPwgNA+FPjpZvEA0Ausp3vp8YDQGMQWDm0yANAmG4Sg8DKA0DNzMzMzMwDQAIrhxbZzgNAN4lBYOXQA0Bt5\u002fup8dIDQKJFtvP91ANA16NwPQrXA0ANAiuHFtkDQEJg5dAi2wNAd76fGi\u002fdA0CsHFpkO98DQOJ6FK5H4QNAF9nO91PjA0BMN4lBYOUDQIGVQ4ts5wNAtvP91HjpA0DsUbgehesDQCGwcmiR7QNAVw4tsp3vA0CLbOf7qfEDQMHKoUW28wNA9ihcj8L1A0ArhxbZzvcDQGDl0CLb+QNAlkOLbOf7A0DMoUW28\u002f0DQAAAAAAAAARA"},"type":"scatter"},{"name":"Left edge","x":{"dtype":"f8","bdata":"AAAAAAAAAAB7FK5H4XqUP3sUrkfheqQ\u002fuR6F61G4rj97FK5H4Xq0P5qZmZmZmbk\u002fuR6F61G4vj\u002fsUbgehevBP3sUrkfhesQ\u002fC9ejcD0Kxz+amZmZmZnJPylcj8L1KMw\u002fuR6F61G4zj+kcD0K16PQP+xRuB6F69E\u002fNDMzMzMz0z97FK5H4XrUP8P1KFyPwtU\u002fC9ejcD0K1z9SuB6F61HYP5qZmZmZmdk\u002f4XoUrkfh2j8pXI\u002fC9SjcP3E9CtejcN0\u002fuR6F61G43j8AAAAAAADgP6RwPQrXo+A\u002fSOF6FK5H4T\u002fsUbgehevhP4\u002fC9Shcj+I\u002fNDMzMzMz4z\u002fXo3A9CtfjP3sUrkfheuQ\u002fIIXrUbge5T\u002fD9Shcj8LlP2dmZmZmZuY\u002fC9ejcD0K5z+vR+F6FK7nP1K4HoXrUeg\u002f9ihcj8L16D+amZmZmZnpPz4K16NwPeo\u002f4XoUrkfh6j+G61G4HoXrPylcj8L1KOw\u002fzczMzMzM7D9xPQrXo3DtPxWuR+F6FO4\u002fuR6F61G47j9ej8L1KFzvPwAAAAAAAPA\u002fUrgehetR8D+kcD0K16PwP\u002fYoXI\u002fC9fA\u002fSOF6FK5H8T+amZmZmZnxP+xRuB6F6\u002fE\u002fPgrXo3A98j+PwvUoXI\u002fyP+F6FK5H4fI\u002fNDMzMzMz8z+G61G4HoXzP9ejcD0K1\u002fM\u002fKVyPwvUo9D97FK5H4Xr0P83MzMzMzPQ\u002fIIXrUbge9T9xPQrXo3D1P8P1KFyPwvU\u002fFa5H4XoU9j9nZmZmZmb2P7gehetRuPY\u002fC9ejcD0K9z9dj8L1KFz3P69H4XoUrvc\u002fAAAAAAAA+D9SuB6F61H4P6RwPQrXo\u002fg\u002f9ihcj8L1+D9I4XoUrkf5P5qZmZmZmfk\u002f7FG4HoXr+T8+CtejcD36P5DC9Shcj\u002fo\u002f4XoUrkfh+j80MzMzMzP7P4brUbgehfs\u002f2KNwPQrX+z8pXI\u002fC9Sj8P3sUrkfhevw\u002fzczMzMzM\u002fD8ghetRuB79P3E9CtejcP0\u002fw\u002fUoXI\u002fC\u002fT8VrkfhehT+P2dmZmZmZv4\u002fuR6F61G4\u002fj8L16NwPQr\u002fP16PwvUoXP8\u002frkfhehSu\u002fz8AAAAAAAAAQClcj8L1KABAUrgehetRAEB7FK5H4XoAQKRwPQrXowBAzczMzMzMAED2KFyPwvUAQB+F61G4HgFASOF6FK5HAUBxPQrXo3ABQJqZmZmZmQFAw\u002fUoXI\u002fCAUDsUbgehesBQBWuR+F6FAJAPgrXo3A9AkBnZmZmZmYCQI\u002fC9ShcjwJAuB6F61G4AkDhehSuR+ECQAvXo3A9CgNANDMzMzMzA0Bdj8L1KFwDQIbrUbgehQNAr0fhehSuA0DXo3A9CtcDQAAAAAAAAARAKVyPwvUoBEBSuB6F61EEQHsUrkfhegRApHA9CtejBEDNzMzMzMwEQPYoXI\u002fC9QRAIIXrUbgeBUBI4XoUrkcFQHE9CtejcAVAmpmZmZmZBUDD9Shcj8IFQOxRuB6F6wVAFa5H4XoUBkA+CtejcD0GQGdmZmZmZgZAj8L1KFyPBkC4HoXrUbgGQOF6FK5H4QZAC9ejcD0KB0A0MzMzMzMHQF2PwvUoXAdAhutRuB6FB0CvR+F6FK4HQNijcD0K1wdAAAAAAAAACEApXI\u002fC9SgIQFK4HoXrUQhAexSuR+F6CECkcD0K16MIQM3MzMzMzAhA9ihcj8L1CEAghetRuB4JQEjhehSuRwlAcT0K16NwCUCamZmZmZkJQMP1KFyPwglA7FG4HoXrCUAVrkfhehQKQD4K16NwPQpAZ2ZmZmZmCkCQwvUoXI8KQLgehetRuApA4XoUrkfhCkAL16NwPQoLQDQzMzMzMwtAXY\u002fC9ShcC0CG61G4HoULQK9H4XoUrgtA2KNwPQrXC0AAAAAAAAAMQClcj8L1KAxAUrgehetRDEB7FK5H4XoMQKRwPQrXowxAzczMzMzMDED2KFyPwvUMQCCF61G4Hg1ASeF6FK5HDUBxPQrXo3ANQJqZmZmZmQ1Aw\u002fUoXI\u002fCDUDsUbgehesNQBWuR+F6FA5APgrXo3A9DkBnZmZmZmYOQJDC9Shcjw5AuR6F61G4DkDhehSuR+EOQAvXo3A9Cg9ANDMzMzMzD0Bej8L1KFwPQIXrUbgehQ9ArkfhehSuD0DXo3A9CtcPQAAAAAAAABBAFa5H4XoUEEApXI\u002fC9SgQQD4K16NwPRBAUrgehetREEBnZmZmZmYQQHsUrkfhehBAkML1KFyPEECkcD0K16MQQLkehetRuBBAzczMzMzMEEDiehSuR+EQQPYoXI\u002fC9RBAC9ejcD0KEUAfhetRuB4RQDMzMzMzMxFASOF6FK5HEUBcj8L1KFwRQHE9CtejcBFAhetRuB6FEUCamZmZmZkRQK5H4XoUrhFAw\u002fUoXI\u002fCEUDXo3A9CtcRQOxRuB6F6xFAAAAAAAAAEkAVrkfhehQSQCpcj8L1KBJAPgrXo3A9EkBTuB6F61ESQGdmZmZmZhJAexSuR+F6EkCPwvUoXI8SQKRwPQrXoxJAuB6F61G4EkDNzMzMzMwSQOF6FK5H4RJA9ihcj8L1EkAL16NwPQoTQB+F61G4HhNANDMzMzMzE0BI4XoUrkcTQF2PwvUoXBNAcT0K16NwE0CG61G4HoUTQJqZmZmZmRNAr0fhehSuE0DD9Shcj8ITQNejcD0K1xNA61G4HoXrE0AAAAAAAAAUQBWuR+F6FBRAKVyPwvUoFEA+CtejcD0UQFK4HoXrURRAZ2ZmZmZmFEB7FK5H4XoUQJDC9ShcjxRApHA9CtejFEC5HoXrUbgUQM3MzMzMzBRA4noUrkfhFED2KFyPwvUUQAvXo3A9ChVAIIXrUbgeFUAzMzMzMzMVQEjhehSuRxVAXI\u002fC9ShcFUBxPQrXo3AVQIXrUbgehRVAmpmZmZmZFUCuR+F6FK4VQMP1KFyPwhVA16NwPQrXFUDsUbgehesVQAAAAAAAABZAFa5H4XoUFkAqXI\u002fC9SgWQD4K16NwPRZAU7gehetRFkBnZmZmZmYWQHwUrkfhehZAj8L1KFyPFkCkcD0K16MWQLgehetRuBZAzczMzMzMFkDhehSuR+EWQPYoXI\u002fC9RZAC9ejcD0KF0AfhetRuB4XQDQzMzMzMxdASOF6FK5HF0Bdj8L1KFwXQHE9CtejcBdAhutRuB6FF0CamZmZmZkXQK9H4XoUrhdAw\u002fUoXI\u002fCF0DYo3A9CtcXQOtRuB6F6xdAAAAAAAAAGEAVrkfhehQYQClcj8L1KBhAPgrXo3A9GEBSuB6F61EYQGdmZmZmZhhAexSuR+F6GECQwvUoXI8YQKRwPQrXoxhAuR6F61G4GEDNzMzMzMwYQOJ6FK5H4RhA9ihcj8L1GEAL16NwPQoZQCCF61G4HhlANDMzMzMzGUBI4XoUrkcZQFyPwvUoXBlAcT0K16NwGUCF61G4HoUZQJqZmZmZmRlArkfhehSuGUDD9Shcj8IZQNejcD0K1xlA7FG4HoXrGUAAAAAAAAAaQBWuR+F6FBpAKlyPwvUoGkA+CtejcD0aQFO4HoXrURpAZ2ZmZmZmGkB8FK5H4XoaQJDC9ShcjxpApHA9CtejGkC4HoXrUbgaQM3MzMzMzBpA4XoUrkfhGkD2KFyPwvUaQAvXo3A9ChtAH4XrUbgeG0A0MzMzMzMbQEjhehSuRxtAXY\u002fC9ShcG0BxPQrXo3AbQIbrUbgehRtAmpmZmZmZG0CvR+F6FK4bQMP1KFyPwhtA2KNwPQrXG0DsUbgehesbQAAAAAAAABxAFa5H4XoUHEApXI\u002fC9SgcQD4K16NwPRxAUrgehetRHEBnZmZmZmYcQHsUrkfhehxAkML1KFyPHECkcD0K16McQLkehetRuBxAzczMzMzMHEDiehSuR+EcQPYoXI\u002fC9RxAC9ejcD0KHUAghetRuB4dQDQzMzMzMx1ASeF6FK5HHUBcj8L1KFwdQHE9CtejcB1AhetRuB6FHUCamZmZmZkdQK5H4XoUrh1Aw\u002fUoXI\u002fCHUDXo3A9CtcdQOxRuB6F6x1AAAAAAAAAHkAVrkfhehQeQCpcj8L1KB5APgrXo3A9HkBTuB6F61EeQGdmZmZmZh5AfBSuR+F6HkCQwvUoXI8eQKVwPQrXox5AuR6F61G4HkDNzMzMzMweQOF6FK5H4R5A9ihcj8L1HkAL16NwPQofQB+F61G4Hh9ANDMzMzMzH0BI4XoUrkcfQF6PwvUoXB9AcT0K16NwH0CF61G4HoUfQJqZmZmZmR9ArkfhehSuH0DD9Shcj8IfQNejcD0K1x9A7FG4HoXrH0AAAAAAAAAgQAvXo3A9CiBAFa5H4XoUIEAfhetRuB4gQClcj8L1KCBANDMzMzMzIEA+CtejcD0gQEjhehSuRyBAUrgehetRIEBdj8L1KFwgQGdmZmZmZiBAcD0K16NwIEB7FK5H4XogQIXrUbgehSBAkML1KFyPIECamZmZmZkgQKRwPQrXoyBArkfhehSuIEC5HoXrUbggQMP1KFyPwiBAzczMzMzMIEDXo3A9CtcgQOJ6FK5H4SBA7FG4HoXrIED2KFyPwvUgQAAAAAAAACFAC9ejcD0KIUAVrkfhehQhQB+F61G4HiFAKVyPwvUoIUAzMzMzMzMhQD4K16NwPSFASOF6FK5HIUBSuB6F61EhQFyPwvUoXCFAZ2ZmZmZmIUBxPQrXo3AhQHsUrkfheiFAhetRuB6FIUCQwvUoXI8hQJqZmZmZmSFApXA9CtejIUCuR+F6FK4hQLkehetRuCFAw\u002fUoXI\u002fCIUDNzMzMzMwhQNejcD0K1yFA4XoUrkfhIUDsUbgeheshQPYoXI\u002fC9SFAAAAAAAAAIkAK16NwPQoiQBWuR+F6FCJAH4XrUbgeIkAqXI\u002fC9SgiQDMzMzMzMyJAPgrXo3A9IkBI4XoUrkciQFO4HoXrUSJAXI\u002fC9ShcIkBnZmZmZmYiQHE9CtejcCJAexSuR+F6IkCG61G4HoUiQI\u002fC9ShcjyJAmpmZmZmZIkCkcD0K16MiQK9H4XoUriJAuB6F61G4IkDD9Shcj8IiQM3MzMzMzCJA2KNwPQrXIkDhehSuR+EiQOxRuB6F6yJA9ihcj8L1IkABAAAAAAAjQAvXo3A9CiNAFa5H4XoUI0AfhetRuB4jQClcj8L1KCNANDMzMzMzI0A9CtejcD0jQEjhehSuRyNAUrgehetRI0Bdj8L1KFwjQGZmZmZmZiNAcT0K16NwI0B7FK5H4XojQIbrUbgehSNAkML1KFyPI0CamZmZmZkjQKRwPQrXoyNAr0fhehSuI0C5HoXrUbgjQMP1KFyPwiNAzczMzMzMI0DXo3A9CtcjQOJ6FK5H4SNA61G4HoXrI0D2KFyPwvUjQAAAAAAAACRA"},"y":{"dtype":"f8","bdata":"AAAAAAAAAMA2XrpJDAIAwGq8dJMYBADAoBov3SQGAMDVeOkmMQgAwArXo3A9CgDAPzVeukkMAMB1kxgEVg4AwKvx0k1iEADA30+Nl24SAMAVrkfhehQAwEoMAiuHFgDAf2q8dJMYAMC0yHa+nxoAwOomMQisHADAHoXrUbgeAMBU46WbxCAAwIpBYOXQIgDAvp8aL90kAMD0\u002fdR46SYAwClcj8L1KADAX7pJDAIrAMCTGARWDi0AwMl2vp8aLwDA\u002ftR46SYxAMAzMzMzMzMAwGiR7Xw\u002fNQDAnu+nxks3AMDTTWIQWDkAwAisHFpkOwDAPgrXo3A9AMBzaJHtfD8AwKjGSzeJQQDA3SQGgZVDAMATg8DKoUUAwEfhehSuRwDAfT81XrpJAMCzne+nxksAwOf7qfHSTQDAHVpkO99PAMBSuB6F61EAwIcW2c73UwDAvHSTGARWAMDy0k1iEFgAwCcxCKwcWgDAXI\u002fC9ShcAMCS7Xw\u002fNV4AwMdLN4lBYADA\u002fKnx0k1iAMAxCKwcWmQAwGdmZmZmZgDAm8QgsHJoAMDRItv5fmoAwAaBlUOLbADAO99PjZduAMBxPQrXo3AAwKabxCCwcgDA3Pl+arx0AMAQWDm0yHYAwEa28\u002f3UeADAexSuR+F6AMCwcmiR7XwAwOXQItv5fgDAGy\u002fdJAaBAMBQjZduEoMAwIXrUbgehQDAu0kMAiuHAMDwp8ZLN4kAwCUGgZVDiwDAWmQ730+NAMCQwvUoXI8AwMQgsHJokQDA+n5qvHSTAMAw3SQGgZUAwGQ730+NlwDAmpmZmZmZAMDP91PjpZsAwARWDi2ynQDAObTIdr6fAMBvEoPAyqEAwKRwPQrXowDA2c73U+OlAMAPLbKd76cAwESLbOf7qQDAeekmMQisAMCuR+F6FK4AwOSlm8QgsADAGARWDi2yAMBOYhBYObQAwIPAyqFFtgDAuB6F61G4AMDufD81XroAwCPb+X5qvADAWTm0yHa+AMCNl24Sg8AAwMP1KFyPwgDA+FPjpZvEAMAtsp3vp8YAwGIQWDm0yADAmG4Sg8DKAMDNzMzMzMwAwAIrhxbZzgDAOIlBYOXQAMBs5\u002fup8dIAwKJFtvP91ADA16NwPQrXAMANAiuHFtkAwEFg5dAi2wDAd76fGi\u002fdAMCsHFpkO98AwOF6FK5H4QDAF9nO91PjAMBMN4lBYOUAwIGVQ4ts5wDAtvP91HjpAMDsUbgehesAwCCwcmiR7QDAVg4tsp3vAMCLbOf7qfEAwMHKoUW28wDA9ihcj8L1AMArhxbZzvcAwGHl0CLb+QDAlUOLbOf7AMDLoUW28\u002f0AwAAAAAAAAAHANV66SQwCAcBqvHSTGAQBwKAaL90kBgHA1njpJjEIAcAK16NwPQoBwEA1XrpJDAHAdZMYBFYOAcCq8dJNYhABwN9PjZduEgHAFa5H4XoUAcBJDAIrhxYBwH9qvHSTGAHAtch2vp8aAcDqJjEIrBwBwB+F61G4HgHAVOOlm8QgAcCKQWDl0CIBwL6fGi\u002fdJAHA9P3UeOkmAcApXI\u002fC9SgBwF66SQwCKwHAlBgEVg4tAcDJdr6fGi8BwP7UeOkmMQHAMzMzMzMzAcBpke18PzUBwJ7vp8ZLNwHA001iEFg5AcAIrBxaZDsBwD4K16NwPQHAc2iR7Xw\u002fAcCoxks3iUEBwN4kBoGVQwHAEoPAyqFFAcBI4XoUrkcBwH0\u002fNV66SQHAsp3vp8ZLAcDn+6nx0k0BwB1aZDvfTwHAUrgehetRAcCHFtnO91MBwL10kxgEVgHA8tJNYhBYAcAnMQisHFoBwFyPwvUoXAHAku18PzVeAcDGSzeJQWABwPyp8dJNYgHAMQisHFpkAcBmZmZmZmYBwJzEILByaAHA0SLb+X5qAcAHgZVDi2wBwDvfT42XbgHAcT0K16NwAcCmm8QgsHIBwNv5fmq8dAHAEFg5tMh2AcBGtvP91HgBwHsUrkfhegHAsHJoke18AcDm0CLb+X4BwBov3SQGgQHAUI2XbhKDAcCF61G4HoUBwLtJDAIrhwHA76fGSzeJAcAlBoGVQ4sBwFtkO99PjQHAj8L1KFyPAcDFILByaJEBwPp+arx0kwHAL90kBoGVAcBkO99PjZcBwJqZmZmZmQHAzvdT46WbAcAEVg4tsp0BwDq0yHa+nwHAbxKDwMqhAcCkcD0K16MBwNnO91PjpQHADy2yne+nAcBDi2zn+6kBwHnpJjEIrAHArkfhehSuAcDkpZvEILABwBkEVg4tsgHATmIQWDm0AcCDwMqhRbYBwLgehetRuAHA7nw\u002fNV66AcAj2\u002fl+arwBwFg5tMh2vgHAjZduEoPAAcDD9Shcj8IBwPhT46WbxAHALbKd76fGAcBjEFg5tMgBwJhuEoPAygHAzczMzMzMAcACK4cW2c4BwDiJQWDl0AHAbOf7qfHSAcCiRbbz\u002fdQBwNijcD0K1wHADAIrhxbZAcBCYOXQItsBwHe+nxov3QHArBxaZDvfAcDhehSuR+EBwBfZzvdT4wHATDeJQWDlAcCBlUOLbOcBwLfz\u002fdR46QHA7FG4HoXrAcAhsHJoke0BwFYOLbKd7wHAjGzn+6nxAcDAyqFFtvMBwPYoXI\u002fC9QHAK4cW2c73AcBg5dAi2\u002fkBwJZDi2zn+wHAy6FFtvP9AcABAAAAAAACwDVeukkMAgLAa7x0kxgEAsCgGi\u002fdJAYCwNV46SYxCALACtejcD0KAsBANV66SQwCwHSTGARWDgLAqvHSTWIQAsDgT42XbhICwBSuR+F6FALASgwCK4cWAsB\u002farx0kxgCwLXIdr6fGgLA6SYxCKwcAsAfhetRuB4CwFTjpZvEIALAiUFg5dAiAsC\u002fnxov3SQCwPT91HjpJgLAKVyPwvUoAsBeukkMAisCwJQYBFYOLQLAyHa+nxovAsD+1HjpJjECwDMzMzMzMwLAaZHtfD81AsCe76fGSzcCwNNNYhBYOQLACawcWmQ7AsA9CtejcD0CwHNoke18PwLAqMZLN4lBAsDdJAaBlUMCwBKDwMqhRQLASOF6FK5HAsB9PzVeukkCwLKd76fGSwLA6Pup8dJNAsAdWmQ7308CwFK4HoXrUQLAhxbZzvdTAsC9dJMYBFYCwPHSTWIQWALAJzEIrBxaAsBdj8L1KFwCwJLtfD81XgLAx0s3iUFgAsD8qfHSTWICwDEIrBxaZALAZmZmZmZmAsCcxCCwcmgCwNEi2\u002fl+agLABoGVQ4tsAsA830+Nl24CwHE9CtejcALAppvEILByAsDb+X5qvHQCwBFYObTIdgLARrbz\u002fdR4AsB7FK5H4XoCwLByaJHtfALA5tAi2\u002fl+AsAbL90kBoECwFCNl24SgwLAhutRuB6FAsC6SQwCK4cCwPCnxks3iQLAJQaBlUOLAsBaZDvfT40CwI\u002fC9ShcjwLAxSCwcmiRAsD6fmq8dJMCwC\u002fdJAaBlQLAZTvfT42XAsCamZmZmZkCwM\u002f3U+OlmwLABFYOLbKdAsA6tMh2vp8CwG8Sg8DKoQLApHA9CtejAsDZzvdT46UCwA4tsp3vpwLARIts5\u002fupAsB56SYxCKwCwK9H4XoUrgLA46WbxCCwAsAZBFYOLbICwE5iEFg5tALAg8DKoUW2AsC4HoXrUbgCwO58PzVeugLAJNv5fmq8AsBYObTIdr4CwI6XbhKDwALAwvUoXI\u002fCAsD4U+Olm8QCwC2yne+nxgLAYxBYObTIAsCXbhKDwMoCwM3MzMzMzALAAyuHFtnOAsA3iUFg5dACwG3n+6nx0gLAokW28\u002f3UAsDYo3A9CtcCwAwCK4cW2QLAQmDl0CLbAsB2vp8aL90CwKwcWmQ73wLA4noUrkfhAsAX2c73U+MCwEw3iUFg5QLAgZVDi2znAsC38\u002f3UeOkCwOtRuB6F6wLAIbByaJHtAsBWDi2yne8CwIxs5\u002fup8QLAwcqhRbbzAsD2KFyPwvUCwCuHFtnO9wLAYOXQItv5AsCWQ4ts5\u002fsCwMuhRbbz\u002fQLAAAAAAAAAA8A1XrpJDAIDwGu8dJMYBAPAoBov3SQGA8DVeOkmMQgDwAvXo3A9CgPAQDVeukkMA8B1kxgEVg4DwKrx0k1iEAPA4E+Nl24SA8AUrkfhehQDwEoMAiuHFgPAgGq8dJMYA8C0yHa+nxoDwOomMQisHAPAH4XrUbgeA8BU46WbxCADwIlBYOXQIgPAv58aL90kA8D0\u002fdR46SYDwClcj8L1KAPAXrpJDAIrA8CUGARWDi0DwMl2vp8aLwPA\u002ftR46SYxA8A0MzMzMzMDwGmR7Xw\u002fNQPAnu+nxks3A8DTTWIQWDkDwAisHFpkOwPAPQrXo3A9A8BzaJHtfD8DwKnGSzeJQQPA3SQGgZVDA8ATg8DKoUUDwEjhehSuRwPAfT81XrpJA8Cyne+nxksDwOj7qfHSTQPAHVpkO99PA8BSuB6F61EDwIgW2c73UwPAvHSTGARWA8Dy0k1iEFgDwCcxCKwcWgPAXY\u002fC9ShcA8CR7Xw\u002fNV4DwMdLN4lBYAPA\u002fKnx0k1iA8AxCKwcWmQDwGdmZmZmZgPAnMQgsHJoA8DSItv5fmoDwAaBlUOLbAPAPN9PjZduA8BwPQrXo3ADwKabxCCwcgPA2\u002fl+arx0A8ARWDm0yHYDwEa28\u002f3UeAPAexSuR+F6A8CxcmiR7XwDwOXQItv5fgPAGy\u002fdJAaBA8BQjZduEoMDwIbrUbgehQPAukkMAiuHA8Dwp8ZLN4kDwCYGgZVDiwPAWmQ730+NA8CQwvUoXI8DwMUgsHJokQPA+n5qvHSTA8Av3SQGgZUDwGU730+NlwPAmZmZmZmZA8DP91PjpZsDwAVWDi2ynQPAOrTIdr6fA8BvEoPAyqEDwKRwPQrXowPA2s73U+OlA8AOLbKd76cDwESLbOf7qQPAeekmMQisA8CvR+F6FK4DwOSlm8QgsAPAGQRWDi2yA8BOYhBYObQDwIPAyqFFtgPAuR6F61G4A8DufD81XroDwCPb+X5qvAPAWDm0yHa+A8COl24Sg8ADwML1KFyPwgPA+FPjpZvEA8Ausp3vp8YDwGMQWDm0yAPAmG4Sg8DKA8DNzMzMzMwDwAIrhxbZzgPAN4lBYOXQA8Bt5\u002fup8dIDwKJFtvP91APA16NwPQrXA8ANAiuHFtkDwEJg5dAi2wPAd76fGi\u002fdA8CsHFpkO98DwOJ6FK5H4QPAF9nO91PjA8BMN4lBYOUDwIGVQ4ts5wPAtvP91HjpA8DsUbgehesDwCGwcmiR7QPAVw4tsp3vA8CLbOf7qfEDwMHKoUW28wPA9ihcj8L1A8ArhxbZzvcDwGDl0CLb+QPAlkOLbOf7A8DMoUW28\u002f0DwAAAAAAAAATA"},"type":"scatter"},{"name":"Brush","x":{"dtype":"f8","bdata":"AAAAAAAAAAB7FK5H4XqUP3sUrkfheqQ\u002fuR6F61G4rj97FK5H4Xq0P5qZmZmZmbk\u002fuR6F61G4vj\u002fsUbgehevBP3sUrkfhesQ\u002fC9ejcD0Kxz+amZmZmZnJPylcj8L1KMw\u002fuR6F61G4zj+kcD0K16PQP+xRuB6F69E\u002fNDMzMzMz0z97FK5H4XrUP8P1KFyPwtU\u002fC9ejcD0K1z9SuB6F61HYP5qZmZmZmdk\u002f4XoUrkfh2j8pXI\u002fC9SjcP3E9CtejcN0\u002fuR6F61G43j8AAAAAAADgP6RwPQrXo+A\u002fSOF6FK5H4T\u002fsUbgehevhP4\u002fC9Shcj+I\u002fNDMzMzMz4z\u002fXo3A9CtfjP3sUrkfheuQ\u002fIIXrUbge5T\u002fD9Shcj8LlP2dmZmZmZuY\u002fC9ejcD0K5z+vR+F6FK7nP1K4HoXrUeg\u002f9ihcj8L16D+amZmZmZnpPz4K16NwPeo\u002f4XoUrkfh6j+G61G4HoXrPylcj8L1KOw\u002fzczMzMzM7D9xPQrXo3DtPxWuR+F6FO4\u002fuR6F61G47j9ej8L1KFzvPwAAAAAAAPA\u002fUrgehetR8D+kcD0K16PwP\u002fYoXI\u002fC9fA\u002fSOF6FK5H8T+amZmZmZnxP+xRuB6F6\u002fE\u002fPgrXo3A98j+PwvUoXI\u002fyP+F6FK5H4fI\u002fNDMzMzMz8z+G61G4HoXzP9ejcD0K1\u002fM\u002fKVyPwvUo9D97FK5H4Xr0P83MzMzMzPQ\u002fIIXrUbge9T9xPQrXo3D1P8P1KFyPwvU\u002fFa5H4XoU9j9nZmZmZmb2P7gehetRuPY\u002fC9ejcD0K9z9dj8L1KFz3P69H4XoUrvc\u002fAAAAAAAA+D9SuB6F61H4P6RwPQrXo\u002fg\u002f9ihcj8L1+D9I4XoUrkf5P5qZmZmZmfk\u002f7FG4HoXr+T8+CtejcD36P5DC9Shcj\u002fo\u002f4XoUrkfh+j80MzMzMzP7P4brUbgehfs\u002f2KNwPQrX+z8pXI\u002fC9Sj8P3sUrkfhevw\u002fzczMzMzM\u002fD8ghetRuB79P3E9CtejcP0\u002fw\u002fUoXI\u002fC\u002fT8VrkfhehT+P2dmZmZmZv4\u002fuR6F61G4\u002fj8L16NwPQr\u002fP16PwvUoXP8\u002frkfhehSu\u002fz8AAAAAAAAAQClcj8L1KABAUrgehetRAEB7FK5H4XoAQKRwPQrXowBAzczMzMzMAED2KFyPwvUAQB+F61G4HgFASOF6FK5HAUBxPQrXo3ABQJqZmZmZmQFAw\u002fUoXI\u002fCAUDsUbgehesBQBWuR+F6FAJAPgrXo3A9AkBnZmZmZmYCQI\u002fC9ShcjwJAuB6F61G4AkDhehSuR+ECQAvXo3A9CgNANDMzMzMzA0Bdj8L1KFwDQIbrUbgehQNAr0fhehSuA0DXo3A9CtcDQAAAAAAAAARAKVyPwvUoBEBSuB6F61EEQHsUrkfhegRApHA9CtejBEDNzMzMzMwEQPYoXI\u002fC9QRAIIXrUbgeBUBI4XoUrkcFQHE9CtejcAVAmpmZmZmZBUDD9Shcj8IFQOxRuB6F6wVAFa5H4XoUBkA+CtejcD0GQGdmZmZmZgZAj8L1KFyPBkC4HoXrUbgGQOF6FK5H4QZAC9ejcD0KB0A0MzMzMzMHQF2PwvUoXAdAhutRuB6FB0CvR+F6FK4HQNijcD0K1wdAAAAAAAAACEApXI\u002fC9SgIQFK4HoXrUQhAexSuR+F6CECkcD0K16MIQM3MzMzMzAhA9ihcj8L1CEAghetRuB4JQEjhehSuRwlAcT0K16NwCUCamZmZmZkJQMP1KFyPwglA7FG4HoXrCUAVrkfhehQKQD4K16NwPQpAZ2ZmZmZmCkCQwvUoXI8KQLgehetRuApA4XoUrkfhCkAL16NwPQoLQDQzMzMzMwtAXY\u002fC9ShcC0CG61G4HoULQK9H4XoUrgtA2KNwPQrXC0AAAAAAAAAMQClcj8L1KAxAUrgehetRDEB7FK5H4XoMQKRwPQrXowxAzczMzMzMDED2KFyPwvUMQCCF61G4Hg1ASeF6FK5HDUBxPQrXo3ANQJqZmZmZmQ1Aw\u002fUoXI\u002fCDUDsUbgehesNQBWuR+F6FA5APgrXo3A9DkBnZmZmZmYOQJDC9Shcjw5AuR6F61G4DkDhehSuR+EOQAvXo3A9Cg9ANDMzMzMzD0Bej8L1KFwPQIXrUbgehQ9ArkfhehSuD0DXo3A9CtcPQAAAAAAAABBAFa5H4XoUEEApXI\u002fC9SgQQD4K16NwPRBAUrgehetREEBnZmZmZmYQQHsUrkfhehBAkML1KFyPEECkcD0K16MQQLkehetRuBBAzczMzMzMEEDiehSuR+EQQPYoXI\u002fC9RBAC9ejcD0KEUAfhetRuB4RQDMzMzMzMxFASOF6FK5HEUBcj8L1KFwRQHE9CtejcBFAhetRuB6FEUCamZmZmZkRQK5H4XoUrhFAw\u002fUoXI\u002fCEUDXo3A9CtcRQOxRuB6F6xFAAAAAAAAAEkAVrkfhehQSQCpcj8L1KBJAPgrXo3A9EkBTuB6F61ESQGdmZmZmZhJAexSuR+F6EkCPwvUoXI8SQKRwPQrXoxJAuB6F61G4EkDNzMzMzMwSQOF6FK5H4RJA9ihcj8L1EkAL16NwPQoTQB+F61G4HhNANDMzMzMzE0BI4XoUrkcTQF2PwvUoXBNAcT0K16NwE0CG61G4HoUTQJqZmZmZmRNAr0fhehSuE0DD9Shcj8ITQNejcD0K1xNA61G4HoXrE0AAAAAAAAAUQBWuR+F6FBRAKVyPwvUoFEA+CtejcD0UQFK4HoXrURRAZ2ZmZmZmFEB7FK5H4XoUQJDC9ShcjxRApHA9CtejFEC5HoXrUbgUQM3MzMzMzBRA4noUrkfhFED2KFyPwvUUQAvXo3A9ChVAIIXrUbgeFUAzMzMzMzMVQEjhehSuRxVAXI\u002fC9ShcFUBxPQrXo3AVQIXrUbgehRVAmpmZmZmZFUCuR+F6FK4VQMP1KFyPwhVA16NwPQrXFUDsUbgehesVQAAAAAAAABZAFa5H4XoUFkAqXI\u002fC9SgWQD4K16NwPRZAU7gehetRFkBnZmZmZmYWQHwUrkfhehZAj8L1KFyPFkCkcD0K16MWQLgehetRuBZAzczMzMzMFkDhehSuR+EWQPYoXI\u002fC9RZAC9ejcD0KF0AfhetRuB4XQDQzMzMzMxdASOF6FK5HF0Bdj8L1KFwXQHE9CtejcBdAhutRuB6FF0CamZmZmZkXQK9H4XoUrhdAw\u002fUoXI\u002fCF0DYo3A9CtcXQOtRuB6F6xdAAAAAAAAAGEAVrkfhehQYQClcj8L1KBhAPgrXo3A9GEBSuB6F61EYQGdmZmZmZhhAexSuR+F6GECQwvUoXI8YQKRwPQrXoxhAuR6F61G4GEDNzMzMzMwYQOJ6FK5H4RhA9ihcj8L1GEAL16NwPQoZQCCF61G4HhlANDMzMzMzGUBI4XoUrkcZQFyPwvUoXBlAcT0K16NwGUCF61G4HoUZQJqZmZmZmRlArkfhehSuGUDD9Shcj8IZQNejcD0K1xlA7FG4HoXrGUAAAAAAAAAaQBWuR+F6FBpAKlyPwvUoGkA+CtejcD0aQFO4HoXrURpAZ2ZmZmZmGkB8FK5H4XoaQJDC9ShcjxpApHA9CtejGkC4HoXrUbgaQM3MzMzMzBpA4XoUrkfhGkD2KFyPwvUaQAvXo3A9ChtAH4XrUbgeG0A0MzMzMzMbQEjhehSuRxtAXY\u002fC9ShcG0BxPQrXo3AbQIbrUbgehRtAmpmZmZmZG0CvR+F6FK4bQMP1KFyPwhtA2KNwPQrXG0DsUbgehesbQAAAAAAAABxAFa5H4XoUHEApXI\u002fC9SgcQD4K16NwPRxAUrgehetRHEBnZmZmZmYcQHsUrkfhehxAkML1KFyPHECkcD0K16McQLkehetRuBxAzczMzMzMHEDiehSuR+EcQPYoXI\u002fC9RxAC9ejcD0KHUAghetRuB4dQDQzMzMzMx1ASeF6FK5HHUBcj8L1KFwdQHE9CtejcB1AhetRuB6FHUCamZmZmZkdQK5H4XoUrh1Aw\u002fUoXI\u002fCHUDXo3A9CtcdQOxRuB6F6x1AAAAAAAAAHkAVrkfhehQeQCpcj8L1KB5APgrXo3A9HkBTuB6F61EeQGdmZmZmZh5AfBSuR+F6HkCQwvUoXI8eQKVwPQrXox5AuR6F61G4HkDNzMzMzMweQOF6FK5H4R5A9ihcj8L1HkAL16NwPQofQB+F61G4Hh9ANDMzMzMzH0BI4XoUrkcfQF6PwvUoXB9AcT0K16NwH0CF61G4HoUfQJqZmZmZmR9ArkfhehSuH0DD9Shcj8IfQNejcD0K1x9A7FG4HoXrH0AAAAAAAAAgQAvXo3A9CiBAFa5H4XoUIEAfhetRuB4gQClcj8L1KCBANDMzMzMzIEA+CtejcD0gQEjhehSuRyBAUrgehetRIEBdj8L1KFwgQGdmZmZmZiBAcD0K16NwIEB7FK5H4XogQIXrUbgehSBAkML1KFyPIECamZmZmZkgQKRwPQrXoyBArkfhehSuIEC5HoXrUbggQMP1KFyPwiBAzczMzMzMIEDXo3A9CtcgQOJ6FK5H4SBA7FG4HoXrIED2KFyPwvUgQAAAAAAAACFAC9ejcD0KIUAVrkfhehQhQB+F61G4HiFAKVyPwvUoIUAzMzMzMzMhQD4K16NwPSFASOF6FK5HIUBSuB6F61EhQFyPwvUoXCFAZ2ZmZmZmIUBxPQrXo3AhQHsUrkfheiFAhetRuB6FIUCQwvUoXI8hQJqZmZmZmSFApXA9CtejIUCuR+F6FK4hQLkehetRuCFAw\u002fUoXI\u002fCIUDNzMzMzMwhQNejcD0K1yFA4XoUrkfhIUDsUbgeheshQPYoXI\u002fC9SFAAAAAAAAAIkAK16NwPQoiQBWuR+F6FCJAH4XrUbgeIkAqXI\u002fC9SgiQDMzMzMzMyJAPgrXo3A9IkBI4XoUrkciQFO4HoXrUSJAXI\u002fC9ShcIkBnZmZmZmYiQHE9CtejcCJAexSuR+F6IkCG61G4HoUiQI\u002fC9ShcjyJAmpmZmZmZIkCkcD0K16MiQK9H4XoUriJAuB6F61G4IkDD9Shcj8IiQM3MzMzMzCJA2KNwPQrXIkDhehSuR+EiQOxRuB6F6yJA9ihcj8L1IkABAAAAAAAjQAvXo3A9CiNAFa5H4XoUI0AfhetRuB4jQClcj8L1KCNANDMzMzMzI0A9CtejcD0jQEjhehSuRyNAUrgehetRI0Bdj8L1KFwjQGZmZmZmZiNAcT0K16NwI0B7FK5H4XojQIbrUbgehSNAkML1KFyPI0CamZmZmZkjQKRwPQrXoyNAr0fhehSuI0C5HoXrUbgjQMP1KFyPwiNAzczMzMzMI0DXo3A9CtcjQOJ6FK5H4SNA61G4HoXrI0D2KFyPwvUjQAAAAAAAACRA"},"y":{"dtype":"f8","bdata":"AAAAAAAAAMBdyY6NQLz+vylvRzgteP2\u002favEpAMYz\u002fL8fUDblCu\u002f6v0OLbOf7qfm\u002f26LMBplk+L\u002fmllZD4h73v2NnCp3X2PW\u002fUBToE3mS9L+zne+nxkvzv4cDIVnABPK\u002fy0V8J2a98L8IyQImcOvuv12\u002fYDdsW+y\u002flW4Sg8DK6b+01hcJbTnnv7f3cMlxp+S\u002fntEdxM4U4r\u002feyDzyBwPfv0Fg5dAi29m\u002fdWk1JO6x1L\u002fRyFnY0w7Pv06il1Est8S\u002fu75IaMu5tL8AAAAAAAAAAJb3qpUJv7Q\u002fAxRcrKjBxD+myJOkaybPP9VMvtnmxtQ\u002fnEOLbOf72T+LyLCKNzLfP9xtF5rrNOI\u002fkr6CNGPR5D9bVpqUgm7nP0I1XrpJDOo\u002fRlvOpbiq7D9lyOpWz0nvP0y+2ebG9PA\u002f+DsUBfpE8j8w3SQGgZXzP\u002fahC+pb5vQ\u002fR4rIsIo39j8rlltaDYn3P5jFxObj2vg\u002flBgEVg4t+j8ejxmojH\u002f7PzYpBd1e0vw\u002f2+bG9IQl\u002fj8RyF7v\u002fnj\u002fP2dmZmZmZgBAUh1yM9yA\u002fz9MSkG3lzT+P7lTOlj\u002f5\u002fw\u002flTldFhOb+z\u002fm+6nx0k36P6maIOo+APk\u002f3hXB\u002f1ay9z+IbYsyG2T2P6Khf4KLFfU\u002fK7Kd76fG8z8on+V5cHfyP51oVyHlJ\u002fE\u002fAR3mywuw7z+qIXGPpQ\u002ftPzrfT42Xbuo\u002fplWCxeHM5z8IhQg4hCrlP0Vt4uR+h+I\u002fzRwgmKPH3z\u002fc0CLb+X7aP8P2zJIANdU\u002fqBw9fm\u002fTzz99Ly\u002fAPjrFP8hL4NbdPLU\u002fAAAAAAAAAADmhEIEHEK1v1Kh8xq7RMW\u002fnxx3Sgfrz78t2lVI+UnVv0G0yHa+n9q\u002fiRyUMNP237+FCdy6m6fiv+FLGqN1VOW\u002fT9UEUfcB6L\u002fqpZvEILDqv5i93v3xXu2\u002fMA5nfjUH8L8e4bTgRV\u002fxv57X2CWqt\u002fK\u002fq\u002fHSTWIQ9L9KL6NYbmn1v2+QSUbOwva\u002fJRXGFoIc+L9ovRjKiXb5vzqJQWDl0Pq\u002fmnhA2ZQr\u002fL+FixU1mIb9vwTCwHPv4f6\u002fAg6hSs0eAMDNzMzMzMwAwKa4quy7IgDAcCU7NgLx\u002fr8FtkqwOJz9vw8jhEcbR\u002fy\u002fimzn+6nx+r94knTN5Jv5v9eUK7zLRfi\u002fqXMMyF7v9r\u002fvLhfxnZj1v6TGSzeJQfS\u002fzjqqmiDq8r9qizIbZJLxv3e45LhTOvC\u002f8IOB597D7b\u002fVT42XbhLrv7DU7IFWYOi\u002fXxKgppat5b\u002fzCKcFL\u002friv1q4AZ8fRuC\u002fbkFg5dAi27\u002fxg2QBE7jVvz84EJIFTNC\u002fqbzGLlG9xb9b2XdF8L+1vwAAAAAAAAAANBLaci7FtT+iLouJzcfFP0w4LXjRV9A\u002ffWfttgvN1T\u002fkJAaBlUPbP0G4O2u3XeA\u002fPaWg20sa4z8x2bERiNflP1JUbw1sleg\u002fjhbZzvdT6z\u002flH+9VKxPuPyy4WFGDafA\u002f9AOQ2sTJ8T9Ic51GWirzPyoGgZVDi\u002fQ\u002fkrw6x4Ds9T+QlsrbEU73PxqUMNP2r\u002fg\u002fPLVsrS8S+j\u002fi+X5qvHT7PxZiZwqd1\u002fw\u002f2O0ljdE6\u002fj8onbryWZ7\u002fPwK4kh0bgQBAMzMzMzMzAUCiYpy\u002fCYUAQJMANbVsrf8\u002fUxhbCHJQ\u002fj+IDKt4I\u002fP8Py7dJAaBlfs\u002fRYrIsIo3+j\u002fIE5Z4QNn4P895jV2ievc\u002fPbyuX7Ab9j8f2\u002fl+arz0P3TWbrvQXPM\u002fOq4NFeP88T90YtaLoZzwPz7mkT8YeO4\u002fecDKoUW26z+YU1c+y\u002fPoP7CfNxWpMOY\u002fmqRrJt9s4z9VYvNxbajgPxGyne+nxts\u002fQhH8byU71j864gFlU67QP\u002fhJXp1jQMY\u002fIGYPtAJDtj8AAAAAAAAAAIWfceFASLa\u002f87si+N9Kxr9I4h5LH7rQv830hCUeUNa\u002fiJVDi2zn278+Yi0+BcDgv+JAZfz7jOO\u002fk2ZJgJpa5r9M09nJ4CjpvzKHFtnO9+u\u002fM4L\u002frWTH7r8oYkok0cvwv8Qma9RDNPK\u002f7g5iZwqd87+lGi\u002fdJAb1v+tJ0jWTb\u002fa\u002fvJxLcVXZ978UE5uPa0P5vwutwJDVrfq\u002fhmq8dJMY\u002fL+ZS447pYP9vx1QNuUK7\u002f6\u002fITzaOGItAMD5YYTwaOMAwJqZmZmZmQHAmQyOklfnAMDabRea6zQAwJl6a2CrBP+\u002fAfbRqSuf\u002fb\u002fITWIQWDn8vxWCHJQw0\u002fq\u002fw5IANbVs+b\u002fyfw7z5QX4v4VJRs7Cnva\u002fmu+nxks39b8RcjPcgM\u002fzvwvR6A5iZ\u002fK\u002fZgzIXu\u002f+8L+LSKKXUSzvvy0xCKwcWuy\u002fk9LB+j+H6b8ALc+Du7Pmvy1AMEeP3+O\u002fYwzlRLsK4b+2Itv5fmrcv7Oek943vta\u002fNYzzN6EQ0b+P1\u002fULdsPGv27zpiIVxra\u002fAAAAAAAAAABkLQlQU8u2P9JJumbyzcY\u002fZ4wQHm0c0T9kghyUMNPWP1EGgZVDi9w\u002fOQwfEVMi4T9m3CkdrP\u002fjP9Hz4O6s3eY\u002fNFJEhlW86T\u002fW91PjpZvsP2\u002fkDwaee+8\u002fJQw89x4u8T+eSUbOwp7yP5SqJoi6D\u002fQ\u002fKi\u002fdJAaB9T8612mkpfL2P+uizAaZZPg\u002fGJIFTODW+T\u002fipBR0e0n7Pyrb+X5qvPw\u002fEjW1bK0v\u002fj90skY9RKP\u002fP7IpV3iXiwBA8Qt2w7ZFAUABAAAAAAACQJW2f2WlSQFAbVuU2SCTAEDm3Hu45Lj\u002fP3jf+NozS\u002f4\u002fbL6fGi\u002fd\u002fD\u002fkeXB31m77P7sRa\u002fEpAPo\u002fGIaPiCmR+D\u002fU1t081SH3PxUEVg4tsvU\u002ftg34\u002fDBC9D\u002fd88MI4dHyP2K2uTE9YfE\u002ftKqy74rg7z\u002fToUW28\u002f3sP41RLLe0Guo\u002fT7pm8s025z\u002fT2\u002fRnP1LkP2C21hcJbeE\u002fV5MYBFYO3T8ELCtNSkHXPzE25QrvctE\u002f3WSNeohGxz+5gD6RJ0m3PwAAAAAAAAAAt7qgvmVOt78k11HVBFHHv2Q2AvG6ftG\u002ftg+0AkNW17\u002f0dr6fGi\u002fdv1m2EOSghOG\u002fDHjuPVxy5L8hgXhdv2Dnvy7RrkLKT+q\u002femiR7Xw\u002f7b9eIxCv6xfwvyC2LcpskPG\u002fcGwhyEEJ8787RuuoaoL0v6RDi2zn+\u002fW\u002fimQBE7h1978QqU2c3O\u002f4vxERcAhVavq\u002fspxoVyHl+7\u002fOSzeJQWD9v4we3J212\u002f6\u002fYYqryr4rAMBNF9S3zOkAwO21Z5YEqAHAZmZmZmZmAsCRYHE486sBwP5IERlW8QDAmR9GCI82AMDyyB8MPPf+vxEv3SQGgf2\u002fsnHEWnwK\u002fL+1kNWtnpP6vz2MEB5tHPm\u002fJWR1q+ek97+QGARWDi32v1ypvB3htPS\u002frRafAmA8879eYKsEi8Pxv4GG4SNiSvC\u002fUhKDwMqh7b+F0JZzKa7qv59H\u002fmDguee\u002feHe5iO\u002fE5L9aYMjqVs\u002fhv\u002fsDVg4tst2\u002fVLnCu1zE178s4NbdPNXRvy7yJOmayce\u002fBw7W\u002fznMt78AAAAAAAAAAApIOC140bc\u002fd2TpQxfUxz9i4PPDCOHRPwidS3FV2dc\u002fmef7qfHS3T9XYAK37ubhP9YTs14M5eQ\u002fcQ4QzNHj5z8oUBn\u002fPuPqPx\u002fZzvdT4+0\u002fhVQYWwhy8D8cYB+duvLxP0GP\u002fMHAc\u002fM\u002f4OGvyRr19D8fWDm0yHb2P9rxmIHK+Pc\u002fNq\u002fOMSB7+T8KkNrEyf36P4GUvDrHgPw\u002fcrx0kxgE\u002fj8ECAPPvYf\u002fP4i7s3bbhQBA3wRR9wFIAUDyX1lpUgoCQM3MzMzMzAJAjQpjC0EOAkCPNo5Yi08BQMFQTrSrkABAarJGPUSj\u002fz+0nxov3ST+P4FpGD4ipvw\u002frw9AahMn+z9gkpGzsKf5P3PxDBr6J\u002fg\u002fCy2yne+n9j8CRYE+kSf1P305evzepvM\u002fWQqd19gl8j+nt+nPfqTwP\u002fSCwMqhRe4\u002fWk8BMJ5B6z\u002fv1JXP8jzoPx4TfqmfN+U\u002fVwq6vaQx4j+fdJMYBFbeP6NGWipvR9g\u002fJ4rIsIo30j9+f7xXrUzIP1ObbW5MT7g\u002fAAAAAAAAAABd1c+bilS4v8vxgLIpV8i\u002fXYrlllZD0r9ZKuPfZ1zYvz9YObTIdt6\u002fUwr0iTxJ4r98r3d\u002fvFflv+ibpzrkZui\u002fSM+Du7N267\u002fCSQwCK4fuv62FIAclzPC\u002fGAoRcAhV8r8Sste7P97zv4Z9dOrKZ\u002fW\u002fm2zn+6nx9r8qfzDw3Hv4v221T8djBvq\u002fBQ9FgT6R+78+jBAebRz9vxYtsp3vp\u002f6\u002ftfgUAOMZAMCv7Lsi+N8AwGfyzTY3pgHA7wlLPKBsAsA0MzMzMzMDwIC0VN6OcALAFiQLmMCtAcDogVZgyOoAwPHNNjemJwDARBBYObTI\u002fr89YWwhyEH9v6mOqiaIuvu\u002fhpgSSfQy+r+wfqSIDKv4v3NBYOXQIve\u002fzeBFX0Ga9b9OXFX2XRH0v2i0jqomiPK\u002fzujxe5v+8L+Y8\u002f3UeOnuv3rOa+wS1eu\u002fP2ItPgXA6L+drkLKT6rlvyy0q5Dyk+K\u002fQuXQItv53r\u002fz0\u002fGYgcrYv9QzuoPYmdK\u002fMwxUxr\u002fPyL+gKAXdXtK4vwAAAAAAAAAA52NnCp3XuD8efxghPNrIP1s012mkpdI\u002fXbd6Tnrf2D+VyHa+nxrfP1C05VyKq+I\u002fI0s8oGzK5T8RKT+p9unoPxpO7ncoCuw\u002fjbpJDAIr7z\u002fntiizQSbxPxS0AkNWt\u002fI\u002f0NSytb5I9D9AGTkLe9r1PxeBlUOLbPc\u002foQzIXu\u002f++D9tu9Bcp5H6PxOOrz2zJPw\u002fH4RkARO4\u002fT+7ne+nxkv\u002fP3JtqBjnbwBAzB3EzhQ6AUAC4Ep2bAQCQOqzPA\u002fuzgJAmZmZmZmZA0COXkax3NICQKgRiNf1CwJAD7NeDOVEAUCaQspPqn0AQA6BlUOLbP8\u002fDFnABG7d\u002fT+hDRXj\u002fE38P4Sek943vvo\u002fJww89x4u+T\u002ftVQ4tsp33P018CoDxDPY\u002fIH8w8Nx79D88XoB9dOryPxsa+ie4WPE\u002fPGQ730+N7z90Tdaoh2jsP0DvxKwXQ+k\u002fkUoH6\u002f8c5j8oXp1jQPbiP+RVDi2ynd8\u002fpmCJB5RN2T9s3qtWJvzSP4GZ6zTSUsk\u002f7LWcS3FVuT\u002fNzMzMzMwDvUDx\u002fnivWrm\u002fcAywj05dyb9X3sg88gfTv61EEr2MYtm\u002f1zm0yHa+37\u002f9Xdcv2A3jv8rmAMEcPea\u002fYbbWFwlt6b9jzVg0nZ3sv+QqhxbZzu+\u002fDugwX16A8b8RXvQVpBnzv8n3ja89s\u002fS\u002f5bT9KytN9r+RlUOLbOf3v8qZX80Bgvm\u002fucFR8uoc+78NDRr6J7j8v+97uOS4U\u002f6\u002fYA4tsp3v\u002f78t4jsx68UAwAdPzHoxlAHAgM3HtaFiAsDnXS7iOzEDwAAAAAAAAATA"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Time (s)"}},"yaxis":{"title":{"text":"Position (mm)"}}},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.777 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-fabrication-plot-brush-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/73b654ec9d367d7e20e62e3bc3f0e489/plot_brush.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_brush.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/dbabf73145f357fa46d25532a5ed8fa0/plot_brush.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_brush.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/84e6f8d8d67d11acc218ba0ddfd9ef23/plot_brush.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_brush.zip</span></code></a></p>
+</div>
+</div>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

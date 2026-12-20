@@ -1,6 +1,11 @@
 Choose a sampling method
 ========================
 
+Choose the representation first. For a solver that fits triangles to
+material boundaries, pass the bundle directly or use the
+:ref:`ordered material regions <material-regions>`. For a Cartesian array,
+call ``bundle.rasterize`` with a sampling method below.
+
 A curved boundary can cut a cell even when the cell center lies outside
 the glass. Choose the approximation based on the observable you need.
 

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:24.063** total execution time for 12 files **from gallery/structures**:
+**00:26.585** total execution time for 12 files **from gallery/structures**:
 
 .. container::
 
@@ -33,38 +33,38 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_structures_plot_lantern.py` (``plot_lantern.py``)
-     - 00:04.779
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_air_clad.py` (``plot_air_clad.py``)
-     - 00:01.951
+     - 00:06.317
      - 0.0
    * - :ref:`sphx_glr_gallery_structures_plot_hollow.py` (``plot_hollow.py``)
-     - 00:01.915
+     - 00:02.094
      - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_step.py` (``plot_step.py``)
-     - 00:01.907
+   * - :ref:`sphx_glr_gallery_structures_plot_air_clad.py` (``plot_air_clad.py``)
+     - 00:02.023
      - 0.0
    * - :ref:`sphx_glr_gallery_structures_plot_lattice.py` (``plot_lattice.py``)
-     - 00:01.801
+     - 00:02.010
      - 0.0
    * - :ref:`sphx_glr_gallery_structures_plot_nested.py` (``plot_nested.py``)
-     - 00:01.787
+     - 00:01.875
      - 0.0
    * - :ref:`sphx_glr_gallery_structures_plot_antiresonant.py` (``plot_antiresonant.py``)
-     - 00:01.741
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_multicore.py` (``plot_multicore.py``)
-     - 00:01.687
-     - 0.0
-   * - :ref:`sphx_glr_gallery_structures_plot_polygon.py` (``plot_polygon.py``)
-     - 00:01.668
+     - 00:01.842
      - 0.0
    * - :ref:`sphx_glr_gallery_structures_plot_panda.py` (``plot_panda.py``)
-     - 00:01.633
+     - 00:01.779
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_multicore.py` (``plot_multicore.py``)
+     - 00:01.758
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_step.py` (``plot_step.py``)
+     - 00:01.732
      - 0.0
    * - :ref:`sphx_glr_gallery_structures_plot_polished.py` (``plot_polished.py``)
-     - 00:01.600
+     - 00:01.724
      - 0.0
    * - :ref:`sphx_glr_gallery_structures_plot_d_shape.py` (``plot_d_shape.py``)
-     - 00:01.592
+     - 00:01.724
+     - 0.0
+   * - :ref:`sphx_glr_gallery_structures_plot_polygon.py` (``plot_polygon.py``)
+     - 00:01.706
      - 0.0
