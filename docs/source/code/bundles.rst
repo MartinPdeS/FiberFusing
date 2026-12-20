@@ -11,5 +11,8 @@ See :doc:`/layouts` for layer order and :doc:`/solvers` for optional dependencie
    :members: from_catalog, step_index, indices, to_pyfibermodes
 
 .. autoclass:: FiberFusing.bundle.FiberBundle
-   :members: circular, linear, hexagonal, geometry, regions, rasterize, iter_tiles, pull, optimize, plot, plot_fusion, taper, to_supymode, to_lightwave2d
+   :members: circular, linear, hexagonal, geometry, regions, rasterize, iter_tiles, pull, optimize, plot, plot_fusion, taper, material_regions, to_lightwave2d
    :member-order: bysource
+
+.. autoclass:: FiberFusing.bundle.MaterialRegion
+   :no-members:

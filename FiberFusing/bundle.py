@@ -18,6 +18,28 @@ from FiberFusing.sampling import CrossSection, sample
 
 
 @dataclass(frozen=True, kw_only=True)
+class MaterialRegion:
+    """One lossless material in the ordered cross section.
+
+    Parameters
+    ----------
+    name : str
+        Region identifier.
+    index : float
+        Dimensionless refractive index at the requested wavelength.
+    polygon : shapely.Geometry or None
+        Boundary and interior in metres. None denotes the unbounded background.
+    ellipse : tuple or None
+        Analytical centre and semiaxes (x, y, rx, ry) in metres when available.
+    """
+
+    name: str
+    index: float
+    polygon: shapely.Geometry | None
+    ellipse: tuple | None
+
+
+@dataclass(frozen=True, kw_only=True)
 class FiberBundle(Designs):
     """An assembly of concentric fibers in a common cladding.
 
@@ -248,6 +270,28 @@ class FiberBundle(Designs):
             object.__setattr__(self, "_last_sample", (key, fractions))
         else:
             fractions = cache[1]
+        materials = self.material_regions(wavelength=wave)
+        return CrossSection(coordinate_system=grid, indices=np.array([region.index for region in materials]),
+                            names=tuple(region.name for region in materials), material_fractions=fractions)
+
+    def material_regions(self, *, wavelength):
+        """Evaluate the undiffused material stack without sampling a grid.
+
+        Parameters
+        ----------
+        wavelength : float or quantity
+            Vacuum wavelength in metres.
+
+        Returns
+        -------
+        tuple of MaterialRegion
+            Background first, then cladding, fiber layers and inserts.
+            Later regions override earlier ones. Diffusion is applied only
+            during rasterization.
+        """
+        wave = metres(wavelength)
+        if wave <= 0:
+            raise ValueError("Wavelength must be positive.")
         indices = [index_at(material=self.background, wavelength=wave)]
         names = ["background", "cladding"]
         for number, fiber in enumerate(self.fibers):
@@ -257,7 +301,9 @@ class FiberBundle(Designs):
         for name, polygon, material in self.inserts:
             names.append(name)
             indices.append(index_at(material=material, wavelength=wave))
-        return CrossSection(coordinate_system=grid, indices=np.array(indices), names=tuple(names), material_fractions=fractions)
+        return tuple(MaterialRegion(name=name, index=index, polygon=polygon, ellipse=ellipse)
+                     for name, index, (polygon, ellipse) in zip(names, indices, ((None, None), *self.regions), strict=True))
+
 
     @plotting()
     def plot(self):
@@ -333,11 +379,6 @@ class FiberBundle(Designs):
                                        y_min=-y[-1]/2, y_max=y[-1]/2)
         section = self.rasterize(wavelength=wavelength, grid=coordinates, method=method)
         return Dielectric(x=x, y=y, epsilon=section.permittivity.T.copy())
-
-    def to_supymode(self, *, wavelength, padding=0., method="conservative"):
-        """Return a SuPyMode cross-section for a fixed vacuum wavelength and padding in metres."""
-        from FiberFusing.adapters_supymode import BundleSection
-        return BundleSection(bundle=self, wave=metres(wavelength), margin=metres(padding), method=method)
 
 
 @lru_cache(maxsize=32)

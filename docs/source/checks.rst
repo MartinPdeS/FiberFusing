@@ -49,12 +49,13 @@ installation. If needed, run the two solvers separately.
    import numpy as np
    from FiberFusing import Fiber, FiberBundle
    from SuPyMode import Boundaries, ModeSolver, ureg
+   from SuPyMode.grid import FiniteDifference
 
    fiber = Fiber.from_catalog(name="SMF28")
    guide = FiberBundle.circular(fiber=fiber, count=1, background=fiber.cladding)
    for cells in (31, 51, 71):
        modes = ModeSolver(
-           cross_section=guide, wavelength=1550*ureg.nm, resolution=cells,
+           cross_section=guide, wavelength=1550*ureg.nm, grid=FiniteDifference(resolution=cells),
            boundaries=[Boundaries()], n_modes=1, n_extra_candidates=2,
            n_slices=2, slice_algorithm="linear", inverse_taper_ratio_end=0.99,
            auto_label=False,

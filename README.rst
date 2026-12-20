@@ -136,6 +136,27 @@ effective index. The area check alone cannot establish mode accuracy.
    center = section.names.index("0:core")
    print(section.indices[center], second.indices[center])
 
+Inspect material boundaries before sampling
+-------------------------------------------
+
+Reuse the bundle above at 1550 nm.
+Read the geometry and indices directly, even for a core narrower
+than the spacing of a proposed grid.
+
+.. code-block:: python
+
+   regions = bundle.material_regions(wavelength=1.55e-6)
+   core = next(region for region in regions if region.name == "0:core")
+   x, y, rx, ry = core.ellipse
+   print(f"Center core radius = {rx * 1e6:.2f} µm")
+   print("Core refractive index", core.index)
+
+Regions run from background to cladding, layers and inserts.
+Later regions override earlier ones. Coordinates are in metres.
+Pass ``bundle`` directly to SuPyMode to choose conservative finite
+differences or fitted triangles there. For diffused profiles, use
+Cartesian sampling. See the `solver guide <https://martinpdes.github.io/FiberFusing/docs/latest/solvers.html>`__.
+
 Compare two tapers with the same waist
 --------------------------------------
 
@@ -196,7 +217,7 @@ the waist outline separately. The SVG uses millimeters.
    export_mesh(section=section, path="input.npz")
    export_geometry(bundle=device.at(z=30e-3), path="waist.svg")
 
-* **SuPyMode** uses a transverse grid and the longitudinal profile.
+* **SuPyMode** accepts the bundle and longitudinal profile directly.
 * **PyFiberModes** accepts an isolated, concentric step-index fiber.
 * **LightWave2D** accepts a lossless dielectric map.
 
