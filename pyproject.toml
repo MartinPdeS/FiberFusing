@@ -35,7 +35,7 @@ dependencies = [
     "typing_extensions>=4.4",
     "pydantic>=2,<3",
     "scipy",
-    "plotly>=6.1.1,<7",
+    "plotly>=6.1.1,<8",
     "numpy",
     "shapely >=2.0",
 ]
